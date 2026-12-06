@@ -435,8 +435,25 @@
        ========================================================= */
     .countdown-section {
       background-color: var(--space-deep-purple);
-      padding: 20px 0 76px;
+      padding: 36px 0 76px;
       border-top: 1px solid rgba(212, 163, 72, 0.2);
+    }
+
+    .mission-subtitle-wrap {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .mission-subtitle {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
     }
 
     .countdown-rectangle {
@@ -998,9 +1015,15 @@
       </div>
     </header>
 
-    <!-- CONTADOR DE LANZAMIENTO EN RECTÁNGULO DEBAJO DE LA DIVISIÓN DE LA IMAGEN -->
+    <!-- SUBTÍTULO Y RELOJ DE LANZAMIENTO EN RECTÁNGULO DEBAJO DE LA DIVISIÓN DE LA IMAGEN -->
     <section class="countdown-section">
       <div class="container">
+
+        <div class="mission-subtitle-wrap">
+          <h2 class="mission-subtitle">Misión Gamma 502-05</h2>
+          <div class="gold-flare-line"></div>
+        </div>
+
         <aside class="countdown-rectangle">
           <div class="countdown-rect-info">
             <div class="countdown-meta">
