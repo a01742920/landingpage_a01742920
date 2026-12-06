@@ -54,7 +54,7 @@
       z-index: 50;
       background: linear-gradient(180deg, rgba(7, 3, 18, 0.94) 0%, rgba(7, 3, 18, 0.78) 100%);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212, 163, 72, 0.38);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.32);
     }
 
     .nav-inner {
@@ -152,14 +152,14 @@
     }
 
     /* =========================================================
-       SECCIÓN HERO + CONTADOR (FONDO SOLO AQUÍ)
+       SECCIÓN HERO + CONTADOR (FONDO SOLO AQUÍ CON TRANSICIÓN SUAVE)
        ========================================================= */
     .hero {
       position: relative;
       min-height: calc(100vh - 82px);
       display: flex;
       align-items: center;
-      padding: 56px 0 110px;
+      padding: 56px 0 130px;
       background-image: url('fondo_tale.jpg');
       background-size: cover;
       background-position: center center;
@@ -167,7 +167,7 @@
       isolation: isolate;
     }
 
-    /* Degradado suave en los bordes y base para disolver la imagen */
+    /* Fundido gradual amplio para que el fin de la imagen sea imperceptible */
     .hero::before {
       content: "";
       position: absolute;
@@ -177,9 +177,10 @@
       background:
         linear-gradient(
           180deg,
-          rgba(7, 3, 18, 0.32) 0%,
-          rgba(7, 3, 18, 0.05) 52%,
-          rgba(7, 3, 18, 0.85) 88%,
+          rgba(7, 3, 18, 0.30) 0%,
+          rgba(7, 3, 18, 0.05) 45%,
+          rgba(7, 3, 18, 0.65) 78%,
+          rgba(7, 3, 18, 0.95) 93%,
           var(--space-deep-purple) 100%
         ),
         linear-gradient(
@@ -188,6 +189,23 @@
           rgba(7, 3, 18, 0.48) 52%,
           rgba(7, 3, 18, 0.28) 100%
         );
+    }
+
+    /* Línea divisoria sutil al final del hero */
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(212, 163, 72, 0.28) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
     }
 
     .hero-grid {
@@ -490,82 +508,10 @@
     }
 
     /* =========================================================
-       DIVISOR ORBITAL DONDE TERMINA LA IMAGEN DEL COHETE
-       ========================================================= */
-    .orbital-divider {
-      position: relative;
-      background: linear-gradient(180deg, var(--space-deep-purple) 0%, #0d051f 50%, var(--space-deep-purple) 100%);
-      padding: 26px 0;
-      z-index: 5;
-    }
-
-    .orbital-divider::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 5%;
-      right: 5%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 163, 72, 0.65) 50%, transparent 100%);
-    }
-
-    .orbital-divider::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(70, 35, 122, 0.8) 50%, transparent 100%);
-    }
-
-    .divider-track {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-    }
-
-    .divider-wing {
-      flex: 1;
-      max-width: 320px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--rocket-gold));
-    }
-
-    .divider-wing.right {
-      background: linear-gradient(90deg, var(--rocket-gold), transparent);
-    }
-
-    .divider-emblem {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 20px;
-      border-radius: 999px;
-      background: rgba(24, 8, 46, 0.85);
-      border: 1px solid rgba(212, 163, 72, 0.5);
-      box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--rocket-gold-light);
-    }
-
-    .divider-diamond {
-      width: 7px;
-      height: 7px;
-      background: var(--rocket-gold-light);
-      transform: rotate(45deg);
-      box-shadow: 0 0 10px var(--rocket-gold-light);
-    }
-
-    /* =========================================================
-       SECCIONES DE CONTENIDO (SIN IMAGEN DE FONDO)
+       SECCIÓN COHETE ÍCARO (SIN IMAGEN DE FONDO)
        ========================================================= */
     section {
-      padding: 86px 0;
+      padding: 88px 0 96px;
       position: relative;
       background-color: var(--space-deep-purple);
     }
@@ -574,10 +520,10 @@
       text-align: center;
       max-width: 700px;
       margin: 0 auto 50px;
-      background: rgba(24, 8, 46, 0.45);
+      background: rgba(24, 8, 46, 0.42);
       padding: 24px 28px;
       border-radius: 18px;
-      border: 1px solid rgba(212, 163, 72, 0.25);
+      border: 1px solid rgba(212, 163, 72, 0.22);
     }
 
     .section-tag {
@@ -606,12 +552,9 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* =========================================================
-       SECCIÓN COHETE ÍCARO
-       ========================================================= */
     .icaro-panel {
       background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.42);
+      border: 1px solid rgba(212, 163, 72, 0.38);
       border-radius: 22px;
       padding: 40px;
       display: grid;
@@ -631,7 +574,7 @@
       padding: 16px;
       border-radius: 12px;
       background: rgba(7, 3, 18, 0.65);
-      border: 1px solid rgba(212, 163, 72, 0.28);
+      border: 1px solid rgba(212, 163, 72, 0.25);
     }
 
     .spec-item span {
@@ -649,102 +592,10 @@
     }
 
     /* =========================================================
-       SECCIÓN IDENTIDAD VISUAL OFICIAL
-       ========================================================= */
-    .identity-showcase {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-
-    .brand-banner-card {
-      background: #ececec;
-      border-radius: 18px;
-      padding: 24px;
-      border: 2px solid var(--rocket-gold);
-      text-align: center;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    .brand-banner-card img {
-      max-width: 100%;
-      height: auto;
-      max-height: 170px;
-      object-fit: contain;
-    }
-
-    .identity-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .kit-card {
-      background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.35);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .kit-card h4 {
-      font-family: 'Syncopate', sans-serif;
-      font-size: 0.95rem;
-      color: var(--rocket-gold-light);
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
-    }
-
-    .kit-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      display: block;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .palette-swatches {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .swatch-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(7, 3, 18, 0.72);
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .swatch-color {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
-    }
-
-    .swatch-info strong {
-      display: block;
-      font-size: 0.95rem;
-      color: var(--text-white);
-    }
-
-    .swatch-info span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-family: 'Montserrat', sans-serif;
-    }
-
-    /* =========================================================
        FOOTER
        ========================================================= */
     footer {
-      border-top: 1px solid rgba(212, 163, 72, 0.35);
+      border-top: 1px solid rgba(212, 163, 72, 0.25);
       padding: 36px 0 54px;
       text-align: center;
       background: var(--space-deep-purple);
@@ -764,8 +615,7 @@
 
     @media (max-width: 960px) {
       .hero-grid,
-      .icaro-panel,
-      .identity-grid {
+      .icaro-panel {
         grid-template-columns: 1fr;
       }
       .team-id-badges {
@@ -799,7 +649,6 @@
       <ul class="nav-links">
         <li><a href="#inicio" class="active">Inicio</a></li>
         <li><a href="#icaro">Cohete Ícaro</a></li>
-        <li><a href="#identidad">Identidad Visual</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </div>
@@ -901,19 +750,6 @@
     </div>
   </header>
 
-  <!-- DIVISOR ORBITAL DONDE TERMINA LA IMAGEN DEL COHETE -->
-  <div class="orbital-divider" aria-hidden="true">
-    <div class="container divider-track">
-      <span class="divider-wing"></span>
-      <div class="divider-emblem">
-        <span class="divider-diamond"></span>
-        <span>FASE DE DESARROLLO</span>
-        <span class="divider-diamond"></span>
-      </div>
-      <span class="divider-wing right"></span>
-    </div>
-  </div>
-
   <!-- SECCIÓN COHETE ÍCARO -->
   <section id="icaro">
     <div class="container">
@@ -951,72 +787,6 @@
           <div class="spec-item">
             <span>Recuperación</span>
             <strong>Doble Despliegue</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECCIÓN DE IDENTIDAD VISUAL OFICIAL -->
-  <section id="identidad">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Manual de Marca // Versión 2.0</span>
-        <h2 class="section-title">IDENTIDAD VISUAL</h2>
-        <p class="section-sub">
-          Lineamientos gráficos, versiones de logotipo, paleta cromática y tipografía oficial del proyecto TΔLE.
-        </p>
-      </div>
-
-      <div class="identity-showcase">
-        <div class="brand-banner-card">
-          <img src="logotipohorizontaltale_2.jpg" alt="Logotipo Horizontal TΔLE Sinaloa 2026" />
-        </div>
-
-        <div class="identity-grid">
-          <div class="kit-card">
-            <h4>KIT DE LOGOS E IDENTIDAD</h4>
-            <img src="identidadvisualtale_2.jpg" alt="Kit de Identidad Visual TΔLE" />
-          </div>
-
-          <div class="kit-card">
-            <h4>PALETA OFICIAL & TIPOGRAFÍA</h4>
-            <div class="palette-swatches">
-              <div class="swatch-item">
-                <div class="swatch-color" style="background: #070312;"></div>
-                <div class="swatch-info">
-                  <strong>Space Deep Purple</strong>
-                  <span>Fondo espacial primario</span>
-                </div>
-              </div>
-              <div class="swatch-item">
-                <div class="swatch-color" style="background: #18082e;"></div>
-                <div class="swatch-info">
-                  <strong>Nebula Purple</strong>
-                  <span>Profundidad atmosférica</span>
-                </div>
-              </div>
-              <div class="swatch-item">
-                <div class="swatch-color" style="background: #46237a;"></div>
-                <div class="swatch-info">
-                  <strong>Cloud Purple</strong>
-                  <span>Iluminación de estela y nubes</span>
-                </div>
-              </div>
-              <div class="swatch-item">
-                <div class="swatch-color" style="background: linear-gradient(135deg, #fae19d, #d4a348);"></div>
-                <div class="swatch-info">
-                  <strong>Rocket Gold</strong>
-                  <span>Acentos metálicos y emblema</span>
-                </div>
-              </div>
-              <div class="swatch-item" style="margin-top: 6px; border-color: rgba(212,163,72,0.35);">
-                <div class="swatch-info">
-                  <strong style="color: var(--rocket-gold-light);">Tipografía: Bahnschrift</strong>
-                  <span>Usada en títulos técnicos, especificaciones y comunicados oficiales.</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
