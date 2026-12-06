@@ -800,9 +800,10 @@
     }
 
     .member-avatar {
-      width: 56px;
-      height: 56px;
-      min-width: 56px;
+      width: 64px;
+      height: 64px;
+      min-width: 64px;
+      min-height: 64px;
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
       background: linear-gradient(145deg, #160f24 0%, #040208 100%);
@@ -812,7 +813,17 @@
       font-family: 'Syncopate', sans-serif;
       font-size: 1rem;
       color: var(--rocket-gold-light);
-      box-shadow: 0 0 16px rgba(212, 163, 72, 0.22);
+      box-shadow: 0 0 16px rgba(212, 163, 72, 0.25);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .member-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
 
     .member-role {
@@ -1104,7 +1115,7 @@
           </p>
         </div>
 
-        <!-- FOTOGRAFÍA GRUPAL COMPACTA CON FALLBACK AUTOMÁTICO -->
+        <!-- FOTOGRAFÍA GRUPAL COMPACTA -->
         <div class="team-photo-showcase">
           <div class="team-photo-frame">
             <img
@@ -1138,12 +1149,19 @@
         </div>
 
         <div class="members-grid">
+          <!-- INTEGRANTE 01: JOSÉ ENRIQUE CASTRO ÁVILA -->
           <article class="member-card">
-            <div class="member-avatar">01</div>
+            <div class="member-avatar">
+              <img
+                src="jose_enrique.jpg"
+                alt="José Enrique Castro Ávila"
+                onerror="fallbackAvatar(this, 'JE')"
+              />
+            </div>
             <div>
-              <span class="member-role">Líder de Misión & Aerodinámica</span>
-              <h3>Integrante 01</h3>
-              <p>Coordinación general del proyecto, diseño del fuselaje y verificación de estabilidad de vuelo.</p>
+              <span class="member-role">Simulaciones & Pruebas</span>
+              <h3>José Enrique Castro Ávila</h3>
+              <p>Me encargo de los calculos pertinente necesarios para las simulaciones y pruebas</p>
             </div>
           </article>
 
@@ -1188,7 +1206,6 @@
   </footer>
 
   <script>
-    // Si la foto tiene otra capitalización o extensión en GitHub/Windows, la intenta cargar automáticamente
     const variantesFoto = [
       "foto_grupal.jpg",
       "Foto_grupal.JPG",
@@ -1205,6 +1222,14 @@
         img.src = variantesFoto[intentoFoto++];
       } else {
         img.onerror = null;
+      }
+    }
+
+    // Fallback por si aún no subes jose_enrique.jpg
+    function fallbackAvatar(img, iniciales) {
+      const contenedor = img.parentElement;
+      if (contenedor) {
+        contenedor.textContent = iniciales;
       }
     }
 
