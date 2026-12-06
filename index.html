@@ -18,7 +18,7 @@
       --rocket-gold-dark: #8c621b;
       --text-white: #f7f4fc;
       --text-muted: #d1c6e3;
-      --glass-panel: rgba(14, 6, 28, 0.78);
+      --glass-panel: rgba(14, 6, 28, 0.82);
     }
 
     * {
@@ -46,7 +46,7 @@
     }
 
     /* =========================================================
-       BARRA DE NAVEGACIÓN
+       BARRA DE NAVEGACIÓN (SOLO LOGO Y TEXTO DE TΔLE)
        ========================================================= */
     .navbar {
       position: sticky;
@@ -159,7 +159,7 @@
       min-height: calc(100vh - 82px);
       display: flex;
       align-items: center;
-      padding: 60px 0 90px;
+      padding: 50px 0 90px;
       background-image: url('fondo_tale.jpg');
       background-size: cover;
       background-position: center center;
@@ -182,15 +182,15 @@
         ),
         linear-gradient(
           90deg,
-          rgba(7, 3, 18, 0.75) 0%,
-          rgba(7, 3, 18, 0.48) 52%,
-          rgba(7, 3, 18, 0.25) 100%
+          rgba(7, 3, 18, 0.78) 0%,
+          rgba(7, 3, 18, 0.5) 52%,
+          rgba(7, 3, 18, 0.28) 100%
         );
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
       gap: 44px;
     }
@@ -199,13 +199,98 @@
       text-align: center;
     }
 
+    /* =========================================================
+       TARJETA DE IDENTIFICACIÓN DEL EQUIPO (ENCIMA DE TΔLE)
+       ========================================================= */
+    .team-id-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 0 auto 24px;
+      max-width: 560px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+
+    .team-id-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 163, 72, 0.25);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+    }
+
+    .team-id-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mini-logo-tale {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rocket-gold);
+      overflow: hidden;
+      background: var(--space-deep-purple);
+      box-shadow: 0 0 12px rgba(212, 163, 72, 0.35);
+    }
+
+    .mini-logo-tale img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-id-badges {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .id-badge-item {
+      background: rgba(7, 3, 18, 0.72);
+      border: 1px solid rgba(212, 163, 72, 0.22);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .id-badge-item span {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .id-badge-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--rocket-gold-light);
+      line-height: 1.25;
+    }
+
+    /* =========================================================
+       TÍTULO HERO TΔLE
+       ========================================================= */
     .hero-kicker {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.42em;
+      letter-spacing: 0.4em;
       color: var(--text-white);
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
@@ -233,11 +318,11 @@
 
     .hero-mega-title {
       font-family: 'Syncopate', sans-serif;
-      font-size: clamp(3.4rem, 7.2vw, 5.8rem);
+      font-size: clamp(3.4rem, 7vw, 5.6rem);
       font-weight: 700;
       letter-spacing: 0.18em;
       line-height: 1.05;
-      margin: 18px 0 6px;
+      margin: 16px 0 6px;
       background: linear-gradient(180deg, #fff7d6 0%, #e5b864 48%, #9e6f21 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -245,29 +330,29 @@
     }
 
     .hero-location {
-      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
       font-weight: 600;
       letter-spacing: 0.45em;
       color: var(--rocket-gold);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
 
     .hero-slogan {
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 600;
       color: var(--rocket-gold-light);
-      margin-top: 24px;
+      margin-top: 22px;
       margin-bottom: 10px;
       letter-spacing: 0.04em;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .hero-description {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-white);
       max-width: 490px;
-      margin: 0 auto 32px;
+      margin: 0 auto 28px;
       font-family: 'Montserrat', sans-serif;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
@@ -297,7 +382,9 @@
       transform: translateY(-2px);
     }
 
-    /* Panel del Contador */
+    /* =========================================================
+       PANEL DEL CONTADOR
+       ========================================================= */
     .countdown-card {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.45);
@@ -607,6 +694,9 @@
       .identity-grid {
         grid-template-columns: 1fr;
       }
+      .team-id-badges {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .nav-links {
         display: none;
       }
@@ -645,6 +735,38 @@
   <header id="inicio" class="hero">
     <div class="container hero-grid">
       <div class="hero-left">
+
+        <!-- SECCIÓN: IDENTIFICACIÓN DEL EQUIPO (ENCIMA DE TΔLE) -->
+        <div class="team-id-card">
+          <div class="team-id-top">
+            <span>Identificación del equipo</span>
+            <span>Rocket Tec · 2026</span>
+          </div>
+          <div class="team-id-body">
+            <div class="mini-logo-tale">
+              <img src="logotipotale_2.jpg" alt="Logo pequeño TΔLE" />
+            </div>
+            <div class="team-id-badges">
+              <div class="id-badge-item">
+                <span>Sede</span>
+                <strong>Campus Sinaloa</strong>
+              </div>
+              <div class="id-badge-item">
+                <span>Equipo</span>
+                <strong>TΔLE</strong>
+              </div>
+              <div class="id-badge-item">
+                <span>Grupo</span>
+                <strong>Grupo 502</strong>
+              </div>
+              <div class="id-badge-item">
+                <span>Registro</span>
+                <strong>Equipo 05</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <p class="hero-kicker">CIENCIA  ·  INNOVACIÓN  ·  EXPLORACIÓN</p>
         
         <div class="gold-flare-line with-star"></div>
@@ -698,7 +820,7 @@
         </div>
 
         <div class="countdown-footer">
-          <strong>Rocket Tec Sinaloa · Campus Culiacán</strong>
+          <strong>Rocket Tec · Campus Sinaloa</strong>
           Equipo 05 · Grupo 502
         </div>
       </aside>
@@ -818,7 +940,7 @@
   <footer id="contacto">
     <div class="container">
       <p class="footer-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
-      <p>TΔLE · Rocket Tec · Grupo 502, Equipo 05 · Sinaloa 2026</p>
+      <p>TΔLE · Rocket Tec · Grupo 502, Equipo 05 · Campus Sinaloa 2026</p>
     </div>
   </footer>
 
