@@ -621,31 +621,57 @@
 
     .our-mission-pillars {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
     .mission-pillar {
+      appearance: none;
+      width: 100%;
+      font-family: inherit;
       background: rgba(4, 2, 8, 0.9);
-      border: 1px solid rgba(212, 163, 72, 0.28);
+      border: 1px solid rgba(212, 163, 72, 0.35);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 22px 24px;
       text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mission-pillar:hover {
+      transform: translateY(-3px);
+      border-color: var(--rocket-gold-light);
+      background: rgba(212, 163, 72, 0.14);
+      box-shadow: 0 12px 30px rgba(212, 163, 72, 0.22);
     }
 
     .mission-pillar span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--rocket-gold);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .mission-pillar strong {
-      font-size: 0.96rem;
+      display: block;
+      font-size: 1.04rem;
       color: var(--rocket-gold-light);
+    }
+
+    .our-mission-partner {
+      display: block;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-top: 28px;
     }
 
     /* =========================================================
@@ -1176,19 +1202,17 @@
           </p>
 
           <div class="our-mission-pillars">
-            <div class="mission-pillar">
-              <span>Fase 01 · Ingeniería</span>
-              <strong>Diseño y Propulsión Sólida</strong>
-            </div>
-            <div class="mission-pillar">
-              <span>Fase 02 · Modelo Físico</span>
-              <strong>Predicción de Apogeo</strong>
-            </div>
-            <div class="mission-pillar">
-              <span>Fase 03 · Telemetría</span>
-              <strong>Validación con Sensor a Bordo</strong>
-            </div>
+            <button type="button" class="mission-pillar" onclick="abrirVentana('icaro')">
+              <span>Fase 01 · Ingeniería Empírica</span>
+              <strong>Diseñar para descubrir</strong>
+            </button>
+            <button type="button" class="mission-pillar" onclick="abrirVentana('icaro')">
+              <span>Fase 02 · Ingeniería Predictiva</span>
+              <strong>Diseñar para predecir</strong>
+            </button>
           </div>
+
+          <span class="our-mission-partner">Socio Formador: Optimen y Clúster Aeroespacial del Bajío</span>
         </article>
       </div>
     </section>
