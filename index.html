@@ -10,11 +10,9 @@
 
   <style>
     :root {
-      /* Fondos muy oscuros y neutros (sin morados saturados que encandilen) */
       --space-deep-purple: #040208;
       --nebula-purple: #0b0714;
       --cloud-purple: #160f24;
-      /* Dorados luminosos */
       --rocket-gold: #d4a348;
       --rocket-gold-light: #fae19d;
       --rocket-gold-dark: #8c621b;
@@ -541,11 +539,11 @@
     }
 
     /* =========================================================
-       ESTILOS COMPARTIDOS PARA VENTANAS SECUNDARIAS (ÍCARO / EQUIPO)
+       ESTILOS COMPARTIDOS PARA VENTANAS SECUNDARIAS
        ========================================================= */
     .subwindow-wrap {
       min-height: calc(100vh - 82px);
-      padding: 56px 0 90px;
+      padding: 48px 0 90px;
       background-color: var(--space-deep-purple);
     }
 
@@ -553,7 +551,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
       padding-bottom: 16px;
       border-bottom: 1px solid rgba(212, 163, 72, 0.25);
     }
@@ -590,7 +588,7 @@
     .subwindow-header {
       text-align: center;
       max-width: 740px;
-      margin: 0 auto 44px;
+      margin: 0 auto 36px;
     }
 
     .subwindow-header .section-tag {
@@ -605,7 +603,7 @@
 
     .subwindow-header h1 {
       font-family: 'Syncopate', sans-serif;
-      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
       letter-spacing: 0.12em;
       background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
       -webkit-background-clip: text;
@@ -615,7 +613,7 @@
 
     .subwindow-header p {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-family: 'Montserrat', sans-serif;
     }
 
@@ -677,30 +675,32 @@
     }
 
     /* =========================================================
-       VENTANA 3: CONOCE AL EQUIPO + FOTOGRAFÍA GRUPAL
+       VENTANA 3: CONOCE AL EQUIPO + FOTOGRAFÍA GRUPAL COMPACTA
        ========================================================= */
     .team-photo-showcase {
+      max-width: 620px;
+      margin: 0 auto 32px;
       background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.45);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 34px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
     }
 
     .team-photo-frame {
-      position: relative;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(212, 163, 72, 0.32);
+      border: 1px solid rgba(212, 163, 72, 0.28);
       background: #040208;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .team-photo-frame img {
       width: 100%;
-      max-height: 540px;
-      object-fit: cover;
-      object-position: center 22%;
+      max-height: 360px;
+      object-fit: contain;
       display: block;
     }
 
@@ -709,19 +709,19 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 16px 8px 4px;
+      gap: 8px;
+      padding: 12px 6px 2px;
     }
 
     .team-photo-caption strong {
       font-family: 'Syncopate', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
       color: var(--rocket-gold-light);
       letter-spacing: 0.08em;
     }
 
     .team-photo-caption span {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-family: 'Montserrat', sans-serif;
     }
@@ -730,8 +730,8 @@
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.35);
       border-radius: 18px;
-      padding: 20px 26px;
-      margin-bottom: 32px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -748,13 +748,13 @@
     .team-summary-left strong {
       display: block;
       font-family: 'Syncopate', sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--rocket-gold-light);
       letter-spacing: 0.08em;
     }
 
     .team-summary-left span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-family: 'Montserrat', sans-serif;
     }
@@ -770,7 +770,7 @@
       border-radius: 999px;
       background: rgba(4, 2, 8, 0.9);
       border: 1px solid rgba(212, 163, 72, 0.32);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--rocket-gold-light);
@@ -779,30 +779,30 @@
     .members-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .member-card {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.32);
-      border-radius: 20px;
-      padding: 28px 26px;
+      border-radius: 18px;
+      padding: 24px;
       display: flex;
       align-items: flex-start;
-      gap: 18px;
+      gap: 16px;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .member-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--rocket-gold);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
     }
 
     .member-avatar {
-      width: 62px;
-      height: 62px;
-      min-width: 62px;
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
       background: linear-gradient(145deg, #160f24 0%, #040208 100%);
@@ -810,14 +810,14 @@
       align-items: center;
       justify-content: center;
       font-family: 'Syncopate', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--rocket-gold-light);
-      box-shadow: 0 0 18px rgba(212, 163, 72, 0.22);
+      box-shadow: 0 0 16px rgba(212, 163, 72, 0.22);
     }
 
     .member-role {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -826,14 +826,14 @@
     }
 
     .member-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       color: var(--text-white);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 600;
     }
 
     .member-card p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-family: 'Montserrat', sans-serif;
       line-height: 1.55;
@@ -915,7 +915,7 @@
   </nav>
 
   <!-- =========================================================
-       VENTANA 1: INICIO (VISIBLE DESDE EL PRINCIPIO)
+       VENTANA 1: INICIO
        ========================================================= -->
   <div id="ventana-inicio" class="view-window active-view">
     <header class="hero">
@@ -1020,7 +1020,7 @@
   </div>
 
   <!-- =========================================================
-       VENTANA 2: ÍCARO (OCULTA AL INICIO, SE ABRE AL HACER CLIC)
+       VENTANA 2: ÍCARO
        ========================================================= -->
   <div id="ventana-icaro" class="view-window">
     <main class="subwindow-wrap">
@@ -1083,7 +1083,7 @@
   </div>
 
   <!-- =========================================================
-       VENTANA 3: CONOCE AL EQUIPO (OCULTA AL INICIO, SE ABRE AL HACER CLIC)
+       VENTANA 3: CONOCE AL EQUIPO
        ========================================================= -->
   <div id="ventana-equipo" class="view-window">
     <main class="subwindow-wrap">
@@ -1104,14 +1104,19 @@
           </p>
         </div>
 
-        <!-- FOTOGRAFÍA GRUPAL OFICIAL -->
+        <!-- FOTOGRAFÍA GRUPAL COMPACTA CON FALLBACK AUTOMÁTICO -->
         <div class="team-photo-showcase">
           <div class="team-photo-frame">
-            <img src="Foto_grupal.jpg" alt="Fotografía grupal oficial del Equipo TΔLE — Grupo 502, Equipo 05" />
+            <img
+              id="foto-grupal-img"
+              src="Foto_grupal.jpg"
+              alt="Fotografía grupal oficial del Equipo TΔLE — Grupo 502, Equipo 05"
+              onerror="probarRutaFoto(this)"
+            />
           </div>
           <div class="team-photo-caption">
             <strong>TRIPULACIÓN OFICIAL · TΔLE</strong>
-            <span>Campus Sinaloa · Grupo 502 · Equipo 05 · Rocket Tec 2026</span>
+            <span>Campus Sinaloa · Grupo 502 · Equipo 05</span>
           </div>
         </div>
 
@@ -1147,7 +1152,7 @@
             <div>
               <span class="member-role">Propulsión & Rendimiento</span>
               <h3>Integrante 02</h3>
-              <p>Cálculo de relación empuje-peso ($F = ma$), selección de motor y simulación de trayectoria.</p>
+              <p>Cálculo de relación empuje-peso, selección de motor y simulación de trayectoria.</p>
             </div>
           </article>
 
@@ -1183,6 +1188,26 @@
   </footer>
 
   <script>
+    // Si la foto tiene otra capitalización o extensión en GitHub/Windows, la intenta cargar automáticamente
+    const variantesFoto = [
+      "foto_grupal.jpg",
+      "Foto_grupal.JPG",
+      "foto_grupal.JPG",
+      "Foto_grupal.png",
+      "foto_grupal.png",
+      "Foto_grupal.jpeg",
+      "foto_grupal.jpeg"
+    ];
+    let intentoFoto = 0;
+
+    function probarRutaFoto(img) {
+      if (intentoFoto < variantesFoto.length) {
+        img.src = variantesFoto[intentoFoto++];
+      } else {
+        img.onerror = null;
+      }
+    }
+
     function abrirVentana(nombre) {
       const ventanas = {
         inicio: document.getElementById("ventana-inicio"),
