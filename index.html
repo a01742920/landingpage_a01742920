@@ -124,15 +124,17 @@
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 26px;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-white);
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       padding-bottom: 6px;
       position: relative;
       transition: color 0.25s ease;
@@ -202,7 +204,7 @@
     }
 
     .hero-center {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       text-align: center;
     }
@@ -369,13 +371,13 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 26px;
+      padding: 13px 24px;
       border-radius: 999px;
       border: 1.5px solid var(--rocket-gold);
       background: rgba(8, 5, 14, 0.85);
       color: var(--rocket-gold-light);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
@@ -394,12 +396,12 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 24px;
+      padding: 13px 22px;
       border-radius: 999px;
       border: 1px solid rgba(212, 163, 72, 0.42);
       background: rgba(8, 5, 14, 0.68);
       color: var(--text-white);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       transition: all 0.3s ease;
@@ -728,7 +730,7 @@
 
     .subwindow-header {
       text-align: center;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto 36px;
     }
 
@@ -744,8 +746,8 @@
 
     .subwindow-header h1 {
       font-family: 'Syncopate', sans-serif;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      letter-spacing: 0.12em;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      letter-spacing: 0.1em;
       background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -2266,7 +2268,7 @@
     }
 
     /* =========================================================
-       VENTANA 4: GALERÍA DE IMÁGENES (6 ESPACIOS ESPECÍFICOS)
+       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (6 APARTADOS)
        ========================================================= */
     .gallery-nav-pills {
       display: flex;
@@ -2364,7 +2366,6 @@
       z-index: 3;
     }
 
-    /* Sub-pestañas dentro de la imagen (SolidWorks, Terminado, MATLAB) */
     .media-subswitcher {
       position: absolute;
       bottom: 14px;
@@ -2475,7 +2476,6 @@
       margin-bottom: 16px;
     }
 
-    /* Caja destacada: Utilidad del programa / etapa */
     .software-utility-box {
       background: rgba(4, 2, 8, 0.92);
       border: 1px solid rgba(212, 163, 72, 0.35);
@@ -2538,6 +2538,186 @@
     }
 
     /* =========================================================
+       VENTANA 5: LA FÍSICA DEL VUELO
+       ========================================================= */
+    .flight-physics-block {
+      margin-bottom: 52px;
+    }
+
+    .flight-block-header {
+      margin-bottom: 22px;
+    }
+
+    .flight-block-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 6px;
+    }
+
+    .flight-block-title {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Rectángulo maestro dividido en 4 espacios iguales (2x2) */
+    .four-quadrants-rectangle {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .quadrant-slot {
+      padding: 34px 36px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(4, 2, 8, 0.45);
+      transition: background 0.3s ease;
+    }
+
+    .quadrant-slot:hover {
+      background: rgba(212, 163, 72, 0.06);
+    }
+
+    .quadrant-slot:nth-child(1) {
+      border-right: 1px solid rgba(212, 163, 72, 0.28);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.28);
+    }
+
+    .quadrant-slot:nth-child(2) {
+      border-bottom: 1px solid rgba(212, 163, 72, 0.28);
+    }
+
+    .quadrant-slot:nth-child(3) {
+      border-right: 1px solid rgba(212, 163, 72, 0.28);
+    }
+
+    .quadrant-top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 10px;
+    }
+
+    .quadrant-slot h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 10px;
+    }
+
+    .quadrant-placeholder-area {
+      flex: 1;
+      border: 1px dashed rgba(212, 163, 72, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(8, 5, 14, 0.65);
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* 4 apartados independientes para gráficas propias del cohete */
+    .rocket-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .rocket-chart-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.82);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .rocket-chart-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rocket-gold-light);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.9), 0 0 24px rgba(212, 163, 72, 0.16);
+    }
+
+    .rocket-chart-canvas-box {
+      position: relative;
+      height: 290px;
+      background: radial-gradient(circle at center, #160f24 0%, #040208 100%);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .rocket-chart-canvas-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .rocket-chart-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .rocket-chart-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .rocket-chart-body p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .rocket-chart-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 163, 72, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      color: var(--rocket-gold);
+    }
+
+    /* =========================================================
        FOOTER
        ========================================================= */
     footer {
@@ -2571,8 +2751,16 @@
       .aero-bottom-grid,
       .members-grid,
       .our-mission-pillars,
-      .gallery-feature-card {
+      .gallery-feature-card,
+      .four-quadrants-rectangle,
+      .rocket-charts-grid {
         grid-template-columns: 1fr;
+      }
+      .quadrant-slot:nth-child(1),
+      .quadrant-slot:nth-child(2),
+      .quadrant-slot:nth-child(3) {
+        border-right: none;
+        border-bottom: 1px solid rgba(212, 163, 72, 0.28);
       }
       .gallery-media-side {
         border-right: none;
@@ -2587,8 +2775,8 @@
     }
 
     @media (max-width: 640px) {
-      .nav-links { gap: 14px; }
-      .nav-links a { font-size: 0.82rem; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 0.78rem; }
       .countdown-rectangle,
       .our-mission-card,
       .cad-spec-card,
@@ -2599,7 +2787,9 @@
       .physics-subcard,
       .wind-tunnel-card,
       .aero-controls-card,
-      .gallery-info-side {
+      .gallery-info-side,
+      .quadrant-slot,
+      .rocket-chart-body {
         padding: 24px 18px;
       }
       .cad-meta-grid,
@@ -2636,7 +2826,8 @@
       <ul class="nav-links">
         <li><a id="nav-inicio" class="active" onclick="abrirVentana('inicio')">Inicio</a></li>
         <li><a id="nav-icaro" onclick="abrirVentana('icaro')">Ícaro</a></li>
-        <li><a id="nav-galeria" onclick="abrirVentana('galeria')">Galería</a></li>
+        <li><a id="nav-fisica" onclick="abrirVentana('fisica')">La física del vuelo</a></li>
+        <li><a id="nav-galeria" onclick="abrirVentana('galeria')">Experimentación y simulación</a></li>
         <li><a id="nav-equipo" onclick="abrirVentana('equipo')">Conoce al equipo</a></li>
       </ul>
     </div>
@@ -2697,8 +2888,11 @@
             <button type="button" class="btn-pill-gold" onclick="abrirVentana('icaro')">
               Conoce a Ícaro <span>›</span>
             </button>
+            <button type="button" class="btn-pill-subtle" onclick="abrirVentana('fisica')">
+              La física del vuelo <span>›</span>
+            </button>
             <button type="button" class="btn-pill-subtle" onclick="abrirVentana('galeria')">
-              Galería de misión <span>›</span>
+              Experimentación y simulación <span>›</span>
             </button>
             <button type="button" class="btn-pill-subtle" onclick="abrirVentana('equipo')">
               Conoce al equipo <span>›</span>
@@ -3738,7 +3932,7 @@
   </div>
 
   <!-- =========================================================
-       VENTANA 4: GALERÍA DE MISIÓN (6 APARTADOS ESPECÍFICOS)
+       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN
        ========================================================= -->
   <div id="ventana-galeria" class="view-window">
     <main class="subwindow-wrap">
@@ -3748,12 +3942,12 @@
           <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
             ‹ Volver a Inicio
           </button>
-          <span class="window-crumb">BITÁCORA TÉCNICA // MISIÓN GAMMA-502-05</span>
+          <span class="window-crumb">BITÁCORA EXPERIMENTAL // MISIÓN GAMMA-502-05</span>
         </div>
 
         <div class="subwindow-header">
           <span class="section-tag">Evidencia de Ingeniería · Campus Sinaloa</span>
-          <h1>GALERÍA DE INGENIERÍA</h1>
+          <h1>EXPERIMENTACIÓN Y SIMULACIÓN</h1>
           <p>
             Documentación visual de cada fase del desarrollo de <strong>TΔLE-I “Ícaro”</strong>: simulación preliminar, modelado CAD, manufactura aditiva, integración física y modelación matemática.
           </p>
@@ -3769,12 +3963,9 @@
           <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-matlab').scrollIntoView({ behavior: 'smooth' })">06 · MATLAB & Gráficos</button>
         </div>
 
-        <!-- CONTENEDOR DE LOS 6 RECTÁNGULOS AMPLIOS (IMAGEN IZQUIERDA · INFO DERECHA) -->
         <div class="gallery-stack">
 
-          <!-- =========================================================
-               ESPACIO 01: COHETE DISEÑADO EN RPL
-               ========================================================= -->
+          <!-- ESPACIO 01: COHETE DISEÑADO EN RPL -->
           <article id="gal-rpl" class="gallery-feature-card">
             <div class="gallery-media-side">
               <span class="gallery-media-badge">01 · Simulación RPL</span>
@@ -3812,9 +4003,7 @@
             </div>
           </article>
 
-          <!-- =========================================================
-               ESPACIO 02: COMPONENTES DISEÑADOS EN SOLIDWORKS
-               ========================================================= -->
+          <!-- ESPACIO 02: COMPONENTES DISEÑADOS EN SOLIDWORKS -->
           <article id="gal-solidworks" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-solidworks">
               <span class="gallery-media-badge" id="badge-solidworks">02 · SolidWorks · Ensamble CAD</span>
@@ -3825,7 +4014,6 @@
                 onerror="fallbackGaleria(this, 'SOLIDWORKS · ENSAMBLE CAD', 'sw_ensamble.jpg')"
               />
 
-              <!-- SELECTOR DE COMPONENTES CAD EN SOLIDWORKS -->
               <div class="media-subswitcher">
                 <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ensamble.jpg', '02 · SolidWorks · Ensamble CAD', 'SOLIDWORKS · ENSAMBLE CAD', this)">Ensamble</button>
                 <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '02 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
@@ -3862,9 +4050,7 @@
             </div>
           </article>
 
-          <!-- =========================================================
-               ESPACIO 03: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D
-               ========================================================= -->
+          <!-- ESPACIO 03: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D -->
           <article id="gal-impresion3d" class="gallery-feature-card">
             <div class="gallery-media-side">
               <span class="gallery-media-badge">03 · Manufactura Aditiva</span>
@@ -3902,9 +4088,7 @@
             </div>
           </article>
 
-          <!-- =========================================================
-               ESPACIO 04: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE
-               ========================================================= -->
+          <!-- ESPACIO 04: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE -->
           <article id="gal-ensamble" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-ensamble">
               <span class="gallery-media-badge" id="badge-ensamble">04 · Integración & Ensamble</span>
@@ -3949,9 +4133,7 @@
             </div>
           </article>
 
-          <!-- =========================================================
-               ESPACIO 05: FOTOGRAFÍAS DEL COHETE TERMINADO
-               ========================================================= -->
+          <!-- ESPACIO 05: FOTOGRAFÍAS DEL COHETE TERMINADO -->
           <article id="gal-terminado" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-terminado">
               <span class="gallery-media-badge" id="badge-terminado">05 · Vehículo Listo para Vuelo</span>
@@ -3995,9 +4177,7 @@
             </div>
           </article>
 
-          <!-- =========================================================
-               ESPACIO 06: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB
-               ========================================================= -->
+          <!-- ESPACIO 06: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB -->
           <article id="gal-matlab" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-matlab">
               <span class="gallery-media-badge" id="badge-matlab">06 · MATLAB · Código & Script</span>
@@ -4008,7 +4188,6 @@
                 onerror="fallbackGaleria(this, 'MATLAB · SCRIPT DE SIMULACIÓN', 'matlab_codigo.jpg')"
               />
 
-              <!-- SELECTOR ENTRE CAPTURA DE MATLAB Y GRÁFICOS GENERADOS -->
               <div class="media-subswitcher">
                 <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('matlab', 'matlab_codigo.jpg', '06 · MATLAB · Código & Script', 'MATLAB · SCRIPT DE SIMULACIÓN', this)">Código MATLAB</button>
                 <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_altura.jpg', '06 · MATLAB · Gráfica Altura h(t)', 'MATLAB · GRÁFICA ALTURA h(t)', this)">Gráfica h(t)</button>
@@ -4045,6 +4224,190 @@
           </article>
 
         </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VENTANA 5: LA FÍSICA DEL VUELO
+       ========================================================= -->
+  <div id="ventana-fisica" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">ANÁLISIS DINÁMICO // TΔLE-I “ÍCARO”</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Mecánica & Telemetría de Vuelo · Campus Sinaloa</span>
+          <h1>LA FÍSICA DEL VUELO</h1>
+          <p>
+            Fundamentos físicos que gobiernan la trayectoria de <strong>TΔLE-I “Ícaro”</strong> y espacio reservado para el análisis gráfico experimental de nuestro cohete.
+          </p>
+        </div>
+
+        <!-- SECCIÓN 1: RECTÁNGULO DIVIDIDO EN 4 ESPACIOS -->
+        <section class="flight-physics-block">
+          <div class="flight-block-header">
+            <span class="flight-block-kicker">Estructura Conceptual · 4 Cuadrantes</span>
+            <h2 class="flight-block-title">Fundamentos Físicos del Vuelo</h2>
+          </div>
+
+          <div class="four-quadrants-rectangle">
+            <div class="quadrant-slot">
+              <div>
+                <span class="quadrant-top-tag">◈ Espacio 01</span>
+                <h3>Etapa 1 · Propulsión e Impulso</h3>
+              </div>
+              <div class="quadrant-placeholder-area">
+                Espacio reservado para fórmulas, fuerzas y análisis físico de la etapa 01.
+              </div>
+            </div>
+
+            <div class="quadrant-slot">
+              <div>
+                <span class="quadrant-top-tag">◈ Espacio 02</span>
+                <h3>Etapa 2 · Ascenso Inercial (Coast)</h3>
+              </div>
+              <div class="quadrant-placeholder-area">
+                Espacio reservado para fórmulas, fuerzas y análisis físico de la etapa 02.
+              </div>
+            </div>
+
+            <div class="quadrant-slot">
+              <div>
+                <span class="quadrant-top-tag">◈ Espacio 03</span>
+                <h3>Etapa 3 · Apogeo y Eyección</h3>
+              </div>
+              <div class="quadrant-placeholder-area">
+                Espacio reservado para fórmulas, fuerzas y análisis físico de la etapa 03.
+              </div>
+            </div>
+
+            <div class="quadrant-slot">
+              <div>
+                <span class="quadrant-top-tag">◈ Espacio 04</span>
+                <h3>Etapa 4 · Descenso y Recuperación</h3>
+              </div>
+              <div class="quadrant-placeholder-area">
+                Espacio reservado para fórmulas, fuerzas y análisis físico de la etapa 04.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: 4 APARTADOS PARA GRÁFICAS PROPIAS DEL COHETE -->
+        <section class="flight-physics-block" style="margin-bottom: 0;">
+          <div class="flight-block-header">
+            <span class="flight-block-kicker">Resultados Experimentales · TΔLE-I “Ícaro”</span>
+            <h2 class="flight-block-title">Gráficas Propias del Cohete</h2>
+          </div>
+
+          <div class="rocket-charts-grid">
+
+            <!-- APARTADO GRÁFICA 01 -->
+            <article class="rocket-chart-card">
+              <div class="rocket-chart-canvas-box">
+                <span class="gallery-media-badge">Gráfica 01 · TΔLE-I</span>
+                <img
+                  src="grafica_cohete_1.jpg"
+                  alt="Gráfica propia del cohete 01"
+                  onerror="fallbackGaleria(this, 'GRÁFICA DEL COHETE 01', 'grafica_cohete_1.jpg')"
+                />
+              </div>
+              <div class="rocket-chart-body">
+                <div>
+                  <h3>Gráfica 01 · Título de tu Gráfica</h3>
+                  <p>
+                    Espacio listo para agregar la descripción, variables medidas e interpretación física de esta gráfica correspondiente a <strong>TΔLE-I “Ícaro”</strong>.
+                  </p>
+                </div>
+                <div class="rocket-chart-footer">
+                  <span>Misión Gamma-502-05</span>
+                  <span>Archivo: grafica_cohete_1.jpg</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- APARTADO GRÁFICA 02 -->
+            <article class="rocket-chart-card">
+              <div class="rocket-chart-canvas-box">
+                <span class="gallery-media-badge">Gráfica 02 · TΔLE-I</span>
+                <img
+                  src="grafica_cohete_2.jpg"
+                  alt="Gráfica propia del cohete 02"
+                  onerror="fallbackGaleria(this, 'GRÁFICA DEL COHETE 02', 'grafica_cohete_2.jpg')"
+                />
+              </div>
+              <div class="rocket-chart-body">
+                <div>
+                  <h3>Gráfica 02 · Título de tu Gráfica</h3>
+                  <p>
+                    Espacio listo para agregar la descripción, variables medidas e interpretación física de esta gráfica correspondiente a <strong>TΔLE-I “Ícaro”</strong>.
+                  </p>
+                </div>
+                <div class="rocket-chart-footer">
+                  <span>Misión Gamma-502-05</span>
+                  <span>Archivo: grafica_cohete_2.jpg</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- APARTADO GRÁFICA 03 -->
+            <article class="rocket-chart-card">
+              <div class="rocket-chart-canvas-box">
+                <span class="gallery-media-badge">Gráfica 03 · TΔLE-I</span>
+                <img
+                  src="grafica_cohete_3.jpg"
+                  alt="Gráfica propia del cohete 03"
+                  onerror="fallbackGaleria(this, 'GRÁFICA DEL COHETE 03', 'grafica_cohete_3.jpg')"
+                />
+              </div>
+              <div class="rocket-chart-body">
+                <div>
+                  <h3>Gráfica 03 · Título de tu Gráfica</h3>
+                  <p>
+                    Espacio listo para agregar la descripción, variables medidas e interpretación física de esta gráfica correspondiente a <strong>TΔLE-I “Ícaro”</strong>.
+                  </p>
+                </div>
+                <div class="rocket-chart-footer">
+                  <span>Misión Gamma-502-05</span>
+                  <span>Archivo: grafica_cohete_3.jpg</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- APARTADO GRÁFICA 04 -->
+            <article class="rocket-chart-card">
+              <div class="rocket-chart-canvas-box">
+                <span class="gallery-media-badge">Gráfica 04 · TΔLE-I</span>
+                <img
+                  src="grafica_cohete_4.jpg"
+                  alt="Gráfica propia del cohete 04"
+                  onerror="fallbackGaleria(this, 'GRÁFICA DEL COHETE 04', 'grafica_cohete_4.jpg')"
+                />
+              </div>
+              <div class="rocket-chart-body">
+                <div>
+                  <h3>Gráfica 04 · Título de tu Gráfica</h3>
+                  <p>
+                    Espacio listo para agregar la descripción, variables medidas e interpretación física de esta gráfica correspondiente a <strong>TΔLE-I “Ícaro”</strong>.
+                  </p>
+                </div>
+                <div class="rocket-chart-footer">
+                  <span>Misión Gamma-502-05</span>
+                  <span>Archivo: grafica_cohete_4.jpg</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
       </div>
     </main>
   </div>
@@ -4133,6 +4496,7 @@
       const ventanas = {
         inicio: document.getElementById("ventana-inicio"),
         icaro: document.getElementById("ventana-icaro"),
+        fisica: document.getElementById("ventana-fisica"),
         galeria: document.getElementById("ventana-galeria"),
         equipo: document.getElementById("ventana-equipo")
       };
@@ -4140,13 +4504,14 @@
       const enlaces = {
         inicio: document.getElementById("nav-inicio"),
         icaro: document.getElementById("nav-icaro"),
+        fisica: document.getElementById("nav-fisica"),
         galeria: document.getElementById("nav-galeria"),
         equipo: document.getElementById("nav-equipo")
       };
 
       Object.keys(ventanas).forEach((clave) => {
-        ventanas[clave].classList.remove("active-view");
-        enlaces[clave].classList.remove("active");
+        if (ventanas[clave]) ventanas[clave].classList.remove("active-view");
+        if (enlaces[clave]) enlaces[clave].classList.remove("active");
       });
 
       const destino = ventanas[nombre] ? nombre : "inicio";
