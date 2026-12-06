@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -788,7 +789,7 @@
     }
 
     /* =========================================================
-       VENTANA 2: ÍCARO (ESTRUCTURA EDITORIAL + EMBLEMA DESTACADO)
+       VENTANA 2: ÍCARO (CABECERA EDITORIAL + EMBLEMA DESTACADO)
        ========================================================= */
     .icaro-hero-grid {
       display: grid;
@@ -952,58 +953,292 @@
       font-weight: 600;
     }
 
-    .icaro-panel {
-      background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.42);
-      border-radius: 22px;
-      padding: 42px;
+    /* =========================================================
+       SECCIÓN: DISEÑO Y MANUFACTURA (DESPIECE INTERACTIVO CAD)
+       ========================================================= */
+    .design-mfg-section {
+      margin-top: 12px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(212, 163, 72, 0.25);
+    }
+
+    .design-mfg-header {
+      margin-bottom: 26px;
+    }
+
+    .design-mfg-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 6px;
+    }
+
+    .design-mfg-title {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cad-explorer-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 38px;
-      align-items: center;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* PANEL IZQUIERDO: DIAGRAMA VECTORIAL DE DESPIECE */
+    .cad-diagram-box {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.38);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
-    .icaro-panel h2 {
-      font-family: 'Syncopate', sans-serif;
-      color: var(--rocket-gold-light);
-      margin-bottom: 14px;
-      font-size: 1.3rem;
-      letter-spacing: 0.08em;
+    .cad-diagram-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .icaro-panel p {
-      color: var(--text-muted);
+    .cad-diagram-topbar span {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.96rem;
-      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
-    .specs-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .btn-explode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.48);
+      background: rgba(4, 2, 8, 0.9);
+      color: var(--rocket-gold-light);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-explode-toggle:hover {
+      background: rgba(212, 163, 72, 0.2);
+      border-color: var(--rocket-gold-light);
+    }
+
+    .cad-svg-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .cad-svg-stage svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .cad-part-group {
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cad-part-shape {
+      fill: rgba(212, 163, 72, 0.06);
+      stroke: rgba(212, 163, 72, 0.65);
+      stroke-width: 1.6;
+      transition: fill 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
+    }
+
+    .cad-part-group:hover .cad-part-shape {
+      fill: rgba(212, 163, 72, 0.22);
+      stroke: var(--rocket-gold-light);
+    }
+
+    .cad-part-group.active-part .cad-part-shape {
+      fill: rgba(212, 163, 72, 0.68);
+      stroke: #fff3c4;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 10px rgba(250, 225, 157, 0.45));
+    }
+
+    .cad-part-label {
+      fill: var(--text-muted);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      transition: fill 0.25s ease;
+      user-select: none;
+    }
+
+    .cad-part-group.active-part .cad-part-label {
+      fill: var(--rocket-gold-light);
+      font-weight: 700;
+    }
+
+    /* PANEL DERECHO: PESTAÑAS + TARJETA DE DETALLE TÉCNICO */
+    .cad-details-col {
+      display: flex;
+      flex-direction: column;
       gap: 18px;
     }
 
-    .spec-item {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(4, 2, 8, 0.9);
-      border: 1px solid rgba(212, 163, 72, 0.3);
+    .cad-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .spec-item span {
+    .cad-tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      background: rgba(8, 5, 14, 0.88);
+      color: var(--text-muted);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .cad-tab-btn:hover {
+      border-color: var(--rocket-gold);
+      color: var(--text-white);
+    }
+
+    .cad-tab-btn.active-tab {
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      border-color: var(--rocket-gold-light);
+      color: #08050e;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(212, 163, 72, 0.35);
+    }
+
+    .cad-spec-card {
+      flex: 1;
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.38);
+      border-radius: 22px;
+      padding: 30px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cad-spec-subsystem {
       display: block;
+      font-family: 'Chakra Petch', monospace;
       font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 6px;
+    }
+
+    .cad-spec-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 12px;
+    }
+
+    .cad-file-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.34);
+      color: var(--rocket-gold-light);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    .cad-spec-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .cad-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(212, 163, 72, 0.2);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .cad-meta-item span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--rocket-gold);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .spec-item strong {
-      font-size: 1.08rem;
+    .cad-meta-item strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
       color: var(--text-white);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .cad-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cad-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cad-bullet-icon {
+      color: var(--rocket-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     /* =========================================================
@@ -1207,7 +1442,7 @@
     @media (max-width: 960px) {
       .countdown-rectangle,
       .icaro-hero-grid,
-      .icaro-panel,
+      .cad-explorer-grid,
       .members-grid,
       .our-mission-pillars {
         grid-template-columns: 1fr;
@@ -1238,10 +1473,10 @@
       }
       .countdown-rectangle,
       .our-mission-card,
-      .icaro-panel {
+      .cad-spec-card {
         padding: 24px 18px;
       }
-      .specs-list {
+      .cad-meta-grid {
         grid-template-columns: 1fr;
       }
       .member-card {
@@ -1469,9 +1704,9 @@
               <button
                 type="button"
                 class="btn-icaro-primary"
-                onclick="document.getElementById('icaro-ficha-tecnica').scrollIntoView({ behavior: 'smooth' })"
+                onclick="document.getElementById('icaro-diseno-manufactura').scrollIntoView({ behavior: 'smooth' })"
               >
-                Ficha Técnica ↓
+                Diseño y Manufactura ↓
               </button>
               <button type="button" class="btn-icaro-secondary" onclick="abrirVentana('equipo')">
                 Conoce al Equipo ›
@@ -1489,45 +1724,122 @@
           </aside>
         </section>
 
-        <!-- FICHA TÉCNICA E INGENIERÍA DE VUELO -->
-        <div id="icaro-ficha-tecnica" class="icaro-panel">
-          <div>
-            <h2>INGENIERÍA DE VUELO</h2>
-            <p>
-              Ícaro ha sido concebido por el Equipo 05 del Grupo 502 para optimizar la relación empuje-peso y mantener una trayectoria estable hacia su apogeo objetivo en Campus Sinaloa.
-            </p>
-            <p>
-              “Precisión en el diseño, potencia en el impulso.” Su arquitectura integra materiales ligeros de alta resistencia, aletas estabilizadoras diseñadas con precisión aerodinámica y un sistema de recuperación de doble despliegue.
-            </p>
+        <!-- DISEÑO Y MANUFACTURA (DESPIECE INTERACTIVO CAD) -->
+        <section id="icaro-diseno-manufactura" class="design-mfg-section">
+          <div class="design-mfg-header">
+            <span class="design-mfg-kicker">Arquitectura Estructural · TΔLE-I “Ícaro”</span>
+            <h2 class="design-mfg-title">Diseño y manufactura</h2>
           </div>
 
-          <div class="specs-list">
-            <div class="spec-item">
-              <span>Vehículo</span>
-              <strong>TΔLE-I “Ícaro”</strong>
+          <div class="cad-explorer-grid">
+            <!-- PANEL IZQUIERDO: DIAGRAMA VECTORIAL DE DESPIECE -->
+            <div class="cad-diagram-box">
+              <div class="cad-diagram-topbar">
+                <span id="cad-mode-label">Separación de etapas</span>
+                <button type="button" class="btn-explode-toggle" onclick="toggleExplodeView()">
+                  <span id="cad-toggle-icon">⇄</span>
+                  <span id="cad-toggle-text">Ensamblar</span>
+                </button>
+              </div>
+
+              <div class="cad-svg-stage">
+                <svg viewBox="0 0 280 430" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama de despiece de Ícaro">
+                  <!-- EJE CENTRAL DE REFERENCIA -->
+                  <line x1="130" y1="18" x2="130" y2="412" stroke="rgba(212,163,72,0.18)" stroke-dasharray="4 4" stroke-width="1" />
+
+                  <!-- 1. OJIVA -->
+                  <g id="svg-part-ojiva" class="cad-part-group" onclick="seleccionarPieza('ojiva')">
+                    <path class="cad-part-shape" d="M 130 24 Q 104 72 104 114 L 156 114 Q 156 72 130 24 Z" />
+                    <text x="172" y="76" class="cad-part-label">Ojiva</text>
+                  </g>
+
+                  <!-- 2. TAPA DE EYECCIÓN -->
+                  <g id="svg-part-tapa" class="cad-part-group" onclick="seleccionarPieza('tapa')">
+                    <rect class="cad-part-shape" x="104" y="132" width="52" height="10" rx="2" />
+                    <text x="52" y="140" class="cad-part-label">Tapa</text>
+                  </g>
+
+                  <!-- 3. FUSELAJE PRINCIPAL -->
+                  <g id="svg-part-fuselaje" class="cad-part-group" onclick="seleccionarPieza('fuselaje')">
+                    <rect class="cad-part-shape" x="104" y="160" width="52" height="156" rx="2" />
+                    <text x="172" y="236" class="cad-part-label">Fuselaje</text>
+                  </g>
+
+                  <!-- 4. PORTAGUÍA -->
+                  <g id="svg-part-portaguia" class="cad-part-group" onclick="seleccionarPieza('portaguia')">
+                    <rect class="cad-part-shape" x="86" y="216" width="8" height="36" rx="2" />
+                    <text x="26" y="237" class="cad-part-label">Portaguía</text>
+                  </g>
+
+                  <!-- 5. ALERONES ESTABILIZADORES -->
+                  <g id="svg-part-alerones" class="cad-part-group" onclick="seleccionarPieza('alerones')">
+                    <polygon class="cad-part-shape" points="104,264 72,286 72,316 104,310" />
+                    <polygon class="cad-part-shape" points="156,264 188,286 188,316 156,310" />
+                    <text x="198" y="302" class="cad-part-label">Alerones</text>
+                  </g>
+
+                  <!-- 6. PORTAMOTOR -->
+                  <g id="svg-part-portamotor" class="cad-part-group active-part" onclick="seleccionarPieza('portamotor')">
+                    <rect class="cad-part-shape" x="112" y="334" width="36" height="44" rx="2" />
+                    <text x="44" y="360" class="cad-part-label">PortaMotor</text>
+                  </g>
+                </svg>
+              </div>
             </div>
-            <div class="spec-item">
-              <span>Equipo</span>
-              <strong>Grupo 502 · Equipo 05</strong>
-            </div>
-            <div class="spec-item">
-              <span>Propulsión</span>
-              <strong>Combustible Sólido</strong>
-            </div>
-            <div class="spec-item">
-              <span>Recuperación</span>
-              <strong>Doble Despliegue</strong>
-            </div>
-            <div class="spec-item">
-              <span>Sede</span>
-              <strong>Campus Sinaloa</strong>
-            </div>
-            <div class="spec-item">
-              <span>Estado de Misión</span>
-              <strong>Ventana Cerrada</strong>
+
+            <!-- PANEL DERECHO: PESTAÑAS + FICHA DE DETALLE -->
+            <div class="cad-details-col">
+              <div class="cad-tabs-bar" role="tablist">
+                <button type="button" class="cad-tab-btn" data-part="ojiva" onclick="seleccionarPieza('ojiva')">Ojiva</button>
+                <button type="button" class="cad-tab-btn" data-part="tapa" onclick="seleccionarPieza('tapa')">Tapa de Eyección</button>
+                <button type="button" class="cad-tab-btn" data-part="fuselaje" onclick="seleccionarPieza('fuselaje')">Fuselaje Principal</button>
+                <button type="button" class="cad-tab-btn" data-part="portaguia" onclick="seleccionarPieza('portaguia')">Portaguía</button>
+                <button type="button" class="cad-tab-btn" data-part="alerones" onclick="seleccionarPieza('alerones')">Alerones</button>
+                <button type="button" class="cad-tab-btn active-tab" data-part="portamotor" onclick="seleccionarPieza('portamotor')">PortaMotor</button>
+              </div>
+
+              <article class="cad-spec-card">
+                <div>
+                  <span id="cad-detail-subsystem" class="cad-spec-subsystem">PROPULSIÓN & ESTABILIDAD</span>
+                  <h3 id="cad-detail-title" class="cad-spec-title">Montura de Propulsión (PortaMotor)</h3>
+
+                  <div class="cad-file-badge">
+                    <span>◈</span>
+                    <span id="cad-detail-file">Subensamble CAD · TΔLE-I</span>
+                  </div>
+
+                  <p id="cad-detail-desc" class="cad-spec-desc">
+                    Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro manteniendo alineado el centro de gravedad.
+                  </p>
+                </div>
+
+                <div>
+                  <div class="cad-meta-grid">
+                    <div class="cad-meta-item">
+                      <span>MATERIAL & ORIENTACIÓN</span>
+                      <strong id="cad-detail-material">Polímero de alta resistencia · Impresión axial</strong>
+                    </div>
+                    <div class="cad-meta-item">
+                      <span>RESTRICCIÓN TÉRMICA / MASA</span>
+                      <strong id="cad-detail-thermal">Aislamiento térmico en cámara de motor</strong>
+                    </div>
+                  </div>
+
+                  <ul id="cad-detail-bullets" class="cad-bullets">
+                    <li>
+                      <span class="cad-bullet-icon">◎</span>
+                      <span>Transmisión axial directa del empuje durante la fase de combustión sin deformación estructural.</span>
+                    </li>
+                    <li>
+                      <span class="cad-bullet-icon">◎</span>
+                      <span>Canaliza hacia la bahía superior el pulso de eyección para activar el sistema de doble despliegue.</span>
+                    </li>
+                  </ul>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
+        </section>
 
       </div>
     </main>
@@ -1718,6 +2030,148 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    /* =========================================================
+       DATOS E INTERACTIVIDAD DEL VISOR DE DESPIECE DE ÍCARO
+       ========================================================= */
+    const piezasIcaro = {
+      ojiva: {
+        subsystem: "AERODINÁMICA & CARGA ÚTIL",
+        title: "Ojiva Aerodinámica (Cono de Nariz)",
+        file: "Subensamble 01 · Perfil Ojival TΔLE-I",
+        desc: "Perfil frontal diseñado para reducir la resistencia aerodinámica durante el ascenso supersónico/subsónico y alojar en su interior el sensor barométrico de registro de apogeo.",
+        material: "Polímero ligero · Acabado superficial liso",
+        thermal: "Baja carga térmica · Bahía protegida para sensor",
+        bullets: [
+          "Minimiza el arrastre parásito en la fase de máxima velocidad tras el burnout.",
+          "Se libera limpia y controladamente en el apogeo para desplegar el paracaídas principal."
+        ]
+      },
+      tapa: {
+        subsystem: "RECUPERACIÓN & SEPARACIÓN",
+        title: "Mamparo y Tapa de Eyección",
+        file: "Subensamble 02 · Sello de Bahía TΔLE-I",
+        desc: "Interfaz estructural de acoplamiento entre la ojiva y el cuerpo tubular que protege el paracaídas y la electrónica a bordo frente a los gases calientes de eyección.",
+        material: "Polímero estructural · Ajuste por tolerancia",
+        thermal: "Barrera térmica contra gases de eyección",
+        bullets: [
+          "Mantiene la alineación coaxial entre la sección frontal y el fuselaje durante el vuelo.",
+          "Facilita la separación limpia del sistema de recuperación de doble despliegue."
+        ]
+      },
+      fuselaje: {
+        subsystem: "ESTRUCTURA PRINCIPAL",
+        title: "Fuselaje Principal de Ícaro",
+        file: "Subensamble 03 · Cuerpo Tubular TΔLE-I",
+        desc: "Columna estructural cilíndrica que integra la bahía de recuperación, la electrónica de telemetría y la sección de propulsión manteniendo un bajo peso seco.",
+        material: "Estructura ligera de alta resistencia mecánica",
+        thermal: "Estabilidad dimensional bajo cargas axiales",
+        bullets: [
+          "Optimiza la relación empuje-peso para alcanzar el apogeo calculado en simulación.",
+          "Aloja de forma segura el sistema de doble despliegue y el sensor de vuelo."
+        ]
+      },
+      portaguia: {
+        subsystem: "GUIADO DE DESPEGUE",
+        title: "Portaguía de Riel de Lanzamiento",
+        file: "Subensamble 04 · Zapata de Riel TΔLE-I",
+        desc: "Elemento de acoplamiento lateral diseñado para deslizarse con mínima fricción sobre la torre de lanzamiento hasta que el cohete alcanza velocidad aerodinámica estable.",
+        material: "Polímero de baja fricción · Alineación paralela",
+        thermal: "Resistencia al roce mecánico en riel",
+        bullets: [
+          "Garantiza una salida rectilínea y controlada desde la rampa de lanzamiento.",
+          "Evita desviaciones iniciales antes de que los alerones generen sustentación estabilizadora."
+        ]
+      },
+      alerones: {
+        subsystem: "ESTABILIDAD AERODINÁMICA",
+        title: "Alerones Estabilizadores",
+        file: "Subensamble 05 · Conjunto de Aletas TΔLE-I",
+        desc: "Superficies aerodinámicas ubicadas en la sección posterior que desplazan el centro de presión por detrás del centro de gravedad para asegurar estabilidad pasiva.",
+        material: "Perfil aerodinámico rígido de bajo espesor",
+        thermal: "Alta rigidez torsional frente a ráfagas laterales",
+        bullets: [
+          "Mantiene el margen de estabilidad estática positivo durante toda la trayectoria.",
+          "Reduce oscilaciones de cabeceo y guiñada tras abandonar el riel."
+        ]
+      },
+      portamotor: {
+        subsystem: "PROPULSIÓN & ESTABILIDAD",
+        title: "Montura de Propulsión (PortaMotor)",
+        file: "Subensamble 06 · Cámara de Motor TΔLE-I",
+        desc: "Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro.",
+        material: "Polímero de alta resistencia · Impresión axial",
+        thermal: "Aislamiento térmico en cámara de motor",
+        bullets: [
+          "Transmisión axial directa del empuje durante la fase de combustión sin deformación estructural.",
+          "Canaliza hacia arriba el pulso de eyección para activar el sistema de doble despliegue."
+        ]
+      }
+    };
+
+    let estaSeparado = true;
+
+    function seleccionarPieza(clave) {
+      const info = piezasIcaro[clave];
+      if (!info) return;
+
+      document.getElementById("cad-detail-subsystem").textContent = info.subsystem;
+      document.getElementById("cad-detail-title").textContent = info.title;
+      document.getElementById("cad-detail-file").textContent = info.file;
+      document.getElementById("cad-detail-desc").textContent = info.desc;
+      document.getElementById("cad-detail-material").textContent = info.material;
+      document.getElementById("cad-detail-thermal").textContent = info.thermal;
+
+      const lista = document.getElementById("cad-detail-bullets");
+      lista.innerHTML = info.bullets
+        .map(
+          (texto) =>
+            `<li><span class="cad-bullet-icon">◎</span><span>${texto}</span></li>`
+        )
+        .join("");
+
+      document.querySelectorAll(".cad-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active-tab", btn.dataset.part === clave);
+      });
+
+      document.querySelectorAll(".cad-part-group").forEach((grupo) => {
+        grupo.classList.toggle("active-part", grupo.id === `svg-part-${clave}`);
+      });
+    }
+
+    function toggleExplodeView() {
+      estaSeparado = !estaSeparado;
+
+      const ojiva = document.getElementById("svg-part-ojiva");
+      const tapa = document.getElementById("svg-part-tapa");
+      const fuselaje = document.getElementById("svg-part-fuselaje");
+      const portaguia = document.getElementById("svg-part-portaguia");
+      const alerones = document.getElementById("svg-part-alerones");
+      const portamotor = document.getElementById("svg-part-portamotor");
+
+      if (estaSeparado) {
+        ojiva.style.transform = "translate(0px, 0px)";
+        tapa.style.transform = "translate(0px, 0px)";
+        fuselaje.style.transform = "translate(0px, 0px)";
+        portaguia.style.transform = "translate(0px, 0px)";
+        alerones.style.transform = "translate(0px, 0px)";
+        portamotor.style.transform = "translate(0px, 0px)";
+        document.getElementById("cad-mode-label").textContent = "Separación de etapas";
+        document.getElementById("cad-toggle-text").textContent = "Ensamblar";
+      } else {
+        ojiva.style.transform = "translate(0px, 46px)";
+        tapa.style.transform = "translate(0px, 28px)";
+        fuselaje.style.transform = "translate(0px, 0px)";
+        portaguia.style.transform = "translate(10px, 0px)";
+        alerones.style.transform = "translate(0px, 0px)";
+        portamotor.style.transform = "translate(0px, -22px)";
+        document.getElementById("cad-mode-label").textContent = "Vehículo ensamblado";
+        document.getElementById("cad-toggle-text").textContent = "Separar etapas";
+      }
+    }
+
+    /* =========================================================
+       RELOJ CUENTA REGRESIVA
+       ========================================================= */
     const targetDate = new Date("2026-04-12T12:00:00").getTime();
 
     function updateCountdown() {
