@@ -728,7 +728,7 @@
 
     .subwindow-header {
       text-align: center;
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto 36px;
     }
 
@@ -2266,47 +2266,41 @@
     }
 
     /* =========================================================
-       VENTANA 4: GALERÍA DE IMÁGENES (IMAGEN IZQUIERDA · INFO DERECHA)
+       VENTANA 4: GALERÍA DE IMÁGENES (6 ESPACIOS ESPECÍFICOS)
        ========================================================= */
-    .gallery-filter-bar {
+    .gallery-nav-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 34px;
+      gap: 9px;
+      margin-bottom: 36px;
     }
 
-    .gallery-filter-btn {
-      padding: 9px 18px;
+    .gallery-jump-btn {
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(212, 163, 72, 0.34);
       background: rgba(8, 5, 14, 0.88);
       color: var(--text-muted);
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .gallery-filter-btn:hover {
-      border-color: var(--rocket-gold);
-      color: var(--text-white);
-    }
-
-    .gallery-filter-btn.active {
-      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+    .gallery-jump-btn:hover {
       border-color: var(--rocket-gold-light);
-      color: #08050e;
-      font-weight: 700;
-      box-shadow: 0 6px 20px rgba(212, 163, 72, 0.35);
+      color: var(--rocket-gold-light);
+      background: rgba(212, 163, 72, 0.16);
+      transform: translateY(-2px);
     }
 
     .gallery-stack {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 32px;
     }
 
     .gallery-feature-card {
@@ -2316,9 +2310,10 @@
       border: 1px solid rgba(212, 163, 72, 0.42);
       border-radius: 24px;
       overflow: hidden;
-      min-height: 360px;
+      min-height: 390px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82);
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      scroll-margin-top: 105px;
     }
 
     .gallery-feature-card:hover {
@@ -2327,16 +2322,13 @@
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.92), 0 0 28px rgba(212, 163, 72, 0.16);
     }
 
-    .gallery-feature-card.hidden-item {
-      display: none;
-    }
-
     .gallery-media-side {
       position: relative;
       background: radial-gradient(circle at center, #160f24 0%, #040208 100%);
       border-right: 1px solid rgba(212, 163, 72, 0.28);
-      min-height: 340px;
+      min-height: 370px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
@@ -2360,8 +2352,8 @@
       left: 16px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(4, 2, 8, 0.88);
-      border: 1px solid rgba(212, 163, 72, 0.5);
+      background: rgba(4, 2, 8, 0.9);
+      border: 1px solid rgba(212, 163, 72, 0.52);
       color: var(--rocket-gold-light);
       font-family: 'Chakra Petch', monospace;
       font-size: 0.74rem;
@@ -2369,13 +2361,56 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       backdrop-filter: blur(8px);
-      z-index: 2;
+      z-index: 3;
+    }
+
+    /* Sub-pestañas dentro de la imagen (SolidWorks, Terminado, MATLAB) */
+    .media-subswitcher {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(4, 2, 8, 0.88);
+      border: 1px solid rgba(212, 163, 72, 0.38);
+      backdrop-filter: blur(10px);
+    }
+
+    .media-sub-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.35);
+      background: rgba(11, 7, 20, 0.9);
+      color: var(--text-muted);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .media-sub-btn:hover {
+      border-color: var(--rocket-gold-light);
+      color: var(--text-white);
+    }
+
+    .media-sub-btn.active {
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      border-color: var(--rocket-gold-light);
+      color: #08050e;
+      font-weight: 700;
     }
 
     .gallery-placeholder-box {
       width: 100%;
       height: 100%;
-      padding: 28px;
+      padding: 36px 28px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2386,9 +2421,9 @@
     }
 
     .gallery-placeholder-box svg {
-      width: 74px;
-      height: 74px;
-      opacity: 0.85;
+      width: 72px;
+      height: 72px;
+      opacity: 0.88;
     }
 
     .gallery-placeholder-box strong {
@@ -2399,8 +2434,9 @@
 
     .gallery-placeholder-box span {
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
+      max-width: 340px;
     }
 
     .gallery-info-side {
@@ -2408,7 +2444,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     .gallery-info-kicker {
@@ -2419,55 +2455,84 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--rocket-gold);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .gallery-info-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-size: clamp(1.4rem, 2.4vw, 1.88rem);
       font-weight: 700;
       line-height: 1.25;
       color: var(--text-white);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .gallery-info-desc {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.78;
+      font-size: 0.95rem;
+      line-height: 1.72;
       color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Caja destacada: Utilidad del programa / etapa */
+    .software-utility-box {
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.35);
+      border-left: 3.5px solid var(--rocket-gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .software-utility-box span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+      margin-bottom: 5px;
+    }
+
+    .software-utility-box p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.87rem;
+      line-height: 1.62;
+      color: var(--text-white);
+      margin: 0;
     }
 
     .gallery-info-footer {
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid rgba(212, 163, 72, 0.22);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .gallery-meta-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .gallery-tag {
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(4, 2, 8, 0.92);
       border: 1px solid rgba(212, 163, 72, 0.3);
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       letter-spacing: 0.08em;
       color: var(--rocket-gold-light);
     }
 
     .gallery-file-hint {
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--rocket-gold);
       letter-spacing: 0.06em;
     }
@@ -2512,7 +2577,7 @@
       .gallery-media-side {
         border-right: none;
         border-bottom: 1px solid rgba(212, 163, 72, 0.28);
-        min-height: 260px;
+        min-height: 290px;
       }
       .icaro-emblem-card { margin: 0 auto; }
       .countdown-rect-info { text-align: center; }
@@ -3164,9 +3229,7 @@
           </div>
         </section>
 
-        <!-- =========================================================
-             CATEGORÍA 3: MODELACIÓN FÍSICA DEL DESCENSO
-             ========================================================= -->
+        <!-- CATEGORÍA 3: MODELACIÓN FÍSICA DEL DESCENSO -->
         <section id="icaro-modelacion-fisica" class="physics-model-section">
           <div class="design-mfg-header">
             <span class="design-mfg-kicker">Fundamento Matemático & Dinámica · TΔLE-I “Ícaro”</span>
@@ -3407,9 +3470,7 @@
           </div>
         </section>
 
-        <!-- =========================================================
-             CATEGORÍA 4: SIMULACIONES AERODINÁMICAS (TÚNEL DE VIENTO CFD)
-             ========================================================= -->
+        <!-- CATEGORÍA 4: SIMULACIONES AERODINÁMICAS (TÚNEL DE VIENTO CFD) -->
         <section id="icaro-simulaciones-aero" class="aero-sim-section">
           <div class="design-mfg-header">
             <span class="design-mfg-kicker">Dinámica de Fluidos Computacional · Flujo Subsónico</span>
@@ -3677,7 +3738,7 @@
   </div>
 
   <!-- =========================================================
-       VENTANA 4: GALERÍA DE IMÁGENES (IMAGEN IZQUIERDA · INFO DERECHA)
+       VENTANA 4: GALERÍA DE MISIÓN (6 APARTADOS ESPECÍFICOS)
        ========================================================= -->
   <div id="ventana-galeria" class="view-window">
     <main class="subwindow-wrap">
@@ -3687,178 +3748,298 @@
           <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
             ‹ Volver a Inicio
           </button>
-          <span class="window-crumb">ARCHIVO VISUAL // MISIÓN GAMMA-502-05</span>
+          <span class="window-crumb">BITÁCORA TÉCNICA // MISIÓN GAMMA-502-05</span>
         </div>
 
         <div class="subwindow-header">
-          <span class="section-tag">Bitácora Fotográfica · Campus Sinaloa</span>
-          <h1>GALERÍA DE MISIÓN</h1>
+          <span class="section-tag">Evidencia de Ingeniería · Campus Sinaloa</span>
+          <h1>GALERÍA DE INGENIERÍA</h1>
           <p>
-            Registro visual detallado de la manufactura, pruebas experimentales, integración de telemetría y operaciones de vuelo de TΔLE-I “Ícaro”.
+            Documentación visual de cada fase del desarrollo de <strong>TΔLE-I “Ícaro”</strong>: simulación preliminar, modelado CAD, manufactura aditiva, integración física y modelación matemática.
           </p>
         </div>
 
-        <!-- FILTROS DE CATEGORÍA -->
-        <div class="gallery-filter-bar" role="tablist">
-          <button type="button" class="gallery-filter-btn active" onclick="filtrarGaleria('todas', this)">Todas las capturas</button>
-          <button type="button" class="gallery-filter-btn" onclick="filtrarGaleria('manufactura', this)">Manufactura & CAD</button>
-          <button type="button" class="gallery-filter-btn" onclick="filtrarGaleria('pruebas', this)">Pruebas Empíricas</button>
-          <button type="button" class="gallery-filter-btn" onclick="filtrarGaleria('equipo', this)">Operaciones & Equipo</button>
+        <!-- ACCESO RÁPIDO A LOS 6 ESPACIOS -->
+        <div class="gallery-nav-pills">
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-rpl').scrollIntoView({ behavior: 'smooth' })">01 · Diseño RPL</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-solidworks').scrollIntoView({ behavior: 'smooth' })">02 · SolidWorks</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-impresion3d').scrollIntoView({ behavior: 'smooth' })">03 · Impresión 3D</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-ensamble').scrollIntoView({ behavior: 'smooth' })">04 · Ensamble</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-terminado').scrollIntoView({ behavior: 'smooth' })">05 · Cohete Terminado</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-matlab').scrollIntoView({ behavior: 'smooth' })">06 · MATLAB & Gráficos</button>
         </div>
 
-        <!-- TARJETAS HORIZONTALES AMPLIAS (IMAGEN IZQUIERDA · INFO DERECHA) -->
+        <!-- CONTENEDOR DE LOS 6 RECTÁNGULOS AMPLIOS (IMAGEN IZQUIERDA · INFO DERECHA) -->
         <div class="gallery-stack">
 
-          <!-- TARJETA 01 -->
-          <article class="gallery-feature-card" data-category="manufactura">
+          <!-- =========================================================
+               ESPACIO 01: COHETE DISEÑADO EN RPL
+               ========================================================= -->
+          <article id="gal-rpl" class="gallery-feature-card">
             <div class="gallery-media-side">
-              <span class="gallery-media-badge">01 · Manufactura</span>
+              <span class="gallery-media-badge">01 · Simulación RPL</span>
               <img
-                src="galeria_manufactura.jpg"
-                alt="Impresión 3D en PLA-AERO y ensamblaje de TΔLE-I Ícaro"
-                onerror="fallbackGaleria(this, 'MANUFACTURA PLA-AERO', 'galeria_manufactura.jpg')"
+                src="cohete_rpl.jpg"
+                alt="Diseño y simulación del cohete TΔLE-I Ícaro en RPL"
+                onerror="fallbackGaleria(this, 'DISEÑO EN RPL', 'cohete_rpl.jpg')"
               />
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Manufactura Aditiva & Fuselaje · Etapa 01</span>
-                <h2 class="gallery-info-title">Impresión 3D en PLA-AERO e Integración Estructural</h2>
+                <span class="gallery-info-kicker">Fase 01 · Conceptualización & Estabilidad</span>
+                <h2 class="gallery-info-title">Cohete Diseñado en RPL</h2>
                 <p class="gallery-info-desc">
-                  Fabricación de la ojiva parabólica, los alerones estabilizadores, el portaguía y el portamotor mediante filamento espumante ligero PLA-AERO, acoplados al cuerpo tubular de opalina ignífuga para optimizar la relación empuje-peso sin comprometer la rigidez aerodinámica.
+                  Modelado preliminar de la configuración aerodinámica completa de <strong>TΔLE-I “Ícaro”</strong>, definiendo las dimensiones del fuselaje, la geometría de la ojiva, la distribución de masas y la posición relativa entre el Centro de Gravedad (CG) y el Centro de Presión (CP) junto con el perfil de empuje del motor Estes A10-3T.
                 </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del programa (RPL)</span>
+                  <p>
+                    Permite simular la trayectoria de vuelo completa antes de fabricar una sola pieza, validando el margen estático de estabilidad, la velocidad de salida de la torre de lanzamiento y una primera estimación del apogeo y tiempo de retardo óptimo para el paracaídas.
+                  </p>
+                </div>
               </div>
 
               <div class="gallery-info-footer">
                 <div class="gallery-meta-tags">
-                  <span class="gallery-tag">PLA-AERO</span>
+                  <span class="gallery-tag">Estabilidad CG / CP</span>
+                  <span class="gallery-tag">Motor A10-3T</span>
+                  <span class="gallery-tag">Perfil de Vuelo</span>
+                </div>
+                <span class="gallery-file-hint">Archivo: cohete_rpl.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- =========================================================
+               ESPACIO 02: COMPONENTES DISEÑADOS EN SOLIDWORKS
+               ========================================================= -->
+          <article id="gal-solidworks" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-solidworks">
+              <span class="gallery-media-badge" id="badge-solidworks">02 · SolidWorks · Ensamble CAD</span>
+              <img
+                id="img-solidworks"
+                src="sw_ensamble.jpg"
+                alt="Componentes diseñados en SolidWorks"
+                onerror="fallbackGaleria(this, 'SOLIDWORKS · ENSAMBLE CAD', 'sw_ensamble.jpg')"
+              />
+
+              <!-- SELECTOR DE COMPONENTES CAD EN SOLIDWORKS -->
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ensamble.jpg', '02 · SolidWorks · Ensamble CAD', 'SOLIDWORKS · ENSAMBLE CAD', this)">Ensamble</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '02 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_alerones.jpg', '02 · SolidWorks · Alerones', 'SOLIDWORKS · ALERONES', this)">Alerones</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portamotor.jpg', '02 · SolidWorks · Portamotor', 'SOLIDWORKS · PORTAMOTOR', this)">Portamotor</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portaguia.jpg', '02 · SolidWorks · Portaguía', 'SOLIDWORKS · PORTAGUÍA', this)">Portaguía</button>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 02 · Diseño Mecánico Paramétrico 3D</span>
+                <h2 class="gallery-info-title">Componentes Diseñados en SolidWorks</h2>
+                <p class="gallery-info-desc">
+                  Modelado tridimensional de alta precisión de los componentes estructurales críticos de Ícaro: ojiva con bahía ventilada para el altímetro Estes, alerones estabilizadores, portamotor con centrado axial y portaguía lateral. Puedes alternar entre los diferentes modelos en el visor izquierdo.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del programa (SolidWorks)</span>
+                  <p>
+                    Facilita el diseño paramétrico con tolerancias milimétricas para asegurar un ajuste exacto entre piezas, permite calcular propiedades físicas reales (volumen, masa y centro de gravedad) y exporta mallas limpias en formato STL listas para manufactura aditiva.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Modelado CAD 3D</span>
+                  <span class="gallery-tag">Tolerancias de Ajuste</span>
+                  <span class="gallery-tag">Exportación STL</span>
+                </div>
+                <span class="gallery-file-hint" id="hint-solidworks">Archivo: sw_ensamble.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- =========================================================
+               ESPACIO 03: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D
+               ========================================================= -->
+          <article id="gal-impresion3d" class="gallery-feature-card">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">03 · Manufactura Aditiva</span>
+              <img
+                src="evidencia_impresion3d.jpg"
+                alt="Evidencia del proceso de impresión 3D en PLA-AERO"
+                onerror="fallbackGaleria(this, 'IMPRESIÓN 3D · PLA-AERO', 'evidencia_impresion3d.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 03 · Fabricación de Piezas Ligeras</span>
+                <h2 class="gallery-info-title">Evidencia del Proceso de Impresión 3D</h2>
+                <p class="gallery-info-desc">
+                  Registro fotográfico de la fabricación por deposición fundida (FDM) utilizando filamento espumante ligero <strong>PLA-AERO</strong>, calibrando temperatura de extrusión, porcentaje de relleno y altura de capa para producir piezas aerodinámicas resistentes con una fracción del peso del PLA convencional.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de la manufactura 3D y software laminador (Slicer)</span>
+                  <p>
+                    El software laminador convierte los modelos CAD en instrucciones G-Code optimizadas, permitiendo controlar con precisión la densidad de relleno, el grosor de pared y los soportes para minimizar el peso muerto del cohete y maximizar la altura alcanzada.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Filamento PLA-AERO</span>
+                  <span class="gallery-tag">Reducción de Peso</span>
+                  <span class="gallery-tag">G-Code Calibrado</span>
+                </div>
+                <span class="gallery-file-hint">Archivo: evidencia_impresion3d.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- =========================================================
+               ESPACIO 04: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE
+               ========================================================= -->
+          <article id="gal-ensamble" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-ensamble">
+              <span class="gallery-media-badge" id="badge-ensamble">04 · Integración & Ensamble</span>
+              <img
+                id="img-ensamble"
+                src="proceso_ensamble_1.jpg"
+                alt="Fotografías del proceso de ensamble de TΔLE-I Ícaro"
+                onerror="fallbackGaleria(this, 'PROCESO DE ENSAMBLE', 'proceso_ensamble_1.jpg')"
+              />
+
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_1.jpg', '04 · Ensamble · Fuselaje y Alerones', 'ENSAMBLE · FUSELAJE', this)">Fuselaje</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_2.jpg', '04 · Ensamble · Sistema Recuperación', 'ENSAMBLE · RECUPERACIÓN', this)">Recuperación</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_3.jpg', '04 · Ensamble · Aviónica y Motor', 'ENSAMBLE · AVIÓNICA', this)">Aviónica</button>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 04 · Integración Estructural y Aviónica</span>
+                <h2 class="gallery-info-title">Fotografías del Proceso de Ensamble</h2>
+                <p class="gallery-info-desc">
+                  Documentación paso a paso de la unión entre el tubo estructural de opalina ignífuga, el alineamiento simétrico de los alerones a 120°, la fijación del portamotor interno, el plegado del paracaídas octagonal y la integración del altímetro barométrico Estes dentro de la ojiva.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de la integración y control dimensional</span>
+                  <p>
+                    Garantiza la simetría axial de las superficies estabilizadoras para evitar giros erráticos en vuelo, verifica que la ojiva se desprenda sin fricción excesiva durante la eyección y asegura que el centro de gravedad real coincida con el modelo teórico.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Alineación Simétrica</span>
                   <span class="gallery-tag">Opalina Ignífuga</span>
-                  <span class="gallery-tag">Tolerancia ±0.2 mm</span>
+                  <span class="gallery-tag">Prueba de Eyección</span>
                 </div>
-                <span class="gallery-file-hint">TΔLE-I · Subensamble</span>
+                <span class="gallery-file-hint" id="hint-ensamble">Archivo: proceso_ensamble_1.jpg</span>
               </div>
             </div>
           </article>
 
-          <!-- TARJETA 02 -->
-          <article class="gallery-feature-card" data-category="pruebas">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">02 · Recuperación</span>
+          <!-- =========================================================
+               ESPACIO 05: FOTOGRAFÍAS DEL COHETE TERMINADO
+               ========================================================= -->
+          <article id="gal-terminado" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-terminado">
+              <span class="gallery-media-badge" id="badge-terminado">05 · Vehículo Listo para Vuelo</span>
               <img
-                src="galeria_paracaidas.jpg"
-                alt="Pruebas de caída controlada y calibración del paracaídas"
-                onerror="fallbackGaleria(this, 'PRUEBAS DE PARACAÍDAS', 'galeria_paracaidas.jpg')"
+                id="img-terminado"
+                src="cohete_terminado_1.jpg"
+                alt="Fotografías del cohete terminado TΔLE-I Ícaro"
+                onerror="fallbackGaleria(this, 'COHETE TERMINADO · TΔLE-I', 'cohete_terminado_1.jpg')"
               />
+
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_1.jpg', '05 · Cohete Terminado · Vista General', 'TΔLE-I · VISTA GENERAL', this)">Vista General</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_2.jpg', '05 · Cohete Terminado · Detalle Acabado', 'TΔLE-I · DETALLE', this)">Detalle Acabado</button>
+              </div>
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Ingeniería Empírica · Drop Tests</span>
-                <h2 class="gallery-info-title">Calibración y Pruebas de Descenso del Paracaídas</h2>
+                <span class="gallery-info-kicker">Fase 05 · Inspección Final Pre-Lanzamiento</span>
+                <h2 class="gallery-info-title">Fotografías del Cohete Terminado</h2>
                 <p class="gallery-info-desc">
-                  Evaluación experimental en campo de la campana octagonal de 32 cm con orificio estabilizador (spill hole). Utilizando un lastre calibrado a la masa seca de Ícaro, se cronometró la velocidad terminal de 3.6 m/s para garantizar la integridad del altímetro barométrico al aterrizar.
+                  Resultado final del vehículo aeroespacial <strong>TΔLE-I “Ícaro”</strong> tras concluir el acabado aerodinámico, la rotulación oficial del Equipo 05 (Grupo 502) y el pesaje final en báscula de precisión previo a su colocación en la plataforma de lanzamiento en Campus Sinaloa.
                 </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de la verificación final y pesaje de vuelo</span>
+                  <p>
+                    Permite registrar la masa seca exacta del cohete terminado para alimentar por última vez los algoritmos de predicción antes del encendido, asegurando que la teoría y la configuración física real estén 100 % sincronizadas.
+                  </p>
+                </div>
               </div>
 
               <div class="gallery-info-footer">
                 <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Diámetro 32 cm</span>
-                  <span class="gallery-tag">Cd = 0.82</span>
-                  <span class="gallery-tag">Vt = 3.6 m/s</span>
+                  <span class="gallery-tag">TΔLE-I “Ícaro”</span>
+                  <span class="gallery-tag">Inspección Pre-Vuelo</span>
+                  <span class="gallery-tag">Misión Gamma-502-05</span>
                 </div>
-                <span class="gallery-file-hint">Fase 01 · Empírica</span>
+                <span class="gallery-file-hint" id="hint-terminado">Archivo: cohete_terminado_1.jpg</span>
               </div>
             </div>
           </article>
 
-          <!-- TARJETA 03 -->
-          <article class="gallery-feature-card" data-category="manufactura">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">03 · Telemetría & Propulsión</span>
+          <!-- =========================================================
+               ESPACIO 06: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB
+               ========================================================= -->
+          <article id="gal-matlab" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-matlab">
+              <span class="gallery-media-badge" id="badge-matlab">06 · MATLAB · Código & Script</span>
               <img
-                src="galeria_avionica.jpg"
-                alt="Integración del altímetro Estes y motor A10-3T"
-                onerror="fallbackGaleria(this, 'ALTÍMETRO & MOTOR A10-3T', 'galeria_avionica.jpg')"
+                id="img-matlab"
+                src="matlab_codigo.jpg"
+                alt="Captura de código y gráficos diseñados en MATLAB"
+                onerror="fallbackGaleria(this, 'MATLAB · SCRIPT DE SIMULACIÓN', 'matlab_codigo.jpg')"
               />
+
+              <!-- SELECTOR ENTRE CAPTURA DE MATLAB Y GRÁFICOS GENERADOS -->
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('matlab', 'matlab_codigo.jpg', '06 · MATLAB · Código & Script', 'MATLAB · SCRIPT DE SIMULACIÓN', this)">Código MATLAB</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_altura.jpg', '06 · MATLAB · Gráfica Altura h(t)', 'MATLAB · GRÁFICA ALTURA h(t)', this)">Gráfica h(t)</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_velocidad.jpg', '06 · MATLAB · Gráfica Velocidad v(t)', 'MATLAB · GRÁFICA VELOCIDAD v(t)', this)">Gráfica v(t)</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_aceleracion.jpg', '06 · MATLAB · Gráfica Aceleración a(t)', 'MATLAB · GRÁFICA ACELERACIÓN a(t)', this)">Gráfica a(t)</button>
+              </div>
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Aviónica & Propulsión · Sistemas Críticos</span>
-                <h2 class="gallery-info-title">Integración del Altímetro Estes y Propulsor A10-3T</h2>
+                <span class="gallery-info-kicker">Fase 06 · Modelación Numérica & Análisis de Datos</span>
+                <h2 class="gallery-info-title">MATLAB y Gráficos de Simulación</h2>
                 <p class="gallery-info-desc">
-                  Montaje del sensor barométrico digital en la bahía ventilada de la ojiva y verificación de ajuste del motor de combustible sólido Estes A10-3T con retardo de 3 segundos, asegurando el registro preciso del apogeo para su contraste contra el modelo matemático.
+                  Implementación computacional de las ecuaciones diferenciales de movimiento de <strong>TΔLE-I “Ícaro”</strong> y visualización de las curvas de altitud <em>h(t)</em>, velocidad <em>v(t)</em> y aceleración <em>a(t)</em> diseñadas en MATLAB. Usa las pestañas inferiores en la imagen para alternar entre el entorno de código y los gráficos generados.
                 </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del programa (MATLAB)</span>
+                  <p>
+                    Resuelve numéricamente las ecuaciones no lineales del vuelo (integrando el empuje variable del motor, la pérdida de masa del propelente y el arrastre aerodinámico cuadrático), generando gráficas de alta precisión para predecir el apogeo matemático y contrastarlo con los datos reales del altímetro Estes.
+                  </p>
+                </div>
               </div>
 
               <div class="gallery-info-footer">
                 <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Altímetro Estes</span>
-                  <span class="gallery-tag">Estes A10-3T</span>
-                  <span class="gallery-tag">Impulso 2.5 N·s</span>
+                  <span class="gallery-tag">Ecuaciones Diferenciales</span>
+                  <span class="gallery-tag">Gráficas h(t), v(t), a(t)</span>
+                  <span class="gallery-tag">Predicción de Apogeo</span>
                 </div>
-                <span class="gallery-file-hint">Telemetría a bordo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- TARJETA 04 -->
-          <article class="gallery-feature-card" data-category="equipo">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">04 · Tripulación</span>
-              <img
-                src="Foto_grupal.jpg"
-                alt="Equipo TΔLE Grupo 502 Equipo 05 en Campus Sinaloa"
-                onerror="probarRutaFoto(this)"
-              />
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Equipo 05 · Grupo 502 · Campus Sinaloa</span>
-                <h2 class="gallery-info-title">Tripulación Oficial TΔLE — Rocket Tec 2026</h2>
-                <p class="gallery-info-desc">
-                  Integrantes del equipo TΔLE en el Tecnológico de Monterrey, Campus Sinaloa, durante las sesiones de validación matemática, manufactura estructural e identidad visual previa al lanzamiento oficial de la misión Gamma-502-05.
-                </p>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Campus Sinaloa</span>
-                  <span class="gallery-tag">Grupo 502</span>
-                  <span class="gallery-tag">Equipo 05</span>
-                </div>
-                <span class="gallery-file-hint">Misión Gamma-502-05</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- TARJETA 05 -->
-          <article class="gallery-feature-card" data-category="pruebas">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">05 · Emblema & Misión</span>
-              <img
-                src="logotipotale_2.jpg"
-                alt="Identidad visual oficial TΔLE Rocket Tec"
-              />
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Identidad Aeroespacial · TΔLE</span>
-                <h2 class="gallery-info-title">Insignia Oficial de Misión TΔLE-I “Ícaro”</h2>
-                <p class="gallery-info-desc">
-                  Emblema oficial diseñado para representar la fusión entre el cálculo predictivo (Delta Δ) y la exploración aeroespacial estudiantil en Sinaloa, acompañando cada etapa de diseño, simulación aerodinámica y vuelo experimental.
-                </p>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Identidad Visual</span>
-                  <span class="gallery-tag">Rocket Tec 2026</span>
-                  <span class="gallery-tag">TΔLE-I</span>
-                </div>
-                <span class="gallery-file-hint">Insignia Oficial</span>
+                <span class="gallery-file-hint" id="hint-matlab">Archivo: matlab_codigo.jpg</span>
               </div>
             </div>
           </article>
@@ -3899,9 +4080,16 @@
     function fallbackGaleria(img, tituloPlaceholder, nombreArchivo) {
       const contenedor = img.parentElement;
       if (!contenedor) return;
-      img.remove();
-      const box = document.createElement("div");
-      box.className = "gallery-placeholder-box";
+      img.style.display = "none";
+
+      let box = contenedor.querySelector(".gallery-placeholder-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "gallery-placeholder-box";
+        contenedor.appendChild(box);
+      }
+
+      box.style.display = "flex";
       box.innerHTML = `
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="6" y="12" width="52" height="40" rx="6" stroke="#d4a348" stroke-width="2"/>
@@ -3909,24 +4097,36 @@
           <path d="M10 46L25 33L36 42L45 34L54 46" stroke="#fae19d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <strong>${tituloPlaceholder}</strong>
-        <span>Coloca la imagen "${nombreArchivo}" en tu carpeta para visualizarla aquí</span>
+        <span>Guarda tu imagen como "${nombreArchivo}" en la carpeta del proyecto para mostrarla aquí</span>
       `;
-      contenedor.appendChild(box);
     }
 
-    function filtrarGaleria(categoria, botonActivo) {
-      document.querySelectorAll(".gallery-filter-btn").forEach((btn) => {
+    function cambiarVistaGaleria(grupo, archivo, textoBadge, textoPlaceholder, botonActivo) {
+      const contenedor = document.getElementById(`media-box-${grupo}`);
+      const img = document.getElementById(`img-${grupo}`);
+      const badge = document.getElementById(`badge-${grupo}`);
+      const hint = document.getElementById(`hint-${grupo}`);
+
+      if (!contenedor || !img) return;
+
+      contenedor.querySelectorAll(".media-sub-btn").forEach((btn) => {
         btn.classList.remove("active");
       });
       if (botonActivo) botonActivo.classList.add("active");
 
-      document.querySelectorAll(".gallery-feature-card").forEach((tarjeta) => {
-        if (categoria === "todas" || tarjeta.dataset.category === categoria) {
-          tarjeta.classList.remove("hidden-item");
-        } else {
-          tarjeta.classList.add("hidden-item");
-        }
-      });
+      if (badge) badge.textContent = textoBadge;
+      if (hint) hint.textContent = `Archivo: ${archivo}`;
+
+      const placeholderExistente = contenedor.querySelector(".gallery-placeholder-box");
+      if (placeholderExistente) {
+        placeholderExistente.style.display = "none";
+      }
+
+      img.style.display = "block";
+      img.onerror = function () {
+        fallbackGaleria(img, textoPlaceholder, archivo);
+      };
+      img.src = archivo;
     }
 
     function abrirVentana(nombre, seccionId = null) {
