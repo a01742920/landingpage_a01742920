@@ -1,111 +1,18 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TΔLE — Ciencia · Ingeniería · Exploración</title>
-  <!-- Tus estilos CSS originales se mantienen intactos aquí -->
-  <style>
-    /* ... (Mantén aquí todo el bloque <style> de tu archivo original) ... */
-  </style>
-</head>
-<body>
+.brand-logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-  <!-- BARRA DE NAVEGACIÓN -->
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="#inicio" class="brand">
-        <!-- Mantén aquí tu <img> del emblema -->
-        <span class="brand-name">TΔLE <span>- SINALOA // 2026</span></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#cohete">Ícaro</a></li>
-        <li><a href="#identidad">Identidad</a></li>
-        <li><a href="#equipo">Equipo</a></li>
-      </ul>
-      <div class="nav-tag">ROCKET TEC // 2026</div>
-    </div>
-  </nav>
+.brand-logos img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+}
 
-  <!-- SECCIÓN PRINCIPAL (HERO) -->
-  <header id="inicio" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Sinaloa · Proyecto Aeroespacial</div>
-        <h1 class="hero-title">TΔLE</h1>
-        <p class="hero-subtitle">CIENCIA · INGENIERÍA · EXPLORACIÓN</p>
-        
-        <!-- SLOGAN INTEGRADO -->
-        <p class="hero-slogan" style="font-family: var(--font-display); color: var(--gold); font-size: 1.25rem; letter-spacing: 0.04em; margin-bottom: 16px;">
-          “Precisión en el diseño, potencia en el impulso.”
-        </p>
-
-        <p class="hero-text">
-          Un equipo dedicado a transformar ideas en ingeniería, conocimiento en innovación y desafíos en nuevas oportunidades para la exploración aeroespacial.
-        </p>
-        <div class="hero-actions">
-          <a href="#cohete" class="btn btn-primary">Conoce a Ícaro ↗</a>
-          <a href="#identidad" class="btn btn-secondary">Identidad visual</a>
-        </div>
-      </div>
-
-      <div class="hero-emblem">
-        <div class="emblem-frame">
-          <!-- Mantén aquí tu <img> en base64 original -->
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- SECCIÓN DEL COHETE: ÍCARO -->
-  <section id="cohete">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">Vehículo de Lanzamiento // 01</span>
-          <h2 class="section-title">TΔLE-I “ÍCARO”</h2>
-        </div>
-        <p class="section-desc">
-          Diseñado bajo el principio de <strong>precisión en el diseño y potencia en el impulso</strong>, Ícaro representa nuestro primer paso hacia el dominio del vuelo suborbital.
-        </p>
-      </div>
-
-      <div class="rocket-panel">
-        <div class="rocket-stage">
-          <!-- Aquí puedes colocar un render, plano o silueta del cohete Ícaro -->
-          <div style="text-align: center; color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem;">
-            [ ESQUEMA TÉCNICO // VEHÍCULO ÍCARO ]
-          </div>
-        </div>
-
-        <div class="rocket-info">
-          <h3>Especificaciones de Misión</h3>
-          <p>
-            Ícaro combina estabilidad aerodinámica y eficiencia estructural para alcanzar el apogeo proyectado con máxima confiabilidad en cada fase del vuelo.
-          </p>
-          <div class="specs">
-            <div class="spec-item">
-              <span class="spec-label">Designación</span>
-              <span class="spec-value">TΔLE-I “Ícaro”</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Propulsión</span>
-              <span class="spec-value">Combustible Sólido</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Apogeo Objetivo</span>
-              <span class="spec-value">Por definir (m)</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Recuperación</span>
-              <span class="spec-value">Doble Despliegue</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</body>
-</html>
+.brand-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+}
