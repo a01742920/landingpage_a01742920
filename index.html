@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -811,7 +812,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'Syncopate', sans-serif;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--rocket-gold-light);
       box-shadow: 0 0 16px rgba(212, 163, 72, 0.25);
       overflow: hidden;
@@ -1149,7 +1150,7 @@
         </div>
 
         <div class="members-grid">
-          <!-- INTEGRANTE 01: JOSÉ ENRIQUE CASTRO ÁVILA -->
+          <!-- INTEGRANTE 01 -->
           <article class="member-card">
             <div class="member-avatar">
               <img
@@ -1165,30 +1166,51 @@
             </div>
           </article>
 
+          <!-- INTEGRANTE 02 -->
           <article class="member-card">
-            <div class="member-avatar">02</div>
+            <div class="member-avatar">
+              <img
+                src="beria_tamara.jpg"
+                alt="Beria Tamara Ortiz León"
+                onerror="fallbackAvatar(this, 'BT')"
+              />
+            </div>
             <div>
-              <span class="member-role">Propulsión & Rendimiento</span>
-              <h3>Integrante 02</h3>
-              <p>Cálculo de relación empuje-peso, selección de motor y simulación de trayectoria.</p>
+              <span class="member-role">Formulación & Producción</span>
+              <h3>Beria Tamara Ortiz León</h3>
+              <p>Formo parte del equipo de formulacion y producción.</p>
             </div>
           </article>
 
+          <!-- INTEGRANTE 03 -->
           <article class="member-card">
-            <div class="member-avatar">03</div>
+            <div class="member-avatar">
+              <img
+                src="leslie_abigail.jpg"
+                alt="Leslie Abigail Medina Yañez"
+                onerror="fallbackAvatar(this, 'LA')"
+              />
+            </div>
             <div>
-              <span class="member-role">Aviónica & Telemetría</span>
-              <h3>Integrante 03</h3>
-              <p>Monitoreo de datos de vuelo, análisis físico y registro de variables atmosféricas.</p>
+              <span class="member-role">Producción & Identidad Visual</span>
+              <h3>Leslie Abigail Medina Yañez</h3>
+              <p>Formo parte del equipo de producción del cohete e identidad visual del equipo.</p>
             </div>
           </article>
 
+          <!-- INTEGRANTE 04 -->
           <article class="member-card">
-            <div class="member-avatar">04</div>
+            <div class="member-avatar">
+              <img
+                src="lilian_migleidy.jpg"
+                alt="Lilian Migleidy Valdez Iribe"
+                onerror="fallbackAvatar(this, 'LM')"
+              />
+            </div>
             <div>
-              <span class="member-role">Estructura & Recuperación</span>
-              <h3>Integrante 04</h3>
-              <p>Ensamblaje de precisión, pruebas de despliegue del paracaídas y control de calidad.</p>
+              <span class="member-role">Diseño & Producción</span>
+              <h3>Lilian Migleidy Valdez Iribe</h3>
+              <p>Me encargo del diseño y produccion del cohete.</p>
             </div>
           </article>
         </div>
@@ -1225,7 +1247,6 @@
       }
     }
 
-    // Fallback por si aún no subes jose_enrique.jpg
     function fallbackAvatar(img, iniciales) {
       const contenedor = img.parentElement;
       if (contenedor) {
