@@ -1252,6 +1252,211 @@
     }
 
     /* =========================================================
+       SECCIÓN: DISEÑO EMPÍRICO DEL PARACAÍDAS
+       ========================================================= */
+    .empirical-chute-section {
+      margin-top: 44px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(212, 163, 72, 0.25);
+    }
+
+    .empirical-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .empirical-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.38);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .empirical-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 10px;
+    }
+
+    .empirical-card p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .drop-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .drop-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(4, 2, 8, 0.88);
+      border: 1px solid rgba(212, 163, 72, 0.24);
+    }
+
+    .drop-step-num {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 0.78rem;
+      color: var(--rocket-gold-light);
+      background: rgba(212, 163, 72, 0.16);
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      border-radius: 8px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+    }
+
+    .drop-step strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-white);
+      margin-bottom: 2px;
+    }
+
+    .drop-step span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .empirical-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.78rem;
+    }
+
+    .empirical-table th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--rocket-gold);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .empirical-table td {
+      padding: 9px 10px;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.14);
+    }
+
+    .empirical-table tr.row-selected td {
+      color: var(--rocket-gold-light);
+      background: rgba(212, 163, 72, 0.1);
+      font-weight: 700;
+    }
+
+    .sim-control-group {
+      margin-bottom: 16px;
+    }
+
+    .sim-control-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sim-control-label strong {
+      color: var(--rocket-gold-light);
+    }
+
+    .sim-range {
+      width: 100%;
+      accent-color: var(--rocket-gold);
+      cursor: pointer;
+    }
+
+    .sim-shape-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-shape-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.34);
+      background: rgba(4, 2, 8, 0.9);
+      color: var(--text-muted);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sim-shape-btn.active {
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      color: #08050e;
+      border-color: var(--rocket-gold-light);
+      font-weight: 700;
+    }
+
+    .sim-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .sim-metric-box {
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .sim-metric-box span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 4px;
+    }
+
+    .sim-metric-box strong {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 1.15rem;
+      color: var(--text-white);
+    }
+
+    .sim-status-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      background: rgba(212, 163, 72, 0.12);
+      color: var(--rocket-gold-light);
+    }
+
+    /* =========================================================
        VENTANA 3: CONOCE AL EQUIPO + FOTOGRAFÍA GRUPAL COMPACTA
        ========================================================= */
     .team-photo-showcase {
@@ -1453,6 +1658,7 @@
       .countdown-rectangle,
       .icaro-hero-grid,
       .cad-explorer-grid,
+      .empirical-grid,
       .members-grid,
       .our-mission-pillars {
         grid-template-columns: 1fr;
@@ -1483,7 +1689,8 @@
       }
       .countdown-rectangle,
       .our-mission-card,
-      .cad-spec-card {
+      .cad-spec-card,
+      .empirical-card {
         padding: 24px 18px;
       }
       .cad-meta-grid {
@@ -1651,11 +1858,11 @@
           </p>
 
           <div class="our-mission-pillars">
-            <button type="button" class="mission-pillar" onclick="abrirVentana('icaro')">
+            <button type="button" class="mission-pillar" onclick="abrirVentana('icaro', 'icaro-paracaidas-empirico')">
               <span>Fase 01 · Ingeniería Empírica</span>
               <strong>Diseñar para descubrir</strong>
             </button>
-            <button type="button" class="mission-pillar" onclick="abrirVentana('icaro')">
+            <button type="button" class="mission-pillar" onclick="abrirVentana('icaro', 'icaro-diseno-manufactura')">
               <span>Fase 02 · Ingeniería Predictiva</span>
               <strong>Diseñar para predecir</strong>
             </button>
@@ -1718,8 +1925,12 @@
               >
                 Diseño y Manufactura ↓
               </button>
-              <button type="button" class="btn-icaro-secondary" onclick="abrirVentana('equipo')">
-                Conoce al Equipo ›
+              <button
+                type="button"
+                class="btn-icaro-secondary"
+                onclick="document.getElementById('icaro-paracaidas-empirico').scrollIntoView({ behavior: 'smooth' })"
+              >
+                Paracaídas Empírico ↓
               </button>
             </div>
           </div>
@@ -1865,6 +2076,146 @@
                 </div>
               </article>
             </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN: DISEÑO EMPÍRICO DEL PARACAÍDAS -->
+        <section id="icaro-paracaidas-empirico" class="empirical-chute-section">
+          <div class="design-mfg-header">
+            <span class="design-mfg-kicker">Fase 01 · Ingeniería Empírica (Diseñar para descubrir)</span>
+            <h2 class="design-mfg-title">Diseño empírico del paracaídas</h2>
+          </div>
+
+          <div class="empirical-grid">
+            <!-- COLUMNA IZQUIERDA: PROTOCOLO DE PRUEBAS Y REGISTRO -->
+            <article class="empirical-card">
+              <div>
+                <h3>Protocolo de Pruebas de Caída (Drop Tests)</h3>
+                <p>
+                  Antes de integrar el paracaídas de plástico en <strong>TΔLE-I “Ícaro”</strong>, evaluamos experimentalmente distintos diámetros y geometrías mediante lanzamientos controlados con masa equivalente al peso seco del cohete.
+                </p>
+
+                <div class="drop-steps">
+                  <div class="drop-step">
+                    <span class="drop-step-num">01</span>
+                    <div>
+                      <strong>Calibración de masa equivalente</strong>
+                      <span>Se utiliza un lastre igual al peso seco de Ícaro (estructura + altímetro Estes sin propelente).</span>
+                    </div>
+                  </div>
+                  <div class="drop-step">
+                    <span class="drop-step-num">02</span>
+                    <div>
+                      <strong>Medición de velocidad terminal (h / t)</strong>
+                      <span>Se cronometra el descenso desde una altura fija para obtener el coeficiente de arrastre real (Cd) del plástico.</span>
+                    </div>
+                  </div>
+                  <div class="drop-step">
+                    <span class="drop-step-num">03</span>
+                    <div>
+                      <strong>Estabilización y plegado</strong>
+                      <span>Se ajusta la longitud de los vientos (1.3× diámetro) y el orificio central para evitar oscilación pendular.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <table class="empirical-table" aria-label="Registro experimental de prototipos de paracaídas">
+                  <thead>
+                    <tr>
+                      <th>Prototipo</th>
+                      <th>Diámetro</th>
+                      <th>Vel. Caída</th>
+                      <th>Comportamiento</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>P-01 Hexagonal</td>
+                      <td>22 cm</td>
+                      <td>5.4 m/s</td>
+                      <td>Descenso rápido</td>
+                    </tr>
+                    <tr>
+                      <td>P-02 Octagonal</td>
+                      <td>28 cm</td>
+                      <td>4.2 m/s</td>
+                      <td>Oscilación leve</td>
+                    </tr>
+                    <tr class="row-selected">
+                      <td>P-03 + Spill Hole</td>
+                      <td>32 cm</td>
+                      <td>3.6 m/s</td>
+                      <td>Óptimo · Estable</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- COLUMNA DERECHA: BANCO INTERACTIVO DE DIMENSIONAMIENTO -->
+            <article class="empirical-card">
+              <div>
+                <span class="cad-spec-subsystem">BANCO EXPERIMENTAL · TELEMETRÍA DE DESCENSO</span>
+                <h3>Simulador de Descenso Empírico</h3>
+                <p>
+                  Ajusta las variables físicas del paracaídas de plástico para verificar su velocidad terminal y el tiempo de recuperación desde el apogeo.
+                </p>
+
+                <div class="sim-control-group">
+                  <div class="sim-control-label">
+                    <span>Diámetro de campana (D)</span>
+                    <strong id="val-chute-diam">32 cm</strong>
+                  </div>
+                  <input id="input-chute-diam" class="sim-range" type="range" min="18" max="50" value="32" oninput="calcularParacaidasEmpirico()" />
+                </div>
+
+                <div class="sim-control-group">
+                  <div class="sim-control-label">
+                    <span>Masa seca del cohete (m)</span>
+                    <strong id="val-chute-mass">55 g</strong>
+                  </div>
+                  <input id="input-chute-mass" class="sim-range" type="range" min="35" max="110" value="55" oninput="calcularParacaidasEmpirico()" />
+                </div>
+
+                <div class="sim-control-group">
+                  <div class="sim-control-label">
+                    <span>Configuración geométrica</span>
+                    <strong id="val-chute-cd">Cd = 0.82</strong>
+                  </div>
+                  <div class="sim-shape-pills">
+                    <button type="button" class="sim-shape-btn" data-cd="0.72" onclick="seleccionarGeometriaChute(this)">Hexagonal (6 líneas)</button>
+                    <button type="button" class="sim-shape-btn active" data-cd="0.82" onclick="seleccionarGeometriaChute(this)">Octagonal + Spill Hole</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="sim-results-grid">
+                  <div class="sim-metric-box">
+                    <span>Velocidad Terminal</span>
+                    <strong id="res-chute-vel">3.62 m/s</strong>
+                  </div>
+                  <div class="sim-metric-box">
+                    <span>Área Efectiva</span>
+                    <strong id="res-chute-area">804 cm²</strong>
+                  </div>
+                  <div class="sim-metric-box">
+                    <span>Cuerdas Sugeridas</span>
+                    <strong id="res-chute-lines">41.6 cm</strong>
+                  </div>
+                  <div class="sim-metric-box">
+                    <span>Caída desde 60 m</span>
+                    <strong id="res-chute-time">16.6 s</strong>
+                  </div>
+                </div>
+
+                <div id="res-chute-status" class="sim-status-banner">
+                  ◎ Aterrizaje seguro: protege el altímetro Estes y la estructura de PLA-AERO.
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -2032,7 +2383,7 @@
       }
     }
 
-    function abrirVentana(nombre) {
+    function abrirVentana(nombre, seccionId = null) {
       const ventanas = {
         inicio: document.getElementById("ventana-inicio"),
         icaro: document.getElementById("ventana-icaro"),
@@ -2053,6 +2404,16 @@
       const destino = ventanas[nombre] ? nombre : "inicio";
       ventanas[destino].classList.add("active-view");
       enlaces[destino].classList.add("active");
+
+      if (seccionId) {
+        const elementoDestino = document.getElementById(seccionId);
+        if (elementoDestino) {
+          setTimeout(() => {
+            elementoDestino.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 50);
+          return;
+        }
+      }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2225,6 +2586,54 @@
         document.getElementById("cad-toggle-text").textContent = "Separar etapas";
       }
     }
+
+    /* =========================================================
+       SIMULADOR EMPÍRICO DE DESCENSO DEL PARACAÍDAS
+       ========================================================= */
+    let cdActualChute = 0.82;
+
+    function seleccionarGeometriaChute(boton) {
+      document.querySelectorAll(".sim-shape-btn").forEach((b) => b.classList.remove("active"));
+      boton.classList.add("active");
+      cdActualChute = parseFloat(boton.dataset.cd);
+      document.getElementById("val-chute-cd").textContent = `Cd = ${cdActualChute.toFixed(2)}`;
+      calcularParacaidasEmpirico();
+    }
+
+    function calcularParacaidasEmpirico() {
+      const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
+      const masaG = parseFloat(document.getElementById("input-chute-mass").value);
+
+      document.getElementById("val-chute-diam").textContent = `${diamCm} cm`;
+      document.getElementById("val-chute-mass").textContent = `${masaG} g`;
+
+      const diamM = diamCm / 100;
+      const masaKg = masaG / 1000;
+      const rho = 1.16;
+      const g = 9.81;
+
+      const areaM2 = Math.PI * Math.pow(diamM / 2, 2);
+      const areaCm2 = areaM2 * 10000;
+      const velTerminal = Math.sqrt((2 * masaKg * g) / (rho * areaM2 * cdActualChute));
+      const tiempoCaida60m = 60 / velTerminal;
+      const largoCuerdasCm = diamCm * 1.3;
+
+      document.getElementById("res-chute-vel").textContent = `${velTerminal.toFixed(2)} m/s`;
+      document.getElementById("res-chute-area").textContent = `${Math.round(areaCm2)} cm²`;
+      document.getElementById("res-chute-lines").textContent = `${largoCuerdasCm.toFixed(1)} cm`;
+      document.getElementById("res-chute-time").textContent = `${tiempoCaida60m.toFixed(1)} s`;
+
+      const banner = document.getElementById("res-chute-status");
+      if (velTerminal > 4.8) {
+        banner.textContent = "▲ Velocidad alta (> 4.8 m/s): aumenta el diámetro para evitar impacto brusco.";
+      } else if (velTerminal < 2.8) {
+        banner.textContent = "◈ Descenso muy lento (< 2.8 m/s): mayor deriva por viento lateral.";
+      } else {
+        banner.textContent = "◎ Aterrizaje seguro (2.8 – 4.8 m/s): protege el altímetro Estes y la estructura.";
+      }
+    }
+
+    calcularParacaidasEmpirico();
 
     /* =========================================================
        RELOJ CUENTA REGRESIVA
