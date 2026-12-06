@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TΔLE — Grupo 502 · Equipo 05</title>
+  <title>TΔLE · Rocket League — Grupo 502, Equipo 05</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -17,8 +17,8 @@
       --rocket-gold-light: #fae19d;
       --rocket-gold-dark: #8c621b;
       --text-white: #f7f4fc;
-      --text-muted: #c8bddb;
-      --glass-card: rgba(14, 7, 26, 0.82);
+      --text-muted: #d1c6e3;
+      --glass-panel: rgba(14, 6, 28, 0.78);
     }
 
     * {
@@ -40,9 +40,8 @@
       background-attachment: fixed;
       color: var(--text-white);
       font-family: 'Bahnschrift', 'Chakra Petch', 'Montserrat', sans-serif;
-      min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.6;
       position: relative;
     }
 
@@ -53,638 +52,682 @@
       z-index: -1;
       pointer-events: none;
       background: linear-gradient(
-        180deg,
-        rgba(7, 3, 18, 0.78) 0%,
-        rgba(7, 3, 18, 0.58) 50%,
-        rgba(7, 3, 18, 0.85) 100%
+        90deg,
+        rgba(7, 3, 18, 0.75) 0%,
+        rgba(7, 3, 18, 0.45) 52%,
+        rgba(7, 3, 18, 0.15) 100%
       );
     }
 
     .container {
-      width: min(1220px, 92%);
+      width: min(1180px, 90%);
       margin: 0 auto;
     }
 
-    /* BARRA SUPERIOR */
-    .topbar {
+    /* =========================================================
+       BARRA DE NAVEGACIÓN
+       ========================================================= */
+    .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 3, 18, 0.9);
+      background: linear-gradient(180deg, rgba(7, 3, 18, 0.94) 0%, rgba(7, 3, 18, 0.72) 100%);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212, 163, 72, 0.3);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.38);
     }
 
-    .topbar-inner {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 16px;
+      height: 82px;
+      gap: 20px;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
       gap: 14px;
       text-decoration: none;
     }
 
-    .circle-badge {
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .emblem-circle {
       width: 46px;
       height: 46px;
+      min-width: 46px;
+      min-height: 46px;
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
       background: var(--space-deep-purple);
+      box-shadow: 0 0 14px rgba(212, 163, 72, 0.35);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(212, 163, 72, 0.3);
     }
 
-    .circle-badge img {
-      width: 100%;
-      height: 100%;
+    .emblem-circle img,
+    .emblem-circle svg {
+      width: 46px;
+      height: 46px;
       object-fit: cover;
       display: block;
     }
 
-    .brand-titles {
+    .logo-sep {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(180deg, transparent, var(--rocket-gold), transparent);
+    }
+
+    .brand-wordmark {
       display: flex;
       flex-direction: column;
     }
 
-    .brand-titles .top-line {
+    .brand-wordmark .main-logo-text {
       font-family: 'Syncopate', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
       background: linear-gradient(180deg, #fff3c4 0%, #d4a348 55%, #8c621b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
-    .brand-titles .bottom-line {
-      font-size: 0.76rem;
+    .brand-wordmark .sub-logo-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       color: var(--rocket-gold-light);
-      letter-spacing: 0.08em;
       margin-top: 2px;
     }
 
-    .nav-actions {
+    .nav-links {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      list-style: none;
+      gap: 28px;
     }
 
-    .nav-pill {
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
+    .nav-links a {
       text-decoration: none;
-      transition: all 0.25s ease;
-    }
-
-    .nav-pill.gold {
-      background: linear-gradient(135deg, #f3cd7a, #c79234);
-      color: #0b0516;
-    }
-
-    .nav-pill.outline {
-      border: 1px solid rgba(212, 163, 72, 0.45);
       color: var(--text-white);
-      background: rgba(24, 8, 46, 0.5);
-    }
-
-    .nav-pill.outline:hover {
-      border-color: var(--rocket-gold-light);
-      color: var(--rocket-gold-light);
-    }
-
-    /* CONTENIDO PRINCIPAL */
-    .main-hero {
-      padding: 46px 0 80px;
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .campus-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(24, 8, 46, 0.8);
-      border: 1px solid rgba(212, 163, 72, 0.4);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--rocket-gold-light);
-      margin-bottom: 26px;
-    }
-
-    .campus-tag::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--rocket-gold);
-      box-shadow: 0 0 8px var(--rocket-gold);
-    }
-
-    .hero-brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin-bottom: 24px;
-    }
-
-    .hero-emblem-large {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 2px solid var(--rocket-gold);
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 0 28px rgba(212, 163, 72, 0.35);
-      background: var(--space-deep-purple);
-    }
-
-    .hero-emblem-large img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .lockup-divider {
-      width: 1px;
-      height: 92px;
-      background: linear-gradient(180deg, transparent, var(--rocket-gold), transparent);
-    }
-
-    .hero-title-block h1 {
-      font-family: 'Syncopate', sans-serif;
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
-      line-height: 1;
-      letter-spacing: 0.12em;
-      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-title-block .subtitle-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 8px;
       font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      color: var(--rocket-gold);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding-bottom: 6px;
+      position: relative;
+      transition: color 0.25s ease;
     }
 
-    .hero-title-block .subtitle-line::before,
-    .hero-title-block .subtitle-line::after {
-      content: "";
-      height: 1px;
-      width: 28px;
-      background: var(--rocket-gold);
-      opacity: 0.7;
-    }
-
-    .hero-summary {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
-      color: var(--text-white);
-      max-width: 580px;
-      margin-bottom: 28px;
-    }
-
-    .hero-summary strong {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--rocket-gold-light);
     }
 
-    /* IDENTIFICACIÓN OFICIAL */
-    .team-id-box {
-      background: var(--glass-card);
-      border: 1px solid rgba(212, 163, 72, 0.35);
-      border-radius: 16px;
-      padding: 20px;
-      backdrop-filter: blur(14px);
-      margin-bottom: 24px;
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rocket-gold-light), transparent);
     }
 
-    .team-id-header {
+    /* =========================================================
+       SECCIÓN HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 82px);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      color: var(--rocket-gold);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 60px 0 110px;
     }
 
-    .team-id-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
     }
 
-    .id-cell {
-      background: rgba(7, 3, 18, 0.65);
-      border: 1px solid rgba(212, 163, 72, 0.25);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .id-cell span {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .id-cell strong {
-      font-size: 0.95rem;
-      color: var(--text-white);
-    }
-
-    /* CONTADOR VENTANA DE LANZAMIENTO */
-    .countdown-panel {
-      background: var(--glass-card);
-      border: 1px solid rgba(212, 163, 72, 0.45);
-      border-radius: 22px;
-      padding: 32px 28px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    .hero-left {
       text-align: center;
     }
 
-    .panel-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      color: var(--rocket-gold);
-      margin-bottom: 22px;
+    .hero-kicker {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      color: var(--text-white);
       text-transform: uppercase;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
-    .status-badge {
+    .gold-flare-line {
+      width: 100%;
+      max-width: 540px;
+      height: 1px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 163, 72, 0.9) 50%, transparent 100%);
+      position: relative;
+    }
+
+    .gold-flare-line.with-star::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffffff 0%, #fae19d 35%, transparent 75%);
+      box-shadow: 0 0 22px 6px rgba(250, 225, 157, 0.8);
+      border-radius: 50%;
+    }
+
+    .hero-mega-title {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(3.4rem, 7.2vw, 5.8rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.05;
+      margin: 18px 0 6px;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 48%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85));
+    }
+
+    .hero-location {
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-weight: 600;
+      letter-spacing: 0.45em;
+      color: var(--rocket-gold);
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-slogan {
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--rocket-gold-light);
+      margin-top: 24px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      color: var(--text-white);
+      max-width: 490px;
+      margin: 0 auto 32px;
+      font-family: 'Montserrat', sans-serif;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-pill-gold {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 20px;
+      gap: 12px;
+      padding: 13px 34px;
       border-radius: 999px;
-      background: rgba(212, 163, 72, 0.14);
-      border: 1px solid var(--rocket-gold);
-      color: var(--rocket-gold-light);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ff5c5c;
-      box-shadow: 0 0 10px #ff5c5c;
-    }
-
-    .target-date-text {
+      border: 1.5px solid var(--rocket-gold);
+      background: rgba(14, 6, 28, 0.78);
+      color: var(--text-white);
+      text-decoration: none;
       font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .btn-pill-gold:hover {
+      background: rgba(212, 163, 72, 0.25);
+      border-color: var(--rocket-gold-light);
+      box-shadow: 0 0 32px rgba(250, 225, 157, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .hero-right {
+      min-height: 320px;
+    }
+
+    /* =========================================================
+       SECCIONES DE CONTENIDO
+       ========================================================= */
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      background: rgba(7, 3, 18, 0.72);
+      padding: 24px 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 163, 72, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: var(--rocket-gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #ffffff 15%, #e5b864 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
       color: var(--text-muted);
-      margin-bottom: 22px;
+      font-size: 0.98rem;
       font-family: 'Montserrat', sans-serif;
     }
 
-    .target-date-text strong {
+    /* =========================================================
+       SECCIÓN COHETE ÍCARO
+       ========================================================= */
+    .icaro-panel {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 22px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .specs-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .spec-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(7, 3, 18, 0.65);
+      border: 1px solid rgba(212, 163, 72, 0.28);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 4px;
+    }
+
+    .spec-item strong {
+      font-size: 1.08rem;
       color: var(--text-white);
     }
 
-    .timer-grid {
+    /* =========================================================
+       SECCIÓN IDENTIDAD VISUAL OFICIAL
+       ========================================================= */
+    .identity-showcase {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 26px;
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
 
-    .timer-box {
-      background: rgba(7, 3, 18, 0.82);
+    .brand-banner-card {
+      background: #ececec;
+      border-radius: 18px;
+      padding: 24px;
+      border: 2px solid var(--rocket-gold);
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-banner-card img {
+      max-width: 100%;
+      height: auto;
+      max-height: 170px;
+      object-fit: contain;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .kit-card {
+      background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.35);
-      border-radius: 12px;
-      padding: 16px 8px;
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .timer-box .num {
-      display: block;
+    .kit-card h4 {
       font-family: 'Syncopate', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 700;
+      font-size: 0.95rem;
       color: var(--rocket-gold-light);
-      line-height: 1.1;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
     }
 
-    .timer-box .lbl {
+    .kit-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
       display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-top: 6px;
-      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .program-footer-card {
+    .palette-swatches {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .swatch-item {
       display: flex;
       align-items: center;
       gap: 14px;
-      text-align: left;
       background: rgba(7, 3, 18, 0.72);
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 14px 16px;
     }
 
-    .program-footer-card .rt-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--space-deep-purple);
-      border: 1.5px solid var(--rocket-gold);
-      overflow: hidden;
+    .swatch-color {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       flex-shrink: 0;
     }
 
-    .program-footer-card .rt-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .program-footer-card span {
+    .swatch-info strong {
       display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      color: var(--rocket-gold);
-      text-transform: uppercase;
-    }
-
-    .program-footer-card strong {
-      display: block;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text-white);
     }
 
-    .program-footer-card small {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* COHETE ÍCARO */
-    .icaro-section {
-      padding: 40px 0 90px;
-    }
-
-    .icaro-card {
-      background: var(--glass-card);
-      border: 1px solid rgba(212, 163, 72, 0.38);
-      border-radius: 20px;
-      padding: 36px;
-      backdrop-filter: blur(16px);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .icaro-card h2 {
-      font-family: 'Syncopate', sans-serif;
-      font-size: 1.45rem;
-      color: var(--rocket-gold-light);
-      margin-bottom: 12px;
-    }
-
-    .icaro-card p {
+    .swatch-info span {
+      font-size: 0.8rem;
       color: var(--text-muted);
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.95rem;
     }
 
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    footer {
+      border-top: 1px solid rgba(212, 163, 72, 0.35);
+      padding: 36px 0 54px;
+      text-align: center;
+      background: rgba(7, 3, 18, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer .footer-slogan {
+      color: var(--rocket-gold-light);
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
     }
 
     @media (max-width: 960px) {
-      .hero-layout,
-      .icaro-card {
+      .hero-grid,
+      .icaro-panel,
+      .identity-grid {
         grid-template-columns: 1fr;
       }
-      .team-id-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-actions {
+      .nav-links {
         display: none;
+      }
+      .hero-right {
+        display: none;
+      }
+      body {
+        background-position: 72% center;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#inicio" class="brand-group">
-        <div class="circle-badge" title="TΔLE">
-          <img src="logotipotale_2.jpg" alt="Logo TΔLE" />
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-logos">
+          <!-- Logo oficial de TΔLE -->
+          <div class="emblem-circle">
+            <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
+          </div>
+
+          <span class="logo-sep"></span>
+
+          <!-- Logo vectorial de Rocket League (no depende de imagen externa) -->
+          <div class="emblem-circle" title="Rocket League">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="rlBg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#3a1269"/>
+                  <stop offset="100%" stop-color="#0d051a"/>
+                </radialGradient>
+                <linearGradient id="rlFlame" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="50%" stop-color="#d4a348"/>
+                  <stop offset="100%" stop-color="#8b2be2"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="48" fill="url(#rlBg)" stroke="#d4a348" stroke-width="3"/>
+              <circle cx="24" cy="30" r="1.5" fill="#fae19d"/>
+              <circle cx="76" cy="28" r="1.8" fill="#ffffff"/>
+              <circle cx="28" cy="65" r="1.2" fill="#ffffff"/>
+              <circle cx="74" cy="62" r="1.5" fill="#fae19d"/>
+              <path d="M43 66 L50 92 L57 66 Z" fill="url(#rlFlame)"/>
+              <path d="M38 52 L26 66 L39 62 Z" fill="#d4a348"/>
+              <path d="M62 52 L74 66 L61 62 Z" fill="#d4a348"/>
+              <path d="M50 16 C39 30 38 48 39 64 L61 64 C62 48 61 30 50 16 Z" fill="#f7f4fc" stroke="#d4a348" stroke-width="1.5"/>
+              <path d="M50 16 C44 23 42 29 41 34 L59 34 C58 29 56 23 50 16 Z" fill="#d4a348"/>
+              <circle cx="50" cy="44" r="6.5" fill="#18082e" stroke="#d4a348" stroke-width="2"/>
+            </svg>
+          </div>
         </div>
-        <div class="brand-titles">
-          <div class="top-line">TΔLE</div>
-          <div class="bottom-line">Grupo 502 · Equipo 05 · Sinaloa</div>
+
+        <div class="brand-wordmark">
+          <span class="main-logo-text">TΔLE  ·  Rocket League</span>
+          <span class="sub-logo-text">Grupo 502, Equipo 05</span>
         </div>
       </a>
 
-      <nav class="nav-actions">
-        <a href="#inicio" class="nav-pill gold">Landing Page</a>
-        <a href="#icaro" class="nav-pill outline">Cohete Ícaro</a>
-      </nav>
+      <ul class="nav-links">
+        <li><a href="#inicio" class="active">Inicio</a></li>
+        <li><a href="#icaro">Cohete Ícaro</a></li>
+        <li><a href="#identidad">Identidad Visual</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO PRINCIPAL -->
+  <header id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <p class="hero-kicker">CIENCIA  ·  INNOVACIÓN  ·  EXPLORACIÓN</p>
+        
+        <div class="gold-flare-line with-star"></div>
+        <h1 class="hero-mega-title">TΔLE</h1>
+        <p class="hero-location">SINALOA  ·  2026</p>
+        <div class="gold-flare-line"></div>
+
+        <p class="hero-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
+        <p class="hero-description">
+          Un proyecto aeroespacial que impulsa el conocimiento, la ingeniería de alto rendimiento y la exploración del futuro desde Sinaloa.
+        </p>
+
+        <a href="#icaro" class="btn-pill-gold">
+          Conoce a Ícaro <span>›</span>
+        </a>
+      </div>
+
+      <div class="hero-right"></div>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main id="inicio" class="main-hero">
-    <div class="container hero-layout">
-
-      <div>
-        <div class="campus-tag">TECNOLÓGICO DE MONTERREY  ·  CAMPUS CULIACÁN</div>
-
-        <div class="hero-brand-lockup">
-          <div class="hero-emblem-large">
-            <img src="logotipotale_2.jpg" alt="Emblema Oficial TΔLE" />
-          </div>
-          <div class="lockup-divider"></div>
-          <div class="hero-title-block">
-            <h1>TΔLE</h1>
-            <div class="subtitle-line">SINALOA · 2026</div>
-          </div>
-        </div>
-
-        <p class="hero-summary">
-          Proyecto aeroespacial estudiantil creado bajo el programa <strong>Rocket Tec Sinaloa</strong>. Unimos <strong>“Precisión en el diseño, potencia en el impulso”</strong> con el desarrollo del vehículo <strong>Ícaro</strong>.
+  <!-- SECCIÓN COHETE ÍCARO -->
+  <section id="icaro">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Vehículo de Lanzamiento</span>
+        <h2 class="section-title">COHETE ÍCARO</h2>
+        <p class="section-sub">
+          “Precisión en el diseño, potencia en el impulso.”
         </p>
-
-        <div class="team-id-box">
-          <div class="team-id-header">
-            <span>IDENTIFICACIÓN OFICIAL DEL EQUIPO</span>
-            <span>SINALOA · 2026</span>
-          </div>
-          <div class="team-id-grid">
-            <div class="id-cell">
-              <span>Nombre del Proyecto</span>
-              <strong>TΔLE · Ícaro</strong>
-            </div>
-            <div class="id-cell">
-              <span>Número de Equipo</span>
-              <strong>Equipo 05</strong>
-            </div>
-            <div class="id-cell">
-              <span>Grupo</span>
-              <strong>Grupo 502</strong>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <!-- CONTADOR DE LANZAMIENTO -->
-      <aside class="countdown-panel">
-        <div class="panel-meta">
-          <span>TELEMETRÍA DE MISIÓN</span>
-          <span>SINALOA · 2026</span>
-        </div>
-
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          VENTANA CERRADA
-        </div>
-
-        <p class="target-date-text">
-          Fecha programada: <strong>12/04/2026 · 12:00 PM</strong>
-        </p>
-
-        <div class="timer-grid" id="countdown-grid">
-          <div class="timer-box">
-            <span class="num" id="cd-days">00</span>
-            <span class="lbl">Días</span>
-          </div>
-          <div class="timer-box">
-            <span class="num" id="cd-hours">00</span>
-            <span class="lbl">Horas</span>
-          </div>
-          <div class="timer-box">
-            <span class="num" id="cd-mins">00</span>
-            <span class="lbl">Min</span>
-          </div>
-          <div class="timer-box">
-            <span class="num" id="cd-secs">00</span>
-            <span class="lbl">Seg</span>
-          </div>
-        </div>
-
-        <div class="program-footer-card">
-          <div class="rt-logo">
-            <img src="logotipotale_2.jpg" alt="TΔLE Sinaloa" />
-          </div>
-          <div>
-            <span>PROYECTO AEROESPACIAL</span>
-            <strong>TΔLE · Sinaloa 2026</strong>
-            <small>Equipo 05 · Grupo 502 · Campus Culiacán</small>
-          </div>
-        </div>
-      </aside>
-
-    </div>
-  </main>
-
-  <!-- SECCIÓN COHETE ÍCARO -->
-  <section id="icaro" class="icaro-section">
-    <div class="container">
-      <div class="icaro-card">
+      <div class="icaro-panel">
         <div>
-          <h2>COHETE ÍCARO</h2>
-          <p>
-            “Precisión en el diseño, potencia en el impulso.” Vehículo diseñado por el Equipo 05 del Grupo 502 para el reto aeroespacial Rocket Tec Sinaloa 2026.
+          <h3 style="font-family: 'Syncopate', sans-serif; color: var(--rocket-gold-light); margin-bottom: 14px; font-size: 1.25rem;">
+            INGENIERÍA DE VUELO
+          </h3>
+          <p style="color: var(--text-muted); margin-bottom: 20px; font-family: 'Montserrat', sans-serif;">
+            Ícaro ha sido concebido para optimizar la relación empuje-peso y mantener una trayectoria estable hacia su apogeo objetivo, integrando materiales ligeros de alta resistencia y electrónica embarcada.
           </p>
         </div>
 
-        <div class="specs-grid">
-          <div class="id-cell">
-            <span>Denominación</span>
+        <div class="specs-list">
+          <div class="spec-item">
+            <span>Vehículo</span>
             <strong>TΔLE-I “Ícaro”</strong>
           </div>
-          <div class="id-cell">
-            <span>Sede</span>
-            <strong>Campus Culiacán</strong>
+          <div class="spec-item">
+            <span>Equipo</span>
+            <strong>Grupo 502 · Equipo 05</strong>
           </div>
-          <div class="id-cell">
+          <div class="spec-item">
             <span>Propulsión</span>
-            <strong>Motor Sólido</strong>
+            <strong>Combustible Sólido</strong>
           </div>
-          <div class="id-cell">
-            <span>Estado de Ventana</span>
-            <strong>Ventana Cerrada</strong>
+          <div class="spec-item">
+            <span>Recuperación</span>
+            <strong>Doble Despliegue</strong>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <script>
-    const targetDate = new Date("2026-04-12T12:00:00").getTime();
+  <!-- SECCIÓN DE IDENTIDAD VISUAL OFICIAL -->
+  <section id="identidad">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Manual de Marca // Versión 2.0</span>
+        <h2 class="section-title">IDENTIDAD VISUAL</h2>
+        <p class="section-sub">
+          Lineamientos gráficos, versiones de logotipo, paleta cromática y tipografía oficial del proyecto TΔLE.
+        </p>
+      </div>
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
+      <div class="identity-showcase">
+        <div class="brand-banner-card">
+          <img src="logotipohorizontaltale_2.jpg" alt="Logotipo Horizontal TΔLE Sinaloa 2026" />
+        </div>
 
-      if (distance <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-mins").textContent = "00";
-        document.getElementById("cd-secs").textContent = "00";
-        return;
-      }
+        <div class="identity-grid">
+          <div class="kit-card">
+            <h4>KIT DE LOGOS E IDENTIDAD</h4>
+            <img src="identidadvisualtale_2.jpg" alt="Kit de Identidad Visual TΔLE" />
+          </div>
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+          <div class="kit-card">
+            <h4>PALETA OFICIAL & TIPOGRAFÍA</h4>
+            <div class="palette-swatches">
+              <div class="swatch-item">
+                <div class="swatch-color" style="background: #070312;"></div>
+                <div class="swatch-info">
+                  <strong>Space Deep Purple</strong>
+                  <span>Fondo espacial primario</span>
+                </div>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-color" style="background: #18082e;"></div>
+                <div class="swatch-info">
+                  <strong>Nebula Purple</strong>
+                  <span>Profundidad atmosférica</span>
+                </div>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-color" style="background: #46237a;"></div>
+                <div class="swatch-info">
+                  <strong>Cloud Purple</strong>
+                  <span>Iluminación de estela y nubes</span>
+                </div>
+              </div>
+              <div class="swatch-item">
+                <div class="swatch-color" style="background: linear-gradient(135deg, #fae19d, #d4a348);"></div>
+                <div class="swatch-info">
+                  <strong>Rocket Gold</strong>
+                  <span>Acentos metálicos y emblema</span>
+                </div>
+              </div>
+              <div class="swatch-item" style="margin-top: 6px; border-color: rgba(212,163,72,0.35);">
+                <div class="swatch-info">
+                  <strong style="color: var(--rocket-gold-light);">Tipografía: Bahnschrift</strong>
+                  <span>Usada en títulos técnicos, especificaciones y comunicados oficiales.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="container">
+      <p class="footer-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
+      <p>TΔLE · Rocket League · Grupo 502, Equipo 05 · Sinaloa 2026</p>
+    </div>
+  </footer>
 
 </body>
 </html>
