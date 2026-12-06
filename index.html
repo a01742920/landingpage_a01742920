@@ -124,7 +124,7 @@
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-links a {
@@ -362,20 +362,20 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn-pill-gold {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 28px;
+      padding: 13px 26px;
       border-radius: 999px;
       border: 1.5px solid var(--rocket-gold);
       background: rgba(8, 5, 14, 0.85);
       color: var(--rocket-gold-light);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
@@ -394,12 +394,12 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 26px;
+      padding: 13px 24px;
       border-radius: 999px;
       border: 1px solid rgba(212, 163, 72, 0.42);
       background: rgba(8, 5, 14, 0.68);
       color: var(--text-white);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       transition: all 0.3s ease;
@@ -2266,6 +2266,213 @@
     }
 
     /* =========================================================
+       VENTANA 4: GALERÍA DE IMÁGENES (IMAGEN IZQUIERDA · INFO DERECHA)
+       ========================================================= */
+    .gallery-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .gallery-filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.34);
+      background: rgba(8, 5, 14, 0.88);
+      color: var(--text-muted);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .gallery-filter-btn:hover {
+      border-color: var(--rocket-gold);
+      color: var(--text-white);
+    }
+
+    .gallery-filter-btn.active {
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      border-color: var(--rocket-gold-light);
+      color: #08050e;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(212, 163, 72, 0.35);
+    }
+
+    .gallery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .gallery-feature-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 360px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rocket-gold-light);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.92), 0 0 28px rgba(212, 163, 72, 0.16);
+    }
+
+    .gallery-feature-card.hidden-item {
+      display: none;
+    }
+
+    .gallery-media-side {
+      position: relative;
+      background: radial-gradient(circle at center, #160f24 0%, #040208 100%);
+      border-right: 1px solid rgba(212, 163, 72, 0.28);
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gallery-media-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-feature-card:hover .gallery-media-side img {
+      transform: scale(1.03);
+    }
+
+    .gallery-media-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(4, 2, 8, 0.88);
+      border: 1px solid rgba(212, 163, 72, 0.5);
+      color: var(--rocket-gold-light);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      z-index: 2;
+    }
+
+    .gallery-placeholder-box {
+      width: 100%;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      color: var(--rocket-gold-light);
+    }
+
+    .gallery-placeholder-box svg {
+      width: 74px;
+      height: 74px;
+      opacity: 0.85;
+    }
+
+    .gallery-placeholder-box strong {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+    }
+
+    .gallery-placeholder-box span {
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-info-side {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .gallery-info-kicker {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 10px;
+    }
+
+    .gallery-info-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+
+    .gallery-info-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      color: var(--text-muted);
+    }
+
+    .gallery-info-footer {
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 163, 72, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gallery-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gallery-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.3);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--rocket-gold-light);
+    }
+
+    .gallery-file-hint {
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      color: var(--rocket-gold);
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================================
        FOOTER
        ========================================================= */
     footer {
@@ -2298,8 +2505,14 @@
       .aero-wind-grid,
       .aero-bottom-grid,
       .members-grid,
-      .our-mission-pillars {
+      .our-mission-pillars,
+      .gallery-feature-card {
         grid-template-columns: 1fr;
+      }
+      .gallery-media-side {
+        border-right: none;
+        border-bottom: 1px solid rgba(212, 163, 72, 0.28);
+        min-height: 260px;
       }
       .icaro-emblem-card { margin: 0 auto; }
       .countdown-rect-info { text-align: center; }
@@ -2309,8 +2522,8 @@
     }
 
     @media (max-width: 640px) {
-      .nav-links { gap: 16px; }
-      .nav-links a { font-size: 0.84rem; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.82rem; }
       .countdown-rectangle,
       .our-mission-card,
       .cad-spec-card,
@@ -2320,7 +2533,8 @@
       .physics-forces-box,
       .physics-subcard,
       .wind-tunnel-card,
-      .aero-controls-card {
+      .aero-controls-card,
+      .gallery-info-side {
         padding: 24px 18px;
       }
       .cad-meta-grid,
@@ -2357,6 +2571,7 @@
       <ul class="nav-links">
         <li><a id="nav-inicio" class="active" onclick="abrirVentana('inicio')">Inicio</a></li>
         <li><a id="nav-icaro" onclick="abrirVentana('icaro')">Ícaro</a></li>
+        <li><a id="nav-galeria" onclick="abrirVentana('galeria')">Galería</a></li>
         <li><a id="nav-equipo" onclick="abrirVentana('equipo')">Conoce al equipo</a></li>
       </ul>
     </div>
@@ -2416,6 +2631,9 @@
           <div class="hero-actions">
             <button type="button" class="btn-pill-gold" onclick="abrirVentana('icaro')">
               Conoce a Ícaro <span>›</span>
+            </button>
+            <button type="button" class="btn-pill-subtle" onclick="abrirVentana('galeria')">
+              Galería de misión <span>›</span>
             </button>
             <button type="button" class="btn-pill-subtle" onclick="abrirVentana('equipo')">
               Conoce al equipo <span>›</span>
@@ -3199,7 +3417,6 @@
           </div>
 
           <div class="aero-wind-grid">
-            <!-- TÚNEL DE VIENTO 2D EN TIEMPO REAL (CANVAS) -->
             <div class="wind-tunnel-card">
               <div class="wind-tunnel-topbar">
                 <div>
@@ -3223,7 +3440,6 @@
               </div>
             </div>
 
-            <!-- PANEL DE CONTROLES AERODINÁMICOS -->
             <article class="aero-controls-card">
               <div>
                 <span class="cad-spec-subsystem">PARÁMETROS DEL TÚNEL DE VIENTO</span>
@@ -3288,9 +3504,7 @@
             </article>
           </div>
 
-          <!-- SEGUNDA FILA: ESTABILIDAD ESTÁTICA (CP vs CG) + CURVA POLAR CL vs CD -->
           <div class="aero-bottom-grid">
-            <!-- MARGEN DE ESTABILIDAD ESTÁTICA -->
             <article class="physics-subcard">
               <div>
                 <span class="cad-spec-subsystem">ESTABILIDAD AERODINÁMICA · REGLA DE BARROWMAN</span>
@@ -3322,7 +3536,6 @@
               </div>
             </article>
 
-            <!-- CURVA POLAR AERODINÁMICA CL vs CD -->
             <article class="physics-subcard">
               <div>
                 <span class="cad-spec-subsystem">ANÁLISIS DE PERFIL · CURVA POLAR</span>
@@ -3463,6 +3676,198 @@
     </main>
   </div>
 
+  <!-- =========================================================
+       VENTANA 4: GALERÍA DE IMÁGENES (IMAGEN IZQUIERDA · INFO DERECHA)
+       ========================================================= -->
+  <div id="ventana-galeria" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">ARCHIVO VISUAL // MISIÓN GAMMA-502-05</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Bitácora Fotográfica · Campus Sinaloa</span>
+          <h1>GALERÍA DE MISIÓN</h1>
+          <p>
+            Registro visual detallado de la manufactura, pruebas experimentales, integración de telemetría y operaciones de vuelo de TΔLE-I “Ícaro”.
+          </p>
+        </div>
+
+        <!-- FILTROS DE CATEGORÍA -->
+        <div class="gallery-filter-bar" role="tablist">
+          <button type="button" class="gallery-filter-btn active" onclick="filtrarGaleria('todas', this)">Todas las capturas</button>
+          <button type="button" class="gallery-filter-btn" onclick="filtrarGaleria('manufactura', this)">Manufactura & CAD</button>
+          <button type="button" class="gallery-filter-btn" onclick="filtrarGaleria('pruebas', this)">Pruebas Empíricas</button>
+          <button type="button" class="gallery-filter-btn" onclick="filtrarGaleria('equipo', this)">Operaciones & Equipo</button>
+        </div>
+
+        <!-- TARJETAS HORIZONTALES AMPLIAS (IMAGEN IZQUIERDA · INFO DERECHA) -->
+        <div class="gallery-stack">
+
+          <!-- TARJETA 01 -->
+          <article class="gallery-feature-card" data-category="manufactura">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">01 · Manufactura</span>
+              <img
+                src="galeria_manufactura.jpg"
+                alt="Impresión 3D en PLA-AERO y ensamblaje de TΔLE-I Ícaro"
+                onerror="fallbackGaleria(this, 'MANUFACTURA PLA-AERO', 'galeria_manufactura.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Manufactura Aditiva & Fuselaje · Etapa 01</span>
+                <h2 class="gallery-info-title">Impresión 3D en PLA-AERO e Integración Estructural</h2>
+                <p class="gallery-info-desc">
+                  Fabricación de la ojiva parabólica, los alerones estabilizadores, el portaguía y el portamotor mediante filamento espumante ligero PLA-AERO, acoplados al cuerpo tubular de opalina ignífuga para optimizar la relación empuje-peso sin comprometer la rigidez aerodinámica.
+                </p>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">PLA-AERO</span>
+                  <span class="gallery-tag">Opalina Ignífuga</span>
+                  <span class="gallery-tag">Tolerancia ±0.2 mm</span>
+                </div>
+                <span class="gallery-file-hint">TΔLE-I · Subensamble</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 02 -->
+          <article class="gallery-feature-card" data-category="pruebas">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">02 · Recuperación</span>
+              <img
+                src="galeria_paracaidas.jpg"
+                alt="Pruebas de caída controlada y calibración del paracaídas"
+                onerror="fallbackGaleria(this, 'PRUEBAS DE PARACAÍDAS', 'galeria_paracaidas.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Ingeniería Empírica · Drop Tests</span>
+                <h2 class="gallery-info-title">Calibración y Pruebas de Descenso del Paracaídas</h2>
+                <p class="gallery-info-desc">
+                  Evaluación experimental en campo de la campana octagonal de 32 cm con orificio estabilizador (spill hole). Utilizando un lastre calibrado a la masa seca de Ícaro, se cronometró la velocidad terminal de 3.6 m/s para garantizar la integridad del altímetro barométrico al aterrizar.
+                </p>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Diámetro 32 cm</span>
+                  <span class="gallery-tag">Cd = 0.82</span>
+                  <span class="gallery-tag">Vt = 3.6 m/s</span>
+                </div>
+                <span class="gallery-file-hint">Fase 01 · Empírica</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 03 -->
+          <article class="gallery-feature-card" data-category="manufactura">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">03 · Telemetría & Propulsión</span>
+              <img
+                src="galeria_avionica.jpg"
+                alt="Integración del altímetro Estes y motor A10-3T"
+                onerror="fallbackGaleria(this, 'ALTÍMETRO & MOTOR A10-3T', 'galeria_avionica.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Aviónica & Propulsión · Sistemas Críticos</span>
+                <h2 class="gallery-info-title">Integración del Altímetro Estes y Propulsor A10-3T</h2>
+                <p class="gallery-info-desc">
+                  Montaje del sensor barométrico digital en la bahía ventilada de la ojiva y verificación de ajuste del motor de combustible sólido Estes A10-3T con retardo de 3 segundos, asegurando el registro preciso del apogeo para su contraste contra el modelo matemático.
+                </p>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Altímetro Estes</span>
+                  <span class="gallery-tag">Estes A10-3T</span>
+                  <span class="gallery-tag">Impulso 2.5 N·s</span>
+                </div>
+                <span class="gallery-file-hint">Telemetría a bordo</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 04 -->
+          <article class="gallery-feature-card" data-category="equipo">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">04 · Tripulación</span>
+              <img
+                src="Foto_grupal.jpg"
+                alt="Equipo TΔLE Grupo 502 Equipo 05 en Campus Sinaloa"
+                onerror="probarRutaFoto(this)"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Equipo 05 · Grupo 502 · Campus Sinaloa</span>
+                <h2 class="gallery-info-title">Tripulación Oficial TΔLE — Rocket Tec 2026</h2>
+                <p class="gallery-info-desc">
+                  Integrantes del equipo TΔLE en el Tecnológico de Monterrey, Campus Sinaloa, durante las sesiones de validación matemática, manufactura estructural e identidad visual previa al lanzamiento oficial de la misión Gamma-502-05.
+                </p>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Campus Sinaloa</span>
+                  <span class="gallery-tag">Grupo 502</span>
+                  <span class="gallery-tag">Equipo 05</span>
+                </div>
+                <span class="gallery-file-hint">Misión Gamma-502-05</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 05 -->
+          <article class="gallery-feature-card" data-category="pruebas">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">05 · Emblema & Misión</span>
+              <img
+                src="logotipotale_2.jpg"
+                alt="Identidad visual oficial TΔLE Rocket Tec"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Identidad Aeroespacial · TΔLE</span>
+                <h2 class="gallery-info-title">Insignia Oficial de Misión TΔLE-I “Ícaro”</h2>
+                <p class="gallery-info-desc">
+                  Emblema oficial diseñado para representar la fusión entre el cálculo predictivo (Delta Δ) y la exploración aeroespacial estudiantil en Sinaloa, acompañando cada etapa de diseño, simulación aerodinámica y vuelo experimental.
+                </p>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Identidad Visual</span>
+                  <span class="gallery-tag">Rocket Tec 2026</span>
+                  <span class="gallery-tag">TΔLE-I</span>
+                </div>
+                <span class="gallery-file-hint">Insignia Oficial</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="container">
@@ -3491,16 +3896,51 @@
       if (contenedor) contenedor.textContent = iniciales;
     }
 
+    function fallbackGaleria(img, tituloPlaceholder, nombreArchivo) {
+      const contenedor = img.parentElement;
+      if (!contenedor) return;
+      img.remove();
+      const box = document.createElement("div");
+      box.className = "gallery-placeholder-box";
+      box.innerHTML = `
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="12" width="52" height="40" rx="6" stroke="#d4a348" stroke-width="2"/>
+          <circle cx="22" cy="26" r="5" stroke="#fae19d" stroke-width="2"/>
+          <path d="M10 46L25 33L36 42L45 34L54 46" stroke="#fae19d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>${tituloPlaceholder}</strong>
+        <span>Coloca la imagen "${nombreArchivo}" en tu carpeta para visualizarla aquí</span>
+      `;
+      contenedor.appendChild(box);
+    }
+
+    function filtrarGaleria(categoria, botonActivo) {
+      document.querySelectorAll(".gallery-filter-btn").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+      if (botonActivo) botonActivo.classList.add("active");
+
+      document.querySelectorAll(".gallery-feature-card").forEach((tarjeta) => {
+        if (categoria === "todas" || tarjeta.dataset.category === categoria) {
+          tarjeta.classList.remove("hidden-item");
+        } else {
+          tarjeta.classList.add("hidden-item");
+        }
+      });
+    }
+
     function abrirVentana(nombre, seccionId = null) {
       const ventanas = {
         inicio: document.getElementById("ventana-inicio"),
         icaro: document.getElementById("ventana-icaro"),
+        galeria: document.getElementById("ventana-galeria"),
         equipo: document.getElementById("ventana-equipo")
       };
 
       const enlaces = {
         inicio: document.getElementById("nav-inicio"),
         icaro: document.getElementById("nav-icaro"),
+        galeria: document.getElementById("nav-galeria"),
         equipo: document.getElementById("nav-equipo")
       };
 
@@ -4017,9 +4457,9 @@
         cd0: 0.48,
         kInducido: 0.018,
         clPendiente: 0.085,
-        areaRef: 0.00108, // m^2 (seccion transversal 37mm)
-        longRef: 0.34,    // 34 cm
-        cpBase: 24.5      // cm desde nariz
+        areaRef: 0.00108,
+        longRef: 0.34,
+        cpBase: 24.5
       },
       ojiva: {
         nombre: "Ojiva Parabólica (PLA-AERO)",
@@ -4074,7 +4514,6 @@
       const rho = 1.16;
       const qDinamica = 0.5 * rho * velAeroActual * velAeroActual;
 
-      // Coeficientes aerodinámicos
       const cl = p.clPendiente * aoaAeroActual;
       const cd = p.cd0 + p.kInducido * (aoaAeroActual * aoaAeroActual);
 
@@ -4103,7 +4542,6 @@
         aeroBanner.textContent = "◎ Flujo laminar adherido: mínima resistencia parasitaria en trayectoria de ascenso.";
       }
 
-      // Actualizar Margen Estático (CP vs CG)
       const cgCm = 18.4;
       const diamFusCm = 3.7;
       const cpDinamico = Math.max(19.5, Math.min(31.5, p.cpBase - Math.abs(aoaAeroActual) * 0.14));
@@ -4121,7 +4559,6 @@
         stabBanner.textContent = "▲ Margen reducido (< 1.0 cal): se recomienda incrementar envergadura de alerones.";
       }
 
-      // Dibujar Curva Polar CL vs CD
       actualizarPolarAerodinamica(p, cd, cl);
     }
 
@@ -4150,7 +4587,6 @@
         `α = ${aoaAeroActual.toFixed(1)}° · C_L = ${clActual.toFixed(2)} · C_D = ${cdActual.toFixed(2)}`;
     }
 
-    // MOTOR DE PARTÍCULAS Y LÍNEAS DE FLUJO EN CANVAS (TÚNEL DE VIENTO)
     const windCanvas = document.getElementById("aero-wind-canvas");
     const windCtx = windCanvas ? windCanvas.getContext("2d") : null;
     const particulasViento = [];
@@ -4176,7 +4612,6 @@
       windCtx.fillStyle = "rgba(4, 2, 8, 0.32)";
       windCtx.fillRect(0, 0, W, H);
 
-      // Rejilla sutil del túnel
       windCtx.strokeStyle = "rgba(212, 163, 72, 0.08)";
       windCtx.lineWidth = 1;
       for (let gx = 40; gx < W; gx += 60) {
@@ -4196,7 +4631,6 @@
       const velPx = 1.6 + (velAeroActual / 65) * 7.5;
       const radioObstaculo = perfilAeroActual === "paracaidas" ? 54 : (perfilAeroActual === "cohete" ? 28 : 22);
 
-      // Actualizar y dibujar partículas de flujo
       particulasViento.forEach((pt) => {
         pt.x += velPx * pt.speedFactor;
         if (pt.x > W + 15) {
@@ -4232,7 +4666,6 @@
         windCtx.stroke();
       });
 
-      // Dibujar cuerpo aerodinámico en el centro del túnel
       windCtx.save();
       windCtx.translate(cx, cy);
       windCtx.rotate(aoaRad);
@@ -4242,7 +4675,6 @@
       windCtx.lineWidth = 2;
 
       if (perfilAeroActual === "cohete") {
-        // Fuselaje
         windCtx.beginPath();
         windCtx.moveTo(-115, 0);
         windCtx.quadraticCurveTo(-75, -15, -45, -15);
@@ -4254,7 +4686,6 @@
         windCtx.fill();
         windCtx.stroke();
 
-        // Alerones
         windCtx.beginPath();
         windCtx.moveTo(52, -15);
         windCtx.lineTo(92, -36);
@@ -4288,7 +4719,6 @@
         windCtx.fill();
         windCtx.stroke();
       } else {
-        // Campana paracaídas
         windCtx.beginPath();
         windCtx.arc(20, 0, 52, Math.PI * 0.52, Math.PI * 1.48, false);
         windCtx.stroke();
