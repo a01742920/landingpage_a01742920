@@ -1,18 +1,637 @@
-.brand-logos {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TΔLE — Ícaro | Ciencia · Ingeniería · Exploración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Paleta inspirada en la referencia espacial */
+      --bg-deep: #070913;
+      --bg-indigo: #0d1226;
+      --nebula-purple: rgba(114, 47, 140, 0.28);
+      --nebula-blue: rgba(34, 62, 138, 0.35);
+      --nebula-magenta: rgba(168, 56, 130, 0.22);
+      --moon-glow: rgba(235, 240, 255, 0.14);
+      
+      /* Acentos de identidad TΔLE */
+      --gold: #e2b96f;
+      --gold-soft: rgba(226, 185, 111, 0.15);
+      --text-main: #f3f4f8;
+      --text-muted: #a3acc2;
+      --card-bg: rgba(14, 19, 40, 0.62);
+      --card-border: rgba(226, 185, 111, 0.22);
 
-.brand-logos img {
-  width: 38px;
-  height: 38px;
-  object-fit: cover;
-  border-radius: 50%;
-}
+      /* Tipografías */
+      --font-display: 'Cinzel', serif;
+      --font-tech: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
 
-.brand-divider {
-  width: 1px;
-  height: 24px;
-  background: rgba(255, 255, 255, 0.2);
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =========================================================
+       FONDO ATMOSFÉRICO INSPIRADO EN LA IMAGEN DE REFERENCIA
+       (Nebulosas violetas/azules, estrellas y resplandor lunar)
+       ========================================================= */
+    .cosmic-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        /* Resplandor superior derecho simulando la luz de la luna */
+        radial-gradient(circle at 82% 24%, rgba(240, 244, 255, 0.16) 0%, rgba(180, 195, 240, 0.06) 18%, transparent 45%),
+        /* Nebulosa magenta / púrpura */
+        radial-gradient(ellipse at 70% 55%, var(--nebula-magenta) 0%, transparent 55%),
+        radial-gradient(ellipse at 25% 30%, var(--nebula-purple) 0%, transparent 60%),
+        /* Profundidad azul espacial */
+        radial-gradient(ellipse at 50% 85%, var(--nebula-blue) 0%, transparent 65%),
+        linear-gradient(180deg, #060811 0%, #0b0f22 48%, #070914 100%);
+    }
+
+    /* Capa de estrellas generada por CSS */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255,255,255,0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 44% 12%, rgba(255,255,255,0.9) 50%, transparent 100%),
+        radial-gradient(2px 2px at 63% 28%, rgba(226,185,111,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 78% 15%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 48%, rgba(255,255,255,0.65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 18% 72%, rgba(255,255,255,0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 52% 68%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(1px 1px at 91% 82%, rgba(255,255,255,0.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 35% 88%, rgba(255,255,255,0.7) 50%, transparent 100%);
+      background-size: 550px 550px;
+      opacity: 0.75;
+    }
+
+    /* Luna sutil decorativa en el fondo derecho (referencia directa a la imagen) */
+    .ambient-moon {
+      position: fixed;
+      top: 12%;
+      right: 8%;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(250, 252, 255, 0.22), rgba(185, 198, 235, 0.08) 55%, transparent 72%);
+      box-shadow: 0 0 90px 25px rgba(210, 222, 255, 0.09);
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    /* Contenedor general */
+    .container {
+      width: min(1140px, 90%);
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       BARRA DE NAVEGACIÓN
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 19, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    /* Espacio para ambos logos (TΔLE + Rocket Tec) */
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-slot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--gold);
+      overflow: hidden;
+    }
+
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+    }
+
+    .brand-name span {
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-tag {
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* =========================================================
+       SECCIÓN HERO
+       ========================================================= */
+    .hero {
+      padding: 105px 0 90px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7vw, 5.4rem);
+      line-height: 1.05;
+      letter-spacing: 0.14em;
+      background: linear-gradient(135deg, #ffffff 30%, #e2b96f 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-tech);
+      font-size: 0.95rem;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-slogan {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      border-left: 3px solid var(--gold);
+      padding-left: 16px;
+    }
+
+    .hero-text {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-family: var(--font-tech);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e2b96f, #c49645);
+      color: #0b0d17;
+      box-shadow: 0 8px 25px rgba(226, 185, 111, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(226, 185, 111, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Tarjeta orbital derecha en el Hero */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .orbital-card {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(114, 47, 140, 0.28), rgba(10, 14, 32, 0.85));
+      border: 1px solid var(--card-border);
+      box-shadow: 0 0 60px rgba(114, 47, 140, 0.25), inset 0 0 40px rgba(226, 185, 111, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      position: relative;
+    }
+
+    .orbital-card::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(226, 185, 111, 0.25);
+    }
+
+    .delta-symbol {
+      font-family: var(--font-display);
+      font-size: 4.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+      text-shadow: 0 0 25px rgba(226, 185, 111, 0.45);
+    }
+
+    .orbital-label {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .orbital-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       SECCIONES GENERALES
+       ========================================================= */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      letter-spacing: 0.06em;
+    }
+
+    .section-desc {
+      max-width: 480px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       SECCIÓN COHETE: ÍCARO
+       ========================================================= */
+    .rocket-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 36px;
+      backdrop-filter: blur(14px);
+    }
+
+    .rocket-blueprint {
+      min-height: 320px;
+      border-radius: 12px;
+      border: 1px dashed rgba(226, 185, 111, 0.3);
+      background: radial-gradient(circle at center, rgba(34, 62, 138, 0.25), rgba(7, 9, 19, 0.6));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .rocket-blueprint svg {
+      width: 72px;
+      height: 72px;
+      stroke: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .rocket-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    .rocket-info p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .spec-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .spec-label {
+      display: block;
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .spec-value {
+      font-family: var(--font-tech);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       SECCIÓN IDENTIDAD & EQUIPO
+       ========================================================= */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border);
+    }
+
+    .glass-card h4 {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0;
+      margin-top: 40px;
+      background: rgba(5, 7, 15, 0.8);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-slogan {
+      font-family: var(--font-display);
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    /* Responsivo */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .rocket-panel {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .ambient-moon {
+        width: 140px;
+        height: 140px;
+        right: 4%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Capas de fondo espacial inspiradas en la imagen -->
+  <div class="cosmic-backdrop"></div>
+  <div class="stars-layer"></div>
+  <div class="ambient-moon"></div>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-logos">
+          <!-- Reemplaza el texto Δ por <img src="tu-logo-tale.png" alt="Logo TΔLE"> cuando lo tengas -->
+          <div class="logo-slot" title="Logo TΔLE">Δ</div>
+          <span class="brand-divider"></span>
+          <!-- Reemplaza el ícono por <img src="logo-rocket-tec.png" alt="Logo Rocket Tec"> -->
+          <div class="logo-slot" title="Logo Rocket Tec Sinaloa">🚀</div>
+        </div>
+        <span class="brand-name">TΔLE <span>- SINALOA // 2026</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#cohete">Ícaro</a></li>
+        <li><a href="#identidad">Identidad</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+      </ul>
+
+      <div class="nav-tag">ROCKET TEC // 2026</div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN HERO -->
+  <header id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Sinaloa · Proyecto Aeroespacial</span>
+        <h1 class="hero-title">TΔLE</h1>
+        <p class="hero-subtitle">CIENCIA · INGENIERÍA · EXPLORACIÓN</p>
+        <p class="hero-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
+        <p class="hero-text">
+          Un equipo dedicado a transformar ideas en ingeniería, conocimiento en innovación y desafíos en nuevas oportunidades para conquistar el espacio desde Sinaloa.
+        </p>
+        <div class="hero-actions">
+          <a href="#cohete" class="btn btn-primary">Conoce a Ícaro ↗</a>
+          <a href="#identidad" class="btn btn-secondary">Nuestra identidad</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbital-card">
+          <div class="delta-symbol">Δ</div>
+          <div class="orbital-label">Misión TΔLE-I</div>
+          <div class="orbital-sub">Vehículo Experimental · Ícaro</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN DEL COHETE: ÍCARO -->
+  <section id="cohete">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker
