@@ -788,8 +788,170 @@
     }
 
     /* =========================================================
-       VENTANA 2: ÍCARO
+       VENTANA 2: ÍCARO (ESTRUCTURA EDITORIAL + EMBLEMA DESTACADO)
        ========================================================= */
+    .icaro-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 48px;
+      padding: 18px 0 56px;
+    }
+
+    .icaro-location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(212, 163, 72, 0.12);
+      border: 1px solid rgba(212, 163, 72, 0.38);
+      color: var(--rocket-gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .icaro-location-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rocket-gold-light);
+      box-shadow: 0 0 8px var(--rocket-gold-light);
+    }
+
+    .icaro-headline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.35rem, 4.6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+      margin-bottom: 22px;
+    }
+
+    .icaro-headline .gold-accent {
+      background: linear-gradient(180deg, #fff3c4 0%, #d4a348 60%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .icaro-lead {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+
+    .icaro-lead strong {
+      color: var(--text-white);
+      font-weight: 600;
+    }
+
+    .icaro-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-icaro-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rocket-gold-light);
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      color: #08050e;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 26px rgba(212, 163, 72, 0.35);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-icaro-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(250, 225, 157, 0.5);
+    }
+
+    .btn-icaro-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      background: rgba(8, 5, 14, 0.85);
+      color: var(--text-white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-icaro-secondary:hover {
+      border-color: var(--rocket-gold-light);
+      color: var(--rocket-gold-light);
+      background: rgba(212, 163, 72, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .icaro-emblem-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 24px;
+      padding: 28px 24px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      max-width: 410px;
+      width: 100%;
+      margin-left: auto;
+    }
+
+    .icaro-emblem-frame {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      background: #040208;
+      border: 1px solid rgba(212, 163, 72, 0.28);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .icaro-emblem-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(212, 163, 72, 0.28));
+    }
+
+    .icaro-card-telemetry {
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .icaro-card-telemetry strong {
+      color: var(--rocket-gold-light);
+      font-weight: 600;
+    }
+
     .icaro-panel {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.42);
@@ -1044,10 +1206,14 @@
 
     @media (max-width: 960px) {
       .countdown-rectangle,
+      .icaro-hero-grid,
       .icaro-panel,
       .members-grid,
       .our-mission-pillars {
         grid-template-columns: 1fr;
+      }
+      .icaro-emblem-card {
+        margin: 0 auto;
       }
       .countdown-rect-info {
         text-align: center;
@@ -1071,8 +1237,12 @@
         font-size: 0.84rem;
       }
       .countdown-rectangle,
-      .our-mission-card {
+      .our-mission-card,
+      .icaro-panel {
         padding: 24px 18px;
+      }
+      .specs-list {
+        grid-template-columns: 1fr;
       }
       .member-card {
         flex-direction: column;
@@ -1277,20 +1447,57 @@
           <span class="window-crumb">VEHÍCULO AEROESPACIAL // TΔLE-I</span>
         </div>
 
-        <div class="subwindow-header">
-          <span class="section-tag">Vehículo de Lanzamiento</span>
-          <h1>ÍCARO</h1>
-          <p style="color: var(--rocket-gold-light);">“Precisión en el diseño, potencia en el impulso.”</p>
-        </div>
+        <!-- CABECERA ASIMÉTRICA TIPO REFERENCIA -->
+        <section class="icaro-hero-grid">
+          <div>
+            <div class="icaro-location-pill">
+              <span class="icaro-location-dot"></span>
+              Tecnológico de Monterrey · Campus Sinaloa
+            </div>
 
-        <div class="icaro-panel">
+            <h1 class="icaro-headline">
+              Ingeniería<br>
+              aeroespacial<br>
+              <span class="gold-accent">TΔLE-I “Ícaro”.</span>
+            </h1>
+
+            <p class="icaro-lead">
+              <strong>TΔLE Rocket Tec</strong> es un cohete experimental de combustible sólido concebido por el Equipo 05 del Grupo 502, con estructura ligera de alta resistencia, aletas estabilizadoras aerodinámicas y sistema de recuperación de doble despliegue.
+            </p>
+
+            <div class="icaro-cta-row">
+              <button
+                type="button"
+                class="btn-icaro-primary"
+                onclick="document.getElementById('icaro-ficha-tecnica').scrollIntoView({ behavior: 'smooth' })"
+              >
+                Ficha Técnica ↓
+              </button>
+              <button type="button" class="btn-icaro-secondary" onclick="abrirVentana('equipo')">
+                Conoce al Equipo ›
+              </button>
+            </div>
+          </div>
+
+          <aside class="icaro-emblem-card">
+            <div class="icaro-emblem-frame">
+              <img src="logotipotale_2.jpg" alt="Emblema oficial TΔLE-I Ícaro" />
+            </div>
+            <p class="icaro-card-telemetry">
+              <strong>MISIÓN GAMMA-502-05</strong>  ·  COMBUSTIBLE SÓLIDO  ·  DOBLE DESPLIEGUE
+            </p>
+          </aside>
+        </section>
+
+        <!-- FICHA TÉCNICA E INGENIERÍA DE VUELO -->
+        <div id="icaro-ficha-tecnica" class="icaro-panel">
           <div>
             <h2>INGENIERÍA DE VUELO</h2>
             <p>
               Ícaro ha sido concebido por el Equipo 05 del Grupo 502 para optimizar la relación empuje-peso y mantener una trayectoria estable hacia su apogeo objetivo en Campus Sinaloa.
             </p>
             <p>
-              Su estructura integra materiales ligeros de alta resistencia, aletas estabilizadoras diseñadas con precisión aerodinámica y un sistema de recuperación de doble despliegue.
+              “Precisión en el diseño, potencia en el impulso.” Su arquitectura integra materiales ligeros de alta resistencia, aletas estabilizadoras diseñadas con precisión aerodinámica y un sistema de recuperación de doble despliegue.
             </p>
           </div>
 
