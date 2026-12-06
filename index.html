@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1050,7 +1049,7 @@
 
     .cad-svg-stage svg {
       width: 100%;
-      max-width: 310px;
+      max-width: 325px;
       height: auto;
       overflow: visible;
     }
@@ -1067,6 +1066,12 @@
       transition: fill 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
     }
 
+    .cad-part-line {
+      stroke: rgba(212, 163, 72, 0.55);
+      stroke-width: 1.2;
+      transition: stroke 0.25s ease;
+    }
+
     .cad-part-group:hover .cad-part-shape {
       fill: rgba(212, 163, 72, 0.22);
       stroke: var(--rocket-gold-light);
@@ -1079,11 +1084,16 @@
       filter: drop-shadow(0 0 10px rgba(250, 225, 157, 0.45));
     }
 
+    .cad-part-group.active-part .cad-part-line {
+      stroke: #fff3c4;
+      stroke-width: 1.6;
+    }
+
     .cad-part-label {
       fill: var(--text-muted);
       font-family: 'Chakra Petch', monospace;
-      font-size: 9px;
-      letter-spacing: 0.06em;
+      font-size: 8.8px;
+      letter-spacing: 0.05em;
       transition: fill 0.25s ease;
       user-select: none;
     }
@@ -1103,17 +1113,17 @@
     .cad-tabs-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
     }
 
     .cad-tab-btn {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid rgba(212, 163, 72, 0.32);
       background: rgba(8, 5, 14, 0.88);
       color: var(--text-muted);
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -1743,45 +1753,60 @@
               </div>
 
               <div class="cad-svg-stage">
-                <svg viewBox="0 0 280 430" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama de despiece de Ícaro">
+                <svg viewBox="0 0 300 445" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama de despiece de Ícaro">
                   <!-- EJE CENTRAL DE REFERENCIA -->
-                  <line x1="130" y1="18" x2="130" y2="412" stroke="rgba(212,163,72,0.18)" stroke-dasharray="4 4" stroke-width="1" />
+                  <line x1="145" y1="16" x2="145" y2="430" stroke="rgba(212,163,72,0.18)" stroke-dasharray="4 4" stroke-width="1" />
 
-                  <!-- 1. OJIVA -->
+                  <!-- 1. OJIVA (CONO DE NARIZ) -->
                   <g id="svg-part-ojiva" class="cad-part-group" onclick="seleccionarPieza('ojiva')">
-                    <path class="cad-part-shape" d="M 130 24 Q 104 72 104 114 L 156 114 Q 156 72 130 24 Z" />
-                    <text x="172" y="76" class="cad-part-label">Ojiva</text>
+                    <path class="cad-part-shape" d="M 145 20 Q 119 68 119 106 L 171 106 Q 171 68 145 20 Z" />
+                    <text x="184" y="70" class="cad-part-label">Ojiva</text>
                   </g>
 
-                  <!-- 2. TAPA DE EYECCIÓN -->
-                  <g id="svg-part-tapa" class="cad-part-group" onclick="seleccionarPieza('tapa')">
-                    <rect class="cad-part-shape" x="104" y="132" width="52" height="10" rx="2" />
-                    <text x="52" y="140" class="cad-part-label">Tapa</text>
+                  <!-- 2. ALTÍMETRO ESTES (INTERIOR BAHÍA SUPERIOR) -->
+                  <g id="svg-part-altimetro" class="cad-part-group" onclick="seleccionarPieza('altimetro')">
+                    <rect class="cad-part-shape" x="133" y="118" width="24" height="14" rx="2" />
+                    <text x="184" y="128" class="cad-part-label">Altímetro Estes</text>
                   </g>
 
-                  <!-- 3. FUSELAJE PRINCIPAL -->
-                  <g id="svg-part-fuselaje" class="cad-part-group" onclick="seleccionarPieza('fuselaje')">
-                    <rect class="cad-part-shape" x="104" y="160" width="52" height="156" rx="2" />
-                    <text x="172" y="236" class="cad-part-label">Fuselaje</text>
+                  <!-- 3. PARACAÍDAS -->
+                  <g id="svg-part-paracaidas" class="cad-part-group" onclick="seleccionarPieza('paracaidas')">
+                    <path class="cad-part-shape" d="M 123 158 Q 145 138 167 158 Z" />
+                    <line class="cad-part-line" x1="125" y1="158" x2="145" y2="174" />
+                    <line class="cad-part-line" x1="165" y1="158" x2="145" y2="174" />
+                    <text x="54" y="156" class="cad-part-label">Paracaídas</text>
                   </g>
 
-                  <!-- 4. PORTAGUÍA -->
+                  <!-- 4. CUERPO DEL COHETE -->
+                  <g id="svg-part-cuerpo" class="cad-part-group" onclick="seleccionarPieza('cuerpo')">
+                    <rect class="cad-part-shape" x="119" y="186" width="52" height="142" rx="2" />
+                    <text x="184" y="255" class="cad-part-label">Cuerpo del cohete</text>
+                  </g>
+
+                  <!-- 5. PORTAGUÍA -->
                   <g id="svg-part-portaguia" class="cad-part-group" onclick="seleccionarPieza('portaguia')">
-                    <rect class="cad-part-shape" x="86" y="216" width="8" height="36" rx="2" />
-                    <text x="26" y="237" class="cad-part-label">Portaguía</text>
+                    <rect class="cad-part-shape" x="101" y="238" width="8" height="34" rx="2" />
+                    <text x="38" y="258" class="cad-part-label">Portaguía</text>
                   </g>
 
-                  <!-- 5. ALERONES ESTABILIZADORES -->
+                  <!-- 6. ALERONES -->
                   <g id="svg-part-alerones" class="cad-part-group" onclick="seleccionarPieza('alerones')">
-                    <polygon class="cad-part-shape" points="104,264 72,286 72,316 104,310" />
-                    <polygon class="cad-part-shape" points="156,264 188,286 188,316 156,310" />
-                    <text x="198" y="302" class="cad-part-label">Alerones</text>
+                    <polygon class="cad-part-shape" points="119,278 87,300 87,328 119,322" />
+                    <polygon class="cad-part-shape" points="171,278 203,300 203,328 171,322" />
+                    <text x="212" y="314" class="cad-part-label">Alerones</text>
                   </g>
 
-                  <!-- 6. PORTAMOTOR -->
+                  <!-- 7. PORTAMOTOR -->
                   <g id="svg-part-portamotor" class="cad-part-group active-part" onclick="seleccionarPieza('portamotor')">
-                    <rect class="cad-part-shape" x="112" y="334" width="36" height="44" rx="2" />
-                    <text x="44" y="360" class="cad-part-label">PortaMotor</text>
+                    <rect class="cad-part-shape" x="127" y="342" width="36" height="36" rx="2" />
+                    <text x="58" y="363" class="cad-part-label">Portamotor</text>
+                  </g>
+
+                  <!-- 8. MOTOR ESTES A10-3T -->
+                  <g id="svg-part-motor" class="cad-part-group" onclick="seleccionarPieza('motor')">
+                    <rect class="cad-part-shape" x="134" y="390" width="22" height="32" rx="2" />
+                    <polygon class="cad-part-shape" points="138,422 152,422 155,429 135,429" />
+                    <text x="172" y="410" class="cad-part-label">Estes A10-3T</text>
                   </g>
                 </svg>
               </div>
@@ -1791,48 +1816,50 @@
             <div class="cad-details-col">
               <div class="cad-tabs-bar" role="tablist">
                 <button type="button" class="cad-tab-btn" data-part="ojiva" onclick="seleccionarPieza('ojiva')">Ojiva</button>
-                <button type="button" class="cad-tab-btn" data-part="tapa" onclick="seleccionarPieza('tapa')">Tapa de Eyección</button>
-                <button type="button" class="cad-tab-btn" data-part="fuselaje" onclick="seleccionarPieza('fuselaje')">Fuselaje Principal</button>
+                <button type="button" class="cad-tab-btn" data-part="cuerpo" onclick="seleccionarPieza('cuerpo')">Cuerpo del cohete</button>
                 <button type="button" class="cad-tab-btn" data-part="portaguia" onclick="seleccionarPieza('portaguia')">Portaguía</button>
                 <button type="button" class="cad-tab-btn" data-part="alerones" onclick="seleccionarPieza('alerones')">Alerones</button>
-                <button type="button" class="cad-tab-btn active-tab" data-part="portamotor" onclick="seleccionarPieza('portamotor')">PortaMotor</button>
+                <button type="button" class="cad-tab-btn active-tab" data-part="portamotor" onclick="seleccionarPieza('portamotor')">Portamotor</button>
+                <button type="button" class="cad-tab-btn" data-part="paracaidas" onclick="seleccionarPieza('paracaidas')">Paracaídas</button>
+                <button type="button" class="cad-tab-btn" data-part="motor" onclick="seleccionarPieza('motor')">Motor Estes A10-3T</button>
+                <button type="button" class="cad-tab-btn" data-part="altimetro" onclick="seleccionarPieza('altimetro')">Altímetro Estes</button>
               </div>
 
               <article class="cad-spec-card">
                 <div>
                   <span id="cad-detail-subsystem" class="cad-spec-subsystem">PROPULSIÓN & ESTABILIDAD</span>
-                  <h3 id="cad-detail-title" class="cad-spec-title">Montura de Propulsión (PortaMotor)</h3>
+                  <h3 id="cad-detail-title" class="cad-spec-title">Portamotor</h3>
 
                   <div class="cad-file-badge">
                     <span>◈</span>
-                    <span id="cad-detail-file">Subensamble CAD · TΔLE-I</span>
+                    <span id="cad-detail-file">Subensamble · TΔLE-I “Ícaro”</span>
                   </div>
 
                   <p id="cad-detail-desc" class="cad-spec-desc">
-                    Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro manteniendo alineado el centro de gravedad.
+                    Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro.
                   </p>
                 </div>
 
                 <div>
                   <div class="cad-meta-grid">
                     <div class="cad-meta-item">
-                      <span>MATERIAL & ORIENTACIÓN</span>
-                      <strong id="cad-detail-material">Polímero de alta resistencia · Impresión axial</strong>
+                      <span>MATERIAL</span>
+                      <strong id="cad-detail-material">PLA-AERO</strong>
                     </div>
                     <div class="cad-meta-item">
-                      <span>RESTRICCIÓN TÉRMICA / MASA</span>
-                      <strong id="cad-detail-thermal">Aislamiento térmico en cámara de motor</strong>
+                      <span>FUNCIÓN & ESPECIFICACIÓN</span>
+                      <strong id="cad-detail-thermal">Retención axial y transmisión directa de empuje</strong>
                     </div>
                   </div>
 
                   <ul id="cad-detail-bullets" class="cad-bullets">
                     <li>
                       <span class="cad-bullet-icon">◎</span>
-                      <span>Transmisión axial directa del empuje durante la fase de combustión sin deformación estructural.</span>
+                      <span>Mantiene centrado el motor Estes A10-3T sobre el eje longitudinal de Ícaro.</span>
                     </li>
                     <li>
                       <span class="cad-bullet-icon">◎</span>
-                      <span>Canaliza hacia la bahía superior el pulso de eyección para activar el sistema de doble despliegue.</span>
+                      <span>Transfiere el impulso de despegue hacia el cuerpo del cohete sin deformación estructural.</span>
                     </li>
                   </ul>
                 </div>
@@ -2036,74 +2063,98 @@
     const piezasIcaro = {
       ojiva: {
         subsystem: "AERODINÁMICA & CARGA ÚTIL",
-        title: "Ojiva Aerodinámica (Cono de Nariz)",
-        file: "Subensamble 01 · Perfil Ojival TΔLE-I",
+        title: "Ojiva (Cono de nariz)",
+        file: "Componente 01 · Perfil Ojival TΔLE-I",
         desc: "Perfil frontal diseñado para reducir la resistencia aerodinámica durante el ascenso supersónico/subsónico y alojar en su interior el sensor barométrico de registro de apogeo.",
-        material: "Polímero ligero · Acabado superficial liso",
-        thermal: "Baja carga térmica · Bahía protegida para sensor",
+        material: "PLA-AERO",
+        thermal: "Reducción de arrastre & bahía de altímetro",
         bullets: [
-          "Minimiza el arrastre parásito en la fase de máxima velocidad tras el burnout.",
-          "Se libera limpia y controladamente en el apogeo para desplegar el paracaídas principal."
+          "Minimiza la resistencia aerodinámica en la etapa de ascenso de máxima velocidad.",
+          "Resguarda en su interior el altímetro barométrico para el registro preciso del apogeo."
         ]
       },
-      tapa: {
-        subsystem: "RECUPERACIÓN & SEPARACIÓN",
-        title: "Mamparo y Tapa de Eyección",
-        file: "Subensamble 02 · Sello de Bahía TΔLE-I",
-        desc: "Interfaz estructural de acoplamiento entre la ojiva y el cuerpo tubular que protege el paracaídas y la electrónica a bordo frente a los gases calientes de eyección.",
-        material: "Polímero estructural · Ajuste por tolerancia",
-        thermal: "Barrera térmica contra gases de eyección",
-        bullets: [
-          "Mantiene la alineación coaxial entre la sección frontal y el fuselaje durante el vuelo.",
-          "Facilita la separación limpia del sistema de recuperación de doble despliegue."
-        ]
-      },
-      fuselaje: {
+      cuerpo: {
         subsystem: "ESTRUCTURA PRINCIPAL",
-        title: "Fuselaje Principal de Ícaro",
-        file: "Subensamble 03 · Cuerpo Tubular TΔLE-I",
+        title: "Cuerpo del cohete",
+        file: "Componente 02 · Estructura Tubular TΔLE-I",
         desc: "Columna estructural cilíndrica que integra la bahía de recuperación, la electrónica de telemetría y la sección de propulsión manteniendo un bajo peso seco.",
-        material: "Estructura ligera de alta resistencia mecánica",
-        thermal: "Estabilidad dimensional bajo cargas axiales",
+        material: "Opalina ignífuga",
+        thermal: "Resistencia térmica interna & bajo peso seco",
         bullets: [
-          "Optimiza la relación empuje-peso para alcanzar el apogeo calculado en simulación.",
-          "Aloja de forma segura el sistema de doble despliegue y el sensor de vuelo."
+          "Integra la bahía de recuperación, la telemetría y la sección propulsiva en un solo eje.",
+          "Fabricado en opalina ignífuga para soportar el pulso térmico de eyección con mínimo peso."
         ]
       },
       portaguia: {
         subsystem: "GUIADO DE DESPEGUE",
-        title: "Portaguía de Riel de Lanzamiento",
-        file: "Subensamble 04 · Zapata de Riel TΔLE-I",
-        desc: "Elemento de acoplamiento lateral diseñado para deslizarse con mínima fricción sobre la torre de lanzamiento hasta que el cohete alcanza velocidad aerodinámica estable.",
-        material: "Polímero de baja fricción · Alineación paralela",
-        thermal: "Resistencia al roce mecánico en riel",
+        title: "Portaguía",
+        file: "Componente 03 · Guía de Torre TΔLE-I",
+        desc: "Elemento de acoplamiento lateral diseñado para deslizarse con mínima fricción sobre la torre de lanzamiento hasta que el cohete abandona la estación.",
+        material: "PLA-AERO",
+        thermal: "Deslizamiento de baja fricción en torre",
         bullets: [
-          "Garantiza una salida rectilínea y controlada desde la rampa de lanzamiento.",
-          "Evita desviaciones iniciales antes de que los alerones generen sustentación estabilizadora."
+          "Mantiene el vehículo alineado sobre la torre de lanzamiento durante los primeros metros de impulso.",
+          "Reduce la fricción mecánica hasta alcanzar estabilidad aerodinámica al abandonar la estación."
         ]
       },
       alerones: {
         subsystem: "ESTABILIDAD AERODINÁMICA",
-        title: "Alerones Estabilizadores",
-        file: "Subensamble 05 · Conjunto de Aletas TΔLE-I",
+        title: "Alerones",
+        file: "Componente 04 · Superficies Estabilizadoras TΔLE-I",
         desc: "Superficies aerodinámicas ubicadas en la sección posterior que desplazan el centro de presión por detrás del centro de gravedad para asegurar estabilidad pasiva.",
-        material: "Perfil aerodinámico rígido de bajo espesor",
-        thermal: "Alta rigidez torsional frente a ráfagas laterales",
+        material: "PLA-AERO",
+        thermal: "Estabilidad pasiva de trayectoria",
         bullets: [
-          "Mantiene el margen de estabilidad estática positivo durante toda la trayectoria.",
-          "Reduce oscilaciones de cabeceo y guiñada tras abandonar el riel."
+          "Ubica el centro de presión detrás del centro de gravedad para garantizar vuelo estable.",
+          "Manufactura ligera en PLA-AERO que conserva la rigidez estructural durante el ascenso."
         ]
       },
       portamotor: {
         subsystem: "PROPULSIÓN & ESTABILIDAD",
-        title: "Montura de Propulsión (PortaMotor)",
-        file: "Subensamble 06 · Cámara de Motor TΔLE-I",
+        title: "Portamotor",
+        file: "Componente 05 · Montura Interna TΔLE-I",
         desc: "Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro.",
-        material: "Polímero de alta resistencia · Impresión axial",
-        thermal: "Aislamiento térmico en cámara de motor",
+        material: "PLA-AERO",
+        thermal: "Retención axial & transmisión de empuje",
         bullets: [
-          "Transmisión axial directa del empuje durante la fase de combustión sin deformación estructural.",
-          "Canaliza hacia arriba el pulso de eyección para activar el sistema de doble despliegue."
+          "Centra y sujeta firmemente el motor de combustible sólido dentro de la sección posterior.",
+          "Transmite directamente el empuje axial hacia el cuerpo del cohete durante la combustión."
+        ]
+      },
+      paracaidas: {
+        subsystem: "SISTEMA DE RECUPERACIÓN",
+        title: "Paracaídas",
+        file: "Componente 06 · Recuperación TΔLE-I",
+        desc: "Superficie flexible plegada en la bahía de recuperación que se despliega tras el apogeo para frenar la caída del cohete y garantizar un aterrizaje seguro sin daños estructurales.",
+        material: "Plástico",
+        thermal: "Desaceleración aerodinámica controlada",
+        bullets: [
+          "Se despliega al activarse la carga de eyección en el punto máximo de trayectoria.",
+          "Reduce la velocidad de descenso para proteger el altímetro a bordo y la estructura de Ícaro."
+        ]
+      },
+      motor: {
+        subsystem: "SISTEMA DE PROPULSIÓN",
+        title: "Motor Estes A10-3T",
+        file: "Propulsor · Combustible Sólido (13 mm)",
+        desc: "Motor comercial de combustible sólido de clase A diseñado para cohetes ligeros de alto rendimiento. Proporciona un impulso inicial rápido seguido de un retardo pirotécnico de 3 segundos antes de activar la carga de eyección.",
+        material: "Propelente sólido compuesto · Carcasa de papel prensado",
+        thermal: "Impulso total: 2.5 N·s · Empuje medio: ~5.7 N · Retardo: 3 s",
+        bullets: [
+          "Empuje máximo aproximado de 13 N con duración de combustión de ~0.5 s para una salida rápida de la torre.",
+          "Incluye retardo de 3.0 s para alcanzar el apogeo y carga de eyección que libera la ojiva y el paracaídas."
+        ]
+      },
+      altimetro: {
+        subsystem: "TELEMETRÍA & SENSOR A BORDO",
+        title: "Altímetro Estes",
+        file: "Sensor Barométrico · Registro de Apogeo",
+        desc: "Sensor barométrico digital compacto alojado en el interior de la ojiva que mide variaciones de presión atmosférica durante el vuelo para calcular y registrar con precisión la altura máxima alcanzada.",
+        material: "Electrónica digital ligera (~8.8 g) · Pantalla LCD",
+        thermal: "Precisión: ±0.3 m (±1 ft) · Registro directo de apogeo",
+        bullets: [
+          "Permite contrastar experimentalmente la altura máxima real frente al modelo matemático predicho.",
+          "Almacena y muestra el apogeo en metros o pies inmediatamente después de recuperar el cohete."
         ]
       }
     };
@@ -2142,28 +2193,34 @@
       estaSeparado = !estaSeparado;
 
       const ojiva = document.getElementById("svg-part-ojiva");
-      const tapa = document.getElementById("svg-part-tapa");
-      const fuselaje = document.getElementById("svg-part-fuselaje");
+      const altimetro = document.getElementById("svg-part-altimetro");
+      const paracaidas = document.getElementById("svg-part-paracaidas");
+      const cuerpo = document.getElementById("svg-part-cuerpo");
       const portaguia = document.getElementById("svg-part-portaguia");
       const alerones = document.getElementById("svg-part-alerones");
       const portamotor = document.getElementById("svg-part-portamotor");
+      const motor = document.getElementById("svg-part-motor");
 
       if (estaSeparado) {
         ojiva.style.transform = "translate(0px, 0px)";
-        tapa.style.transform = "translate(0px, 0px)";
-        fuselaje.style.transform = "translate(0px, 0px)";
+        altimetro.style.transform = "translate(0px, 0px)";
+        paracaidas.style.transform = "translate(0px, 0px)";
+        cuerpo.style.transform = "translate(0px, 0px)";
         portaguia.style.transform = "translate(0px, 0px)";
         alerones.style.transform = "translate(0px, 0px)";
         portamotor.style.transform = "translate(0px, 0px)";
+        motor.style.transform = "translate(0px, 0px)";
         document.getElementById("cad-mode-label").textContent = "Separación de etapas";
         document.getElementById("cad-toggle-text").textContent = "Ensamblar";
       } else {
-        ojiva.style.transform = "translate(0px, 46px)";
-        tapa.style.transform = "translate(0px, 28px)";
-        fuselaje.style.transform = "translate(0px, 0px)";
+        ojiva.style.transform = "translate(0px, 80px)";
+        altimetro.style.transform = "translate(0px, 44px)";
+        paracaidas.style.transform = "translate(0px, 42px)";
+        cuerpo.style.transform = "translate(0px, 0px)";
         portaguia.style.transform = "translate(10px, 0px)";
         alerones.style.transform = "translate(0px, 0px)";
-        portamotor.style.transform = "translate(0px, -22px)";
+        portamotor.style.transform = "translate(0px, -18px)";
+        motor.style.transform = "translate(0px, -62px)";
         document.getElementById("cad-mode-label").textContent = "Vehículo ensamblado";
         document.getElementById("cad-toggle-text").textContent = "Separar etapas";
       }
