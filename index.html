@@ -1,17 +1,246 @@
-<a href="#inicio" class="brand">
-        <div class="brand-logos">
-          <!-- Emblema oficial de TΔLE -->
-          <div class="emblem-circle">
-            <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
-          </div>
-          <span class="logo-sep"></span>
-          <!-- Logo de Rocket League -->
-          <div class="emblem-circle" title="Rocket League">
-            <img src="logorocketleague.jpg" alt="Logo Rocket League" />
-          </div>
-        </div>
-        <div class="brand-wordmark">
-          <span class="main-logo-text" style="letter-spacing: 0.1em; font-size: 1.1rem;">TΔLE  ·  Rocket League</span>
-          <span class="sub-logo-text" style="letter-spacing: 0.18em; font-size: 0.72rem;">Grupo 502, Equipo 05</span>
-        </div>
-      </a>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TΔLE · Rocket League — Grupo 502, Equipo 05</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --space-deep-purple: #070312;
+      --nebula-purple: #18082e;
+      --cloud-purple: #46237a;
+      --rocket-gold: #d4a348;
+      --rocket-gold-light: #fae19d;
+      --rocket-gold-dark: #8c621b;
+      --text-white: #f7f4fc;
+      --text-muted: #d1c6e3;
+      --glass-panel: rgba(14, 6, 28, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--space-deep-purple);
+      background-image: url('fondo_tale.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-white);
+      font-family: 'Bahnschrift', 'Chakra Petch', 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(7, 3, 18, 0.75) 0%,
+        rgba(7, 3, 18, 0.45) 52%,
+        rgba(7, 3, 18, 0.15) 100%
+      );
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       BARRA DE NAVEGACIÓN (TAMAÑOS DE LOGO CONTROLADOS)
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, rgba(7, 3, 18, 0.94) 0%, rgba(7, 3, 18, 0.72) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.38);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .emblem-circle {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rocket-gold);
+      background: var(--space-deep-purple);
+      box-shadow: 0 0 14px rgba(212, 163, 72, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem-circle img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-sep {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(180deg, transparent, var(--rocket-gold), transparent);
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-wordmark .main-logo-text {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #fff3c4 0%, #d4a348 55%, #8c621b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-wordmark .sub-logo-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--rocket-gold-light);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-white);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding-bottom: 6px;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--rocket-gold-light);
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rocket-gold-light), transparent);
+    }
+
+    /* =========================================================
+       SECCIÓN HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 82px);
+      display: flex;
+      align-items: center;
+      padding: 60px 0 110px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-left {
+      text-align: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      color: var(--text-white);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .gold-flare-line {
+      width: 100%;
+      max-width: 540px;
+      height: 1px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 163, 72, 0.9) 50%, transparent 100%);
+      position: relative;
+    }
+
+    .gold-flare-line.with-star::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffffff 0%, #fae19d 35%, transparent 75%);
+      box-shadow: 0 0 22px 6px rgba(250, 225, 157, 0.8);
+      border-radius: 50%;
+    }
+
+    .hero-mega-title {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(3.4rem, 7.2vw, 5.8rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.05;
+      margin: 18px 0 6px;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 48%, #9e6f21 1
