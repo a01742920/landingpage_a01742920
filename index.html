@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TΔLE · Rocket Tec — Grupo 502 · Equipo 05</title>
+  <title>TΔLE — Grupo 502 · Equipo 05</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
@@ -46,7 +46,6 @@
       position: relative;
     }
 
-    /* Sombreado limpio (sin patrones ni texturas) para legibilidad */
     body::before {
       content: "";
       position: fixed;
@@ -67,7 +66,7 @@
     }
 
     /* =========================================================
-       BARRA SUPERIOR
+       BARRA SUPERIOR (SOLO LOGO Y TEXTO DE TΔLE)
        ========================================================= */
     .topbar {
       position: sticky;
@@ -93,28 +92,18 @@
       text-decoration: none;
     }
 
-    .dual-emblems {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
     .circle-badge {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
-      background: #ffffff;
+      background: var(--space-deep-purple);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       box-shadow: 0 0 12px rgba(212, 163, 72, 0.3);
-    }
-
-    .circle-badge.dark-bg {
-      background: var(--space-deep-purple);
     }
 
     .circle-badge img {
@@ -130,21 +119,21 @@
     }
 
     .brand-titles .top-line {
-      font-size: 1.05rem;
+      font-family: 'Syncopate', sans-serif;
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-white);
-    }
-
-    .brand-titles .top-line span {
-      color: var(--rocket-gold);
-      font-weight: 600;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #fff3c4 0%, #d4a348 55%, #8c621b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
     }
 
     .brand-titles .bottom-line {
       font-size: 0.76rem;
       color: var(--rocket-gold-light);
       letter-spacing: 0.08em;
+      margin-top: 2px;
     }
 
     .nav-actions {
@@ -179,25 +168,7 @@
     }
 
     /* =========================================================
-       CONTENIDO PRINCIPAL (2 COLUMNAS LIMPIAS)
+       CONTENIDO PRINCIPAL
        ========================================================= */
     .main-hero {
-      padding: 46px 0 80px;
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    /* Columna Izquierda */
-    .campus-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(24, 8, 46, 0.8);
-      border: 1px solid rgba(212, 163, 72,
+      padding:
