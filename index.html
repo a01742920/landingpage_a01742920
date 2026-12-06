@@ -10,15 +10,17 @@
 
   <style>
     :root {
-      --space-deep-purple: #070312;
-      --nebula-purple: #18082e;
-      --cloud-purple: #46237a;
+      /* Fondos muy oscuros y neutros (sin morados saturados que encandilen) */
+      --space-deep-purple: #040208;
+      --nebula-purple: #0b0714;
+      --cloud-purple: #160f24;
+      /* Dorados luminosos originales */
       --rocket-gold: #d4a348;
       --rocket-gold-light: #fae19d;
       --rocket-gold-dark: #8c621b;
-      --text-white: #f7f4fc;
-      --text-muted: #d1c6e3;
-      --glass-panel: rgba(14, 6, 28, 0.84);
+      --text-white: #f5f2fa;
+      --text-muted: #c2b9cf;
+      --glass-panel: rgba(8, 5, 14, 0.88);
     }
 
     * {
@@ -54,9 +56,9 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: linear-gradient(180deg, rgba(7, 3, 18, 0.96) 0%, rgba(7, 3, 18, 0.84) 100%);
+      background: rgba(4, 2, 8, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212, 163, 72, 0.32);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.38);
     }
 
     .nav-inner {
@@ -83,7 +85,7 @@
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
       background: var(--space-deep-purple);
-      box-shadow: 0 0 14px rgba(212, 163, 72, 0.35);
+      box-shadow: 0 0 16px rgba(212, 163, 72, 0.38);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -180,7 +182,7 @@
     }
 
     /* =========================================================
-       VENTANA 1: INICIO (HERO + CONTADOR)
+       VENTANA 1: INICIO (MORADOS MUY OSCUROS + DORADOS INTENSOS)
        ========================================================= */
     .hero {
       position: relative;
@@ -195,6 +197,7 @@
       isolation: isolate;
     }
 
+    /* Oscurece los morados brillantes de la imagen de fondo y funde al negro espacial */
     .hero::before {
       content: "";
       position: absolute;
@@ -204,16 +207,16 @@
       background:
         linear-gradient(
           180deg,
-          rgba(7, 3, 18, 0.32) 0%,
-          rgba(7, 3, 18, 0.05) 48%,
-          rgba(7, 3, 18, 0.72) 84%,
+          rgba(4, 2, 8, 0.55) 0%,
+          rgba(4, 2, 8, 0.38) 48%,
+          rgba(4, 2, 8, 0.88) 84%,
           var(--space-deep-purple) 100%
         ),
         linear-gradient(
           90deg,
-          rgba(7, 3, 18, 0.78) 0%,
-          rgba(7, 3, 18, 0.48) 52%,
-          rgba(7, 3, 18, 0.28) 100%
+          rgba(4, 2, 8, 0.85) 0%,
+          rgba(4, 2, 8, 0.62) 55%,
+          rgba(4, 2, 8, 0.45) 100%
         );
     }
 
@@ -235,7 +238,7 @@
       color: var(--text-white);
       text-transform: uppercase;
       margin-bottom: 14px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .gold-flare-line {
@@ -243,7 +246,7 @@
       max-width: 540px;
       height: 1px;
       margin: 0 auto;
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 163, 72, 0.9) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 163, 72, 0.95) 50%, transparent 100%);
       position: relative;
     }
 
@@ -255,8 +258,8 @@
       transform: translate(-50%, -50%);
       width: 14px;
       height: 14px;
-      background: radial-gradient(circle, #ffffff 0%, #fae19d 35%, transparent 75%);
-      box-shadow: 0 0 22px 6px rgba(250, 225, 157, 0.8);
+      background: radial-gradient(circle, #fffbe6 0%, #fae19d 40%, transparent 75%);
+      box-shadow: 0 0 22px 6px rgba(250, 225, 157, 0.85);
       border-radius: 50%;
     }
 
@@ -270,7 +273,7 @@
       background: linear-gradient(180deg, #fff7d6 0%, #e5b864 48%, #9e6f21 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.9));
     }
 
     .hero-location {
@@ -279,7 +282,7 @@
       letter-spacing: 0.45em;
       color: var(--rocket-gold);
       margin-bottom: 16px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .hero-slogan {
@@ -289,28 +292,27 @@
       margin-top: 22px;
       margin-bottom: 10px;
       letter-spacing: 0.04em;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
     .hero-description {
       font-size: 0.96rem;
-      color: var(--text-white);
+      color: var(--text-muted);
       max-width: 490px;
       margin: 0 auto 22px;
       font-family: 'Montserrat', sans-serif;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     /* TARJETA DE IDENTIFICACIÓN DEL EQUIPO */
     .team-id-card {
       background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.45);
+      border: 1px solid rgba(212, 163, 72, 0.48);
       border-radius: 16px;
       padding: 14px 18px;
       margin: 0 auto 26px;
       max-width: 560px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
       text-align: left;
     }
 
@@ -318,7 +320,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(212, 163, 72, 0.25);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.28);
       padding-bottom: 8px;
       margin-bottom: 12px;
       font-size: 0.72rem;
@@ -360,8 +362,8 @@
     }
 
     .id-badge-item {
-      background: rgba(7, 3, 18, 0.72);
-      border: 1px solid rgba(212, 163, 72, 0.22);
+      background: rgba(4, 2, 8, 0.85);
+      border: 1px solid rgba(212, 163, 72, 0.25);
       border-radius: 8px;
       padding: 6px 8px;
     }
@@ -388,20 +390,19 @@
       padding: 13px 34px;
       border-radius: 999px;
       border: 1.5px solid var(--rocket-gold);
-      background: rgba(14, 6, 28, 0.78);
-      color: var(--text-white);
+      background: rgba(8, 5, 14, 0.85);
+      color: var(--rocket-gold-light);
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 600;
       letter-spacing: 0.05em;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
+      box-shadow: 0 0 24px rgba(212, 163, 72, 0.28);
       transition: all 0.3s ease;
       cursor: pointer;
     }
 
     .btn-pill-gold:hover {
-      background: rgba(212, 163, 72, 0.25);
+      background: rgba(212, 163, 72, 0.22);
       border-color: var(--rocket-gold-light);
       box-shadow: 0 0 32px rgba(250, 225, 157, 0.45);
       transform: translateY(-2px);
@@ -410,11 +411,11 @@
     /* PANEL DEL CONTADOR */
     .countdown-card {
       background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.45);
+      border: 1px solid rgba(212, 163, 72, 0.48);
       border-radius: 22px;
       padding: 34px 28px;
       backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
       text-align: center;
     }
 
@@ -471,7 +472,7 @@
     }
 
     .timer-box {
-      background: rgba(7, 3, 18, 0.82);
+      background: rgba(4, 2, 8, 0.9);
       border: 1px solid rgba(212, 163, 72, 0.35);
       border-radius: 12px;
       padding: 16px 8px;
@@ -497,7 +498,7 @@
 
     .countdown-footer {
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.8rem;
       color: var(--text-muted);
       letter-spacing: 0.08em;
@@ -511,15 +512,12 @@
     }
 
     /* =========================================================
-       VENTANA 2: ÍCARO (OCULTA AL INICIO)
+       VENTANA 2: ÍCARO (FONDO NEGRO/MORADO APAGADO + DORADOS INTENSOS)
        ========================================================= */
     .icaro-window-wrap {
       min-height: calc(100vh - 82px);
       padding: 56px 0 90px;
-      background:
-        radial-gradient(circle at 80% 18%, rgba(70, 35, 122, 0.25) 0%, transparent 50%),
-        radial-gradient(circle at 15% 80%, rgba(24, 8, 46, 0.55) 0%, transparent 55%),
-        var(--space-deep-purple);
+      background-color: var(--space-deep-purple);
     }
 
     .window-topbar {
@@ -528,7 +526,7 @@
       justify-content: space-between;
       margin-bottom: 34px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(212, 163, 72, 0.22);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.25);
     }
 
     .btn-back {
@@ -537,8 +535,8 @@
       gap: 8px;
       padding: 9px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 163, 72, 0.45);
-      background: rgba(24, 8, 46, 0.6);
+      border: 1px solid rgba(212, 163, 72, 0.5);
+      background: rgba(8, 5, 14, 0.9);
       color: var(--rocket-gold-light);
       font-size: 0.84rem;
       font-weight: 600;
@@ -550,6 +548,7 @@
     .btn-back:hover {
       background: rgba(212, 163, 72, 0.2);
       border-color: var(--rocket-gold-light);
+      box-shadow: 0 0 18px rgba(212, 163, 72, 0.3);
     }
 
     .window-crumb {
@@ -586,21 +585,21 @@
     }
 
     .icaro-header p {
-      color: var(--text-muted);
+      color: var(--rocket-gold-light);
       font-size: 1rem;
       font-family: 'Montserrat', sans-serif;
     }
 
     .icaro-panel {
       background: var(--glass-panel);
-      border: 1px solid rgba(212, 163, 72, 0.38);
+      border: 1px solid rgba(212, 163, 72, 0.42);
       border-radius: 22px;
       padding: 42px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 38px;
       align-items: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .icaro-panel h2 {
@@ -627,8 +626,8 @@
     .spec-item {
       padding: 18px;
       border-radius: 14px;
-      background: rgba(7, 3, 18, 0.72);
-      border: 1px solid rgba(212, 163, 72, 0.28);
+      background: rgba(4, 2, 8, 0.9);
+      border: 1px solid rgba(212, 163, 72, 0.3);
     }
 
     .spec-item span {
@@ -641,7 +640,7 @@
     }
 
     .spec-item strong {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--text-white);
     }
 
@@ -649,7 +648,7 @@
        FOOTER
        ========================================================= */
     footer {
-      border-top: 1px solid rgba(212, 163, 72, 0.25);
+      border-top: 1px solid rgba(212, 163, 72, 0.28);
       padding: 32px 0 44px;
       text-align: center;
       background: var(--space-deep-purple);
@@ -876,7 +875,6 @@
   </footer>
 
   <script>
-    // Cambio entre ventanas (Inicio / Ícaro)
     function abrirVentana(nombre) {
       const ventanaInicio = document.getElementById("ventana-inicio");
       const ventanaIcaro = document.getElementById("ventana-icaro");
@@ -899,7 +897,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Contador fecha objetivo: 12/04/2026 a las 12:00 PM
     const targetDate = new Date("2026-04-12T12:00:00").getTime();
 
     function updateCountdown() {
