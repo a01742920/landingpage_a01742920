@@ -435,7 +435,7 @@
        ========================================================= */
     .countdown-section {
       background-color: var(--space-deep-purple);
-      padding: 36px 0 76px;
+      padding: 36px 0 48px;
       border-top: 1px solid rgba(212, 163, 72, 0.2);
     }
 
@@ -554,6 +554,98 @@
       color: var(--text-muted);
       margin-top: 6px;
       text-transform: uppercase;
+    }
+
+    /* =========================================================
+       SECCIÓN: NUESTRA MISIÓN: ROCKET LEAGUE TEC (DEBAJO DEL RELOJ)
+       ========================================================= */
+    .our-mission-section {
+      background-color: var(--space-deep-purple);
+      padding: 16px 0 84px;
+    }
+
+    .our-mission-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 22px;
+      padding: 40px 44px;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.85);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .our-mission-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rocket-gold-light), transparent);
+    }
+
+    .our-mission-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .our-mission-kicker {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 8px;
+    }
+
+    .our-mission-title {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .our-mission-text {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.04rem;
+      line-height: 1.78;
+      color: var(--text-white);
+    }
+
+    .our-mission-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .mission-pillar {
+      background: rgba(4, 2, 8, 0.9);
+      border: 1px solid rgba(212, 163, 72, 0.28);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .mission-pillar span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 4px;
+    }
+
+    .mission-pillar strong {
+      font-size: 0.96rem;
+      color: var(--rocket-gold-light);
     }
 
     /* =========================================================
@@ -893,7 +985,8 @@
     @media (max-width: 960px) {
       .countdown-rectangle,
       .icaro-panel,
-      .members-grid {
+      .members-grid,
+      .our-mission-pillars {
         grid-template-columns: 1fr;
       }
       .countdown-rect-info {
@@ -917,7 +1010,8 @@
       .nav-links a {
         font-size: 0.84rem;
       }
-      .countdown-rectangle {
+      .countdown-rectangle,
+      .our-mission-card {
         padding: 24px 18px;
       }
       .member-card {
@@ -1065,6 +1159,37 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: NUESTRA MISIÓN: ROCKET LEAGUE TEC (DESPUÉS DEL RELOJ) -->
+    <section class="our-mission-section">
+      <div class="container">
+        <article class="our-mission-card">
+          <div class="our-mission-header">
+            <span class="our-mission-kicker">Propósito Experimental · Campus Sinaloa</span>
+            <h2 class="our-mission-title">Nuestra Misión: Rocket League Tec</h2>
+          </div>
+
+          <p class="our-mission-text">
+            El proyecto consiste en diseñar, construir y lanzar un cohete de combustible sólido, con el objetivo central de predecir matemáticamente su altura máxima antes del vuelo y comprobar qué tan cerca estuvo la teoría de la realidad usando los datos registrados por un sensor a bordo.
+          </p>
+
+          <div class="our-mission-pillars">
+            <div class="mission-pillar">
+              <span>Fase 01 · Ingeniería</span>
+              <strong>Diseño y Propulsión Sólida</strong>
+            </div>
+            <div class="mission-pillar">
+              <span>Fase 02 · Modelo Físico</span>
+              <strong>Predicción de Apogeo</strong>
+            </div>
+            <div class="mission-pillar">
+              <span>Fase 03 · Telemetría</span>
+              <strong>Validación con Sensor a Bordo</strong>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </div>
