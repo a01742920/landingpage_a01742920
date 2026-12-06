@@ -1252,7 +1252,7 @@
     }
 
     /* =========================================================
-       SECCIÓN: DISEÑO EMPÍRICO DEL PARACAÍDAS
+       SECCIÓN: DISEÑO EMPÍRICO DEL PARACAÍDAS + SIMULACIÓN EN VIVO
        ========================================================= */
     .empirical-chute-section {
       margin-top: 44px;
@@ -1262,9 +1262,10 @@
 
     .empirical-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1fr 1fr;
       gap: 28px;
       align-items: stretch;
+      margin-bottom: 28px;
     }
 
     .empirical-card {
@@ -1365,7 +1366,7 @@
     }
 
     .sim-control-group {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .sim-control-label {
@@ -1418,14 +1419,14 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 14px;
     }
 
     .sim-metric-box {
       background: rgba(4, 2, 8, 0.92);
       border: 1px solid rgba(212, 163, 72, 0.32);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px 14px;
     }
 
     .sim-metric-box span {
@@ -1440,7 +1441,7 @@
 
     .sim-metric-box strong {
       font-family: 'Syncopate', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--text-white);
     }
 
@@ -1454,6 +1455,159 @@
       border: 1px solid rgba(212, 163, 72, 0.45);
       background: rgba(212, 163, 72, 0.12);
       color: var(--rocket-gold-light);
+    }
+
+    /* PANEL DE ANIMACIÓN EN TIEMPO REAL + GRÁFICAS DE CURVAS */
+    .live-telemetry-panel {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82);
+    }
+
+    .live-telemetry-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(212, 163, 72, 0.24);
+    }
+
+    .live-telemetry-header h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .live-playback-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-sim-play {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rocket-gold-light);
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      color: #08050e;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-sim-play:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(250, 225, 157, 0.35);
+    }
+
+    .btn-sim-reset {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      background: rgba(4, 2, 8, 0.9);
+      color: var(--rocket-gold-light);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sim-reset:hover {
+      background: rgba(212, 163, 72, 0.18);
+      border-color: var(--rocket-gold-light);
+    }
+
+    .live-clock-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(4, 2, 8, 0.95);
+      border: 1px solid rgba(212, 163, 72, 0.35);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.82rem;
+      color: var(--rocket-gold-light);
+    }
+
+    .live-visual-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .drop-tower-box {
+      background: rgba(4, 2, 8, 0.94);
+      border: 1px solid rgba(212, 163, 72, 0.28);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drop-tower-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      color: var(--rocket-gold);
+      margin-bottom: 6px;
+    }
+
+    .drop-tower-box svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+
+    .charts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .curve-chart-box {
+      background: rgba(4, 2, 8, 0.94);
+      border: 1px solid rgba(212, 163, 72, 0.28);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .curve-chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.76rem;
+    }
+
+    .curve-chart-top span {
+      color: var(--rocket-gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .curve-chart-top strong {
+      color: var(--rocket-gold-light);
+    }
+
+    .curve-chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* =========================================================
@@ -1659,6 +1813,7 @@
       .icaro-hero-grid,
       .cad-explorer-grid,
       .empirical-grid,
+      .live-visual-grid,
       .members-grid,
       .our-mission-pillars {
         grid-template-columns: 1fr;
@@ -1690,7 +1845,8 @@
       .countdown-rectangle,
       .our-mission-card,
       .cad-spec-card,
-      .empirical-card {
+      .empirical-card,
+      .live-telemetry-panel {
         padding: 24px 18px;
       }
       .cad-meta-grid {
@@ -2157,10 +2313,10 @@
             <!-- COLUMNA DERECHA: BANCO INTERACTIVO DE DIMENSIONAMIENTO -->
             <article class="empirical-card">
               <div>
-                <span class="cad-spec-subsystem">BANCO EXPERIMENTAL · TELEMETRÍA DE DESCENSO</span>
-                <h3>Simulador de Descenso Empírico</h3>
+                <span class="cad-spec-subsystem">BANCO EXPERIMENTAL · PARÁMETROS FÍSICOS</span>
+                <h3>Configuración del Prototipo</h3>
                 <p>
-                  Ajusta las variables físicas del paracaídas de plástico para verificar su velocidad terminal y el tiempo de recuperación desde el apogeo.
+                  Modifica el diámetro, la masa y la altura inicial para observar su efecto en la caída animada y las curvas de vuelo.
                 </p>
 
                 <div class="sim-control-group">
@@ -2168,7 +2324,7 @@
                     <span>Diámetro de campana (D)</span>
                     <strong id="val-chute-diam">32 cm</strong>
                   </div>
-                  <input id="input-chute-diam" class="sim-range" type="range" min="18" max="50" value="32" oninput="calcularParacaidasEmpirico()" />
+                  <input id="input-chute-diam" class="sim-range" type="range" min="18" max="50" value="32" oninput="actualizarTodoParacaidas()" />
                 </div>
 
                 <div class="sim-control-group">
@@ -2176,7 +2332,15 @@
                     <span>Masa seca del cohete (m)</span>
                     <strong id="val-chute-mass">55 g</strong>
                   </div>
-                  <input id="input-chute-mass" class="sim-range" type="range" min="35" max="110" value="55" oninput="calcularParacaidasEmpirico()" />
+                  <input id="input-chute-mass" class="sim-range" type="range" min="35" max="110" value="55" oninput="actualizarTodoParacaidas()" />
+                </div>
+
+                <div class="sim-control-group">
+                  <div class="sim-control-label">
+                    <span>Altura de lanzamiento (h₀)</span>
+                    <strong id="val-chute-height">60 m</strong>
+                  </div>
+                  <input id="input-chute-height" class="sim-range" type="range" min="10" max="100" value="60" oninput="actualizarTodoParacaidas()" />
                 </div>
 
                 <div class="sim-control-group">
@@ -2206,8 +2370,8 @@
                     <strong id="res-chute-lines">41.6 cm</strong>
                   </div>
                   <div class="sim-metric-box">
-                    <span>Caída desde 60 m</span>
-                    <strong id="res-chute-time">16.6 s</strong>
+                    <span>Tiempo Total</span>
+                    <strong id="res-chute-time">16.9 s</strong>
                   </div>
                 </div>
 
@@ -2216,6 +2380,129 @@
                 </div>
               </div>
             </article>
+          </div>
+
+          <!-- PANEL EN VIVO: PARACAÍDAS EN MOVIMIENTO + GRÁFICAS DE CURVAS -->
+          <div class="live-telemetry-panel">
+            <div class="live-telemetry-header">
+              <div>
+                <span class="cad-spec-subsystem">SIMULACIÓN DINÁMICA · DESCENSO EN TIEMPO REAL</span>
+                <h3>Trayectoria del Paracaídas y Curvas h(t) / v(t)</h3>
+              </div>
+
+              <div class="live-playback-controls">
+                <span class="live-clock-pill" id="sim-live-clock">t = 0.0 s  |  h = 60.0 m</span>
+                <button type="button" class="btn-sim-play" id="btn-toggle-chute-sim" onclick="toggleSimulacionParacaidas()">
+                  ▶ Simular caída
+                </button>
+                <button type="button" class="btn-sim-reset" onclick="reiniciarSimulacionParacaidas()">
+                  ↺ Reiniciar
+                </button>
+              </div>
+            </div>
+
+            <div class="live-visual-grid">
+              <!-- TORRE ANIMADA DE CAÍDA DEL PARACAÍDAS -->
+              <div class="drop-tower-box">
+                <div class="drop-tower-caption">
+                  <span>TORRE DE DESCENSO</span>
+                  <span id="tower-alt-readout">60.0 m</span>
+                </div>
+
+                <svg viewBox="0 0 210 340" xmlns="http://www.w3.org/2000/svg" aria-label="Animación de descenso del paracaídas">
+                  <!-- Guías de altitud -->
+                  <line x1="34" y1="36" x2="188" y2="36" stroke="rgba(212,163,72,0.18)" stroke-dasharray="3 3" />
+                  <text x="6" y="39" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="8.5" id="lbl-alt-100">60m</text>
+
+                  <line x1="34" y1="168" x2="188" y2="168" stroke="rgba(212,163,72,0.18)" stroke-dasharray="3 3" />
+                  <text x="6" y="171" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="8.5" id="lbl-alt-50">30m</text>
+
+                  <!-- Eje vertical de referencia -->
+                  <line x1="112" y1="36" x2="112" y2="302" stroke="rgba(212,163,72,0.22)" stroke-dasharray="4 4" />
+
+                  <!-- Suelo -->
+                  <line x1="24" y1="302" x2="196" y2="302" stroke="#d4a348" stroke-width="2" />
+                  <text x="86" y="318" fill="#fae19d" font-family="Chakra Petch, monospace" font-size="8.5">SUELO (0m)</text>
+
+                  <!-- Grupo móvil: Paracaídas + Carga (Ícaro) -->
+                  <g id="anim-chute-rig" transform="translate(0, 0)">
+                    <!-- Campana del paracaídas (escala horizontal según apertura/diámetro) -->
+                    <g id="anim-chute-canopy" transform="translate(112, 18)">
+                      <path d="M -26 0 Q 0 -22 26 0 Z" fill="rgba(212, 163, 72, 0.35)" stroke="#fae19d" stroke-width="1.6" />
+                      <!-- Spill hole -->
+                      <ellipse cx="0" cy="-11" rx="4" ry="1.6" fill="#040208" stroke="#d4a348" stroke-width="0.9" />
+                      <!-- Cuerdas de suspensión -->
+                      <line x1="-24" y1="0" x2="0" y2="22" stroke="rgba(250,225,157,0.75)" stroke-width="1" />
+                      <line x1="-8" y1="0" x2="0" y2="22" stroke="rgba(250,225,157,0.75)" stroke-width="1" />
+                      <line x1="8" y1="0" x2="0" y2="22" stroke="rgba(250,225,157,0.75)" stroke-width="1" />
+                      <line x1="24" y1="0" x2="0" y2="22" stroke="rgba(250,225,157,0.75)" stroke-width="1" />
+                    </g>
+
+                    <!-- Cuerpo de Ícaro suspendido -->
+                    <rect x="108" y="40" width="8" height="18" rx="2" fill="#d4a348" stroke="#fff3c4" stroke-width="1" />
+                    <polygon points="108,54 103,58 108,58" fill="#fae19d" />
+                    <polygon points="116,54 121,58 116,58" fill="#fae19d" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- GRÁFICAS DE CURVAS EN TIEMPO REAL -->
+              <div class="charts-stack">
+                <!-- CURVA 1: ALTURA VS TIEMPO -->
+                <div class="curve-chart-box">
+                  <div class="curve-chart-top">
+                    <span>Curva 1 · Altura h(t)</span>
+                    <strong id="chart-alt-val">h = 60.0 m</strong>
+                  </div>
+                  <svg viewBox="0 0 460 135" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfica de altura contra tiempo">
+                    <!-- Cuadrícula -->
+                    <line x1="42" y1="16" x2="444" y2="16" stroke="rgba(212,163,72,0.14)" stroke-dasharray="3 3" />
+                    <line x1="42" y1="62" x2="444" y2="62" stroke="rgba(212,163,72,0.14)" stroke-dasharray="3 3" />
+                    <line x1="42" y1="108" x2="444" y2="108" stroke="rgba(212,163,72,0.35)" />
+                    <line x1="42" y1="14" x2="42" y2="108" stroke="rgba(212,163,72,0.35)" />
+
+                    <!-- Etiquetas ejes -->
+                    <text x="6" y="20" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="9" id="axis-h-max">60m</text>
+                    <text x="12" y="110" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="9">0m</text>
+                    <text x="412" y="124" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="9" id="axis-t-max1">16.9s</text>
+
+                    <!-- Curva completa proyectada (tenue) -->
+                    <path id="path-alt-preview" d="" fill="none" stroke="rgba(212,163,72,0.22)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <!-- Curva recorrida en tiempo real -->
+                    <path id="path-alt-live" d="" fill="none" stroke="#fae19d" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Marcador móvil -->
+                    <circle id="dot-alt-live" cx="42" cy="16" r="4.5" fill="#fff7d6" stroke="#d4a348" stroke-width="2" />
+                  </svg>
+                </div>
+
+                <!-- CURVA 2: VELOCIDAD VS TIEMPO -->
+                <div class="curve-chart-box">
+                  <div class="curve-chart-top">
+                    <span>Curva 2 · Velocidad de descenso v(t)</span>
+                    <strong id="chart-vel-val">v = 0.00 m/s</strong>
+                  </div>
+                  <svg viewBox="0 0 460 135" xmlns="http://www.w3.org/2000/svg" aria-label="Gráfica de velocidad contra tiempo">
+                    <!-- Cuadrícula -->
+                    <line x1="42" y1="16" x2="444" y2="16" stroke="rgba(212,163,72,0.14)" stroke-dasharray="3 3" />
+                    <line x1="42" y1="62" x2="444" y2="62" stroke="rgba(212,163,72,0.14)" stroke-dasharray="3 3" />
+                    <line x1="42" y1="108" x2="444" y2="108" stroke="rgba(212,163,72,0.35)" />
+                    <line x1="42" y1="14" x2="42" y2="108" stroke="rgba(212,163,72,0.35)" />
+
+                    <!-- Etiquetas ejes -->
+                    <text x="4" y="20" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="9" id="axis-v-max">6.0m/s</text>
+                    <text x="12" y="110" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="9">0</text>
+                    <text x="412" y="124" fill="#c2b9cf" font-family="Chakra Petch, monospace" font-size="9" id="axis-t-max2">16.9s</text>
+
+                    <!-- Curva completa proyectada (tenue) -->
+                    <path id="path-vel-preview" d="" fill="none" stroke="rgba(212,163,72,0.22)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <!-- Curva recorrida en tiempo real -->
+                    <path id="path-vel-live" d="" fill="none" stroke="#d4a348" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Marcador móvil -->
+                    <circle id="dot-vel-live" cx="42" cy="108" r="4.5" fill="#fff7d6" stroke="#d4a348" stroke-width="2" />
+                  </svg>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -2588,24 +2875,80 @@
     }
 
     /* =========================================================
-       SIMULADOR EMPÍRICO DE DESCENSO DEL PARACAÍDAS
+       SIMULACIÓN EMPÍRICA DE DESCENSO Y GRÁFICAS DE CURVAS
        ========================================================= */
     let cdActualChute = 0.82;
+    let trayectoriaChute = [];
+    let tiempoActualSim = 0;
+    let simActiva = false;
+    let ultimoFrameTs = null;
+    let animFrameId = null;
 
     function seleccionarGeometriaChute(boton) {
       document.querySelectorAll(".sim-shape-btn").forEach((b) => b.classList.remove("active"));
       boton.classList.add("active");
       cdActualChute = parseFloat(boton.dataset.cd);
       document.getElementById("val-chute-cd").textContent = `Cd = ${cdActualChute.toFixed(2)}`;
-      calcularParacaidasEmpirico();
+      actualizarTodoParacaidas();
     }
 
-    function calcularParacaidasEmpirico() {
+    function generarTrayectoriaNumerica(diamCm, masaG, alturaInicialM, cdObjetivo) {
+      const diamM = diamCm / 100;
+      const masaKg = masaG / 1000;
+      const rho = 1.16;
+      const g = 9.81;
+      const areaMax = Math.PI * Math.pow(diamM / 2, 2);
+
+      // Integración paso a paso (Euler) incluyendo fase de apertura de campana (0.65 s)
+      const dt = 0.04;
+      let t = 0;
+      let h = alturaInicialM;
+      let v = 0;
+      const puntos = [{ t: 0, h: h, v: 0, apertura: 0.25 }];
+
+      while (h > 0 && t < 180) {
+        t += dt;
+        // Inflado progresivo de la campana durante los primeros 0.65 s
+        const factorApertura = Math.min(1, 0.22 + 0.78 * (t / 0.65));
+        const areaInst = areaMax * factorApertura;
+        const fuerzaArrastre = 0.5 * rho * v * v * cdObjetivo * areaInst;
+        const aceleracion = g - fuerzaArrastre / masaKg;
+
+        v = Math.max(0, v + aceleracion * dt);
+        h = Math.max(0, h - v * dt);
+
+        puntos.push({ t, h, v, apertura: factorApertura });
+      }
+
+      return puntos;
+    }
+
+    function construirPathSvg(puntos, campo, maxX, maxY, invertirY) {
+      const x0 = 42;
+      const x1 = 444;
+      const yTop = 16;
+      const yBot = 108;
+
+      return puntos
+        .map((p, idx) => {
+          const px = x0 + (p.t / maxX) * (x1 - x0);
+          const ratioY = Math.min(1, Math.max(0, p[campo] / maxY));
+          const py = invertirY
+            ? yBot - ratioY * (yBot - yTop)
+            : yTop + (1 - ratioY) * (yBot - yTop);
+          return `${idx === 0 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`;
+        })
+        .join(" ");
+    }
+
+    function actualizarTodoParacaidas() {
       const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
       const masaG = parseFloat(document.getElementById("input-chute-mass").value);
+      const alturaM = parseFloat(document.getElementById("input-chute-height").value);
 
       document.getElementById("val-chute-diam").textContent = `${diamCm} cm`;
       document.getElementById("val-chute-mass").textContent = `${masaG} g`;
+      document.getElementById("val-chute-height").textContent = `${alturaM} m`;
 
       const diamM = diamCm / 100;
       const masaKg = masaG / 1000;
@@ -2615,13 +2958,16 @@
       const areaM2 = Math.PI * Math.pow(diamM / 2, 2);
       const areaCm2 = areaM2 * 10000;
       const velTerminal = Math.sqrt((2 * masaKg * g) / (rho * areaM2 * cdActualChute));
-      const tiempoCaida60m = 60 / velTerminal;
       const largoCuerdasCm = diamCm * 1.3;
+
+      trayectoriaChute = generarTrayectoriaNumerica(diamCm, masaG, alturaM, cdActualChute);
+      const ultimoPunto = trayectoriaChute[trayectoriaChute.length - 1];
+      const tiempoTotal = ultimoPunto.t;
 
       document.getElementById("res-chute-vel").textContent = `${velTerminal.toFixed(2)} m/s`;
       document.getElementById("res-chute-area").textContent = `${Math.round(areaCm2)} cm²`;
       document.getElementById("res-chute-lines").textContent = `${largoCuerdasCm.toFixed(1)} cm`;
-      document.getElementById("res-chute-time").textContent = `${tiempoCaida60m.toFixed(1)} s`;
+      document.getElementById("res-chute-time").textContent = `${tiempoTotal.toFixed(1)} s`;
 
       const banner = document.getElementById("res-chute-status");
       if (velTerminal > 4.8) {
@@ -2631,9 +2977,156 @@
       } else {
         banner.textContent = "◎ Aterrizaje seguro (2.8 – 4.8 m/s): protege el altímetro Estes y la estructura.";
       }
+
+      // Actualizar etiquetas de ejes en torre y gráficas
+      document.getElementById("lbl-alt-100").textContent = `${alturaM}m`;
+      document.getElementById("lbl-alt-50").textContent = `${Math.round(alturaM / 2)}m`;
+      document.getElementById("axis-h-max").textContent = `${alturaM}m`;
+      document.getElementById("axis-t-max1").textContent = `${tiempoTotal.toFixed(1)}s`;
+      document.getElementById("axis-t-max2").textContent = `${tiempoTotal.toFixed(1)}s`;
+
+      const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
+      document.getElementById("axis-v-max").textContent = `${vMaxGrafica.toFixed(1)}m/s`;
+
+      // Curvas completas de referencia (punteadas)
+      document.getElementById("path-alt-preview").setAttribute(
+        "d",
+        construirPathSvg(trayectoriaChute, "h", tiempoTotal, alturaM, true)
+      );
+      document.getElementById("path-vel-preview").setAttribute(
+        "d",
+        construirPathSvg(trayectoriaChute, "v", tiempoTotal, vMaxGrafica, true)
+      );
+
+      if (tiempoActualSim > tiempoTotal) {
+        tiempoActualSim = tiempoTotal;
+      }
+
+      renderizarFrameParacaidas(diamCm, alturaM, tiempoTotal, vMaxGrafica);
     }
 
-    calcularParacaidasEmpirico();
+    function renderizarFrameParacaidas(diamCm, alturaM, tiempoTotal, vMaxGrafica) {
+      if (!trayectoriaChute.length) return;
+
+      // Buscar el punto correspondiente a tiempoActualSim
+      let actual = trayectoriaChute[0];
+      const subconjunto = [];
+      for (let i = 0; i < trayectoriaChute.length; i++) {
+        if (trayectoriaChute[i].t <= tiempoActualSim) {
+          actual = trayectoriaChute[i];
+          subconjunto.push(actual);
+        } else {
+          break;
+        }
+      }
+      if (!subconjunto.length) subconjunto.push(trayectoriaChute[0]);
+
+      // 1. Mover el paracaídas en la torre (y = 0 arriba hasta y = 244 en el suelo)
+      const fraccionCaida = 1 - actual.h / alturaM;
+      const desplazamientoY = fraccionCaida * 244;
+      // Leve balanceo pendular amortiguado conforme baja
+      const balanceoX = Math.sin(actual.t * 2.6) * (6 * (1 - fraccionCaida * 0.6));
+
+      document.getElementById("anim-chute-rig").setAttribute(
+        "transform",
+        `translate(${balanceoX.toFixed(1)}, ${desplazamientoY.toFixed(1)})`
+      );
+
+      // Escalar ancho visual de la campana según diámetro y estado de apertura
+      const escalaDiam = (diamCm / 32) * actual.apertura;
+      document.getElementById("anim-chute-canopy").setAttribute(
+        "transform",
+        `translate(112, 18) scale(${escalaDiam.toFixed(2)}, ${Math.max(0.45, actual.apertura).toFixed(2)})`
+      );
+
+      // 2. Actualizar curvas vivas y puntos luminosos
+      const x0 = 42;
+      const x1 = 444;
+      const yTop = 16;
+      const yBot = 108;
+
+      const px = x0 + (actual.t / tiempoTotal) * (x1 - x0);
+      const pyAlt = yBot - (actual.h / alturaM) * (yBot - yTop);
+      const pyVel = yBot - (actual.v / vMaxGrafica) * (yBot - yTop);
+
+      document.getElementById("path-alt-live").setAttribute(
+        "d",
+        construirPathSvg(subconjunto, "h", tiempoTotal, alturaM, true)
+      );
+      document.getElementById("dot-alt-live").setAttribute("cx", px.toFixed(1));
+      document.getElementById("dot-alt-live").setAttribute("cy", pyAlt.toFixed(1));
+
+      document.getElementById("path-vel-live").setAttribute(
+        "d",
+        construirPathSvg(subconjunto, "v", tiempoTotal, vMaxGrafica, true)
+      );
+      document.getElementById("dot-vel-live").setAttribute("cx", px.toFixed(1));
+      document.getElementById("dot-vel-live").setAttribute("cy", pyVel.toFixed(1));
+
+      // 3. Textos de telemetría en vivo
+      document.getElementById("sim-live-clock").textContent = `t = ${actual.t.toFixed(1)} s  |  h = ${actual.h.toFixed(1)} m`;
+      document.getElementById("tower-alt-readout").textContent = `${actual.h.toFixed(1)} m`;
+      document.getElementById("chart-alt-val").textContent = `h = ${actual.h.toFixed(1)} m`;
+      document.getElementById("chart-vel-val").textContent = `v = ${actual.v.toFixed(2)} m/s`;
+    }
+
+    function bucleAnimacionParacaidas(timestamp) {
+      if (!simActiva) return;
+
+      if (ultimoFrameTs !== null) {
+        const deltaSeg = (timestamp - ultimoFrameTs) / 1000;
+        // Velocidad de reproducción 2.2x para apreciar la curva con fluidez
+        tiempoActualSim += deltaSeg * 2.2;
+      }
+      ultimoFrameTs = timestamp;
+
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
+      if (tiempoActualSim >= tiempoTotal) {
+        tiempoActualSim = tiempoTotal;
+        simActiva = false;
+        document.getElementById("btn-toggle-chute-sim").textContent = "▶ Repetir caída";
+      }
+
+      const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
+      const alturaM = parseFloat(document.getElementById("input-chute-height").value);
+      const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
+
+      renderizarFrameParacaidas(diamCm, alturaM, tiempoTotal, vMaxGrafica);
+
+      if (simActiva) {
+        animFrameId = requestAnimationFrame(bucleAnimacionParacaidas);
+      }
+    }
+
+    function toggleSimulacionParacaidas() {
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
+      if (tiempoActualSim >= tiempoTotal) {
+        tiempoActualSim = 0;
+      }
+
+      simActiva = !simActiva;
+      const btn = document.getElementById("btn-toggle-chute-sim");
+
+      if (simActiva) {
+        btn.textContent = "❚❚ Pausar";
+        ultimoFrameTs = null;
+        animFrameId = requestAnimationFrame(bucleAnimacionParacaidas);
+      } else {
+        btn.textContent = "▶ Continuar";
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+      }
+    }
+
+    function reiniciarSimulacionParacaidas() {
+      simActiva = false;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      tiempoActualSim = 0;
+      ultimoFrameTs = null;
+      document.getElementById("btn-toggle-chute-sim").textContent = "▶ Simular caída";
+      actualizarTodoParacaidas();
+    }
+
+    actualizarTodoParacaidas();
 
     /* =========================================================
        RELOJ CUENTA REGRESIVA
