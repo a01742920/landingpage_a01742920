@@ -18,7 +18,7 @@
       --rocket-gold-dark: #8c621b;
       --text-white: #f7f4fc;
       --text-muted: #d1c6e3;
-      --glass-panel: rgba(14, 6, 28, 0.82);
+      --glass-panel: rgba(14, 6, 28, 0.84);
     }
 
     * {
@@ -37,7 +37,9 @@
       font-family: 'Bahnschrift', 'Chakra Petch', 'Montserrat', sans-serif;
       overflow-x: hidden;
       line-height: 1.6;
-      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .container {
@@ -46,13 +48,13 @@
     }
 
     /* =========================================================
-       BARRA DE NAVEGACIÓN (SOLO LOGO Y TEXTO DE TΔLE)
+       BARRA DE NAVEGACIÓN
        ========================================================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: linear-gradient(180deg, rgba(7, 3, 18, 0.94) 0%, rgba(7, 3, 18, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(7, 3, 18, 0.96) 0%, rgba(7, 3, 18, 0.84) 100%);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(212, 163, 72, 0.32);
     }
@@ -70,6 +72,7 @@
       align-items: center;
       gap: 14px;
       text-decoration: none;
+      cursor: pointer;
     }
 
     .emblem-circle {
@@ -127,12 +130,13 @@
     .nav-links a {
       text-decoration: none;
       color: var(--text-white);
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       padding-bottom: 6px;
       position: relative;
       transition: color 0.25s ease;
+      cursor: pointer;
     }
 
     .nav-links a:hover,
@@ -152,14 +156,38 @@
     }
 
     /* =========================================================
-       SECCIÓN HERO + CONTADOR (FONDO SOLO AQUÍ CON TRANSICIÓN SUAVE)
+       CONTROL DE VENTANAS / VISTAS
+       ========================================================= */
+    .view-window {
+      display: none;
+      flex: 1;
+      animation: windowFade 0.35s ease forwards;
+    }
+
+    .view-window.active-view {
+      display: block;
+    }
+
+    @keyframes windowFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       VENTANA 1: INICIO (HERO + CONTADOR)
        ========================================================= */
     .hero {
       position: relative;
       min-height: calc(100vh - 82px);
       display: flex;
       align-items: center;
-      padding: 56px 0 130px;
+      padding: 56px 0 90px;
       background-image: url('fondo_tale.jpg');
       background-size: cover;
       background-position: center center;
@@ -167,7 +195,6 @@
       isolation: isolate;
     }
 
-    /* Fundido gradual amplio para que el fin de la imagen sea imperceptible */
     .hero::before {
       content: "";
       position: absolute;
@@ -177,10 +204,9 @@
       background:
         linear-gradient(
           180deg,
-          rgba(7, 3, 18, 0.30) 0%,
-          rgba(7, 3, 18, 0.05) 45%,
-          rgba(7, 3, 18, 0.65) 78%,
-          rgba(7, 3, 18, 0.95) 93%,
+          rgba(7, 3, 18, 0.32) 0%,
+          rgba(7, 3, 18, 0.05) 48%,
+          rgba(7, 3, 18, 0.72) 84%,
           var(--space-deep-purple) 100%
         ),
         linear-gradient(
@@ -189,23 +215,6 @@
           rgba(7, 3, 18, 0.48) 52%,
           rgba(7, 3, 18, 0.28) 100%
         );
-    }
-
-    /* Línea divisoria sutil al final del hero */
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 15%;
-      right: 15%;
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(212, 163, 72, 0.28) 50%,
-        transparent 100%
-      );
-      pointer-events: none;
     }
 
     .hero-grid {
@@ -219,9 +228,6 @@
       text-align: center;
     }
 
-    /* =========================================================
-       TÍTULO HERO TΔLE
-       ========================================================= */
     .hero-kicker {
       font-size: 0.82rem;
       font-weight: 600;
@@ -295,9 +301,7 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
-    /* =========================================================
-       TARJETA DE IDENTIFICACIÓN DEL EQUIPO (DEBAJO DEL SLOGAN)
-       ========================================================= */
+    /* TARJETA DE IDENTIFICACIÓN DEL EQUIPO */
     .team-id-card {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.45);
@@ -393,6 +397,7 @@
       backdrop-filter: blur(8px);
       box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
       transition: all 0.3s ease;
+      cursor: pointer;
     }
 
     .btn-pill-gold:hover {
@@ -402,9 +407,7 @@
       transform: translateY(-2px);
     }
 
-    /* =========================================================
-       PANEL DEL CONTADOR
-       ========================================================= */
+    /* PANEL DEL CONTADOR */
     .countdown-card {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.45);
@@ -508,25 +511,61 @@
     }
 
     /* =========================================================
-       SECCIÓN COHETE ÍCARO (SIN IMAGEN DE FONDO)
+       VENTANA 2: ÍCARO (OCULTA AL INICIO)
        ========================================================= */
-    section {
-      padding: 88px 0 96px;
-      position: relative;
-      background-color: var(--space-deep-purple);
+    .icaro-window-wrap {
+      min-height: calc(100vh - 82px);
+      padding: 56px 0 90px;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(70, 35, 122, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(24, 8, 46, 0.55) 0%, transparent 55%),
+        var(--space-deep-purple);
     }
 
-    .section-head {
+    .window-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(212, 163, 72, 0.22);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      background: rgba(24, 8, 46, 0.6);
+      color: var(--rocket-gold-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(212, 163, 72, 0.2);
+      border-color: var(--rocket-gold-light);
+    }
+
+    .window-crumb {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+    }
+
+    .icaro-header {
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 50px;
-      background: rgba(24, 8, 46, 0.42);
-      padding: 24px 28px;
-      border-radius: 18px;
-      border: 1px solid rgba(212, 163, 72, 0.22);
+      max-width: 720px;
+      margin: 0 auto 48px;
     }
 
-    .section-tag {
+    .icaro-header .section-tag {
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.34em;
@@ -536,19 +575,19 @@
       margin-bottom: 10px;
     }
 
-    .section-title {
+    .icaro-header h1 {
       font-family: 'Syncopate', sans-serif;
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      letter-spacing: 0.1em;
-      background: linear-gradient(180deg, #ffffff 15%, #e5b864 100%);
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .section-sub {
+    .icaro-header p {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-family: 'Montserrat', sans-serif;
     }
 
@@ -556,12 +595,27 @@
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.38);
       border-radius: 22px;
-      padding: 40px;
+      padding: 42px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 36px;
+      gap: 38px;
       align-items: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .icaro-panel h2 {
+      font-family: 'Syncopate', sans-serif;
+      color: var(--rocket-gold-light);
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    .icaro-panel p {
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
     }
 
     .specs-list {
@@ -571,23 +625,23 @@
     }
 
     .spec-item {
-      padding: 16px;
-      border-radius: 12px;
-      background: rgba(7, 3, 18, 0.65);
-      border: 1px solid rgba(212, 163, 72, 0.25);
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(7, 3, 18, 0.72);
+      border: 1px solid rgba(212, 163, 72, 0.28);
     }
 
     .spec-item span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--rocket-gold);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .spec-item strong {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: var(--text-white);
     }
 
@@ -596,7 +650,7 @@
        ========================================================= */
     footer {
       border-top: 1px solid rgba(212, 163, 72, 0.25);
-      padding: 36px 0 54px;
+      padding: 32px 0 44px;
       text-align: center;
       background: var(--space-deep-purple);
     }
@@ -621,9 +675,6 @@
       .team-id-badges {
         grid-template-columns: repeat(2, 1fr);
       }
-      .nav-links {
-        display: none;
-      }
       .hero {
         background-position: 72% center;
       }
@@ -635,7 +686,7 @@
   <!-- BARRA DE NAVEGACIÓN -->
   <nav class="navbar">
     <div class="container nav-inner">
-      <a href="#inicio" class="brand">
+      <a class="brand" onclick="abrirVentana('inicio')">
         <div class="emblem-circle">
           <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
         </div>
@@ -647,154 +698,177 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#inicio" class="active">Inicio</a></li>
-        <li><a href="#icaro">Cohete Ícaro</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a id="nav-inicio" class="active" onclick="abrirVentana('inicio')">Inicio</a></li>
+        <li><a id="nav-icaro" onclick="abrirVentana('icaro')">Ícaro</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- HERO PRINCIPAL + CONTADOR (IMAGEN DE FONDO SOLO EN ESTA SECCIÓN) -->
-  <header id="inicio" class="hero">
-    <div class="container hero-grid">
-      <div class="hero-left">
+  <!-- =========================================================
+       VENTANA 1: INICIO (VISIBLE DESDE EL PRINCIPIO)
+       ========================================================= -->
+  <div id="ventana-inicio" class="view-window active-view">
+    <header class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
 
-        <p class="hero-kicker">CIENCIA  ·  INNOVACIÓN  ·  EXPLORACIÓN</p>
-        
-        <div class="gold-flare-line with-star"></div>
-        <h1 class="hero-mega-title">TΔLE</h1>
-        <p class="hero-location">SINALOA  ·  2026</p>
-        <div class="gold-flare-line"></div>
+          <p class="hero-kicker">CIENCIA  ·  INNOVACIÓN  ·  EXPLORACIÓN</p>
+          
+          <div class="gold-flare-line with-star"></div>
+          <h1 class="hero-mega-title">TΔLE</h1>
+          <p class="hero-location">SINALOA  ·  2026</p>
+          <div class="gold-flare-line"></div>
 
-        <p class="hero-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
-        <p class="hero-description">
-          Un proyecto aeroespacial que impulsa el conocimiento, la ingeniería de alto rendimiento y la exploración del futuro desde Sinaloa.
-        </p>
-
-        <!-- SECCIÓN: IDENTIFICACIÓN DEL EQUIPO (DEBAJO DEL SLOGAN) -->
-        <div class="team-id-card">
-          <div class="team-id-top">
-            <span>Identificación del equipo</span>
-            <span>Rocket Tec · 2026</span>
-          </div>
-          <div class="team-id-body">
-            <div class="mini-logo-tale">
-              <img src="logotipotale_2.jpg" alt="Logo pequeño TΔLE" />
-            </div>
-            <div class="team-id-badges">
-              <div class="id-badge-item">
-                <span>Sede</span>
-                <strong>Campus Sinaloa</strong>
-              </div>
-              <div class="id-badge-item">
-                <span>Equipo</span>
-                <strong>TΔLE</strong>
-              </div>
-              <div class="id-badge-item">
-                <span>Grupo</span>
-                <strong>Grupo 502</strong>
-              </div>
-              <div class="id-badge-item">
-                <span>Registro</span>
-                <strong>Equipo 05</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <a href="#icaro" class="btn-pill-gold">
-          Conoce a Ícaro <span>›</span>
-        </a>
-      </div>
-
-      <!-- CONTADOR DE LANZAMIENTO -->
-      <aside class="countdown-card">
-        <div class="countdown-meta">
-          <span>TELEMETRÍA DE MISIÓN</span>
-          <span>SINALOA · 2026</span>
-        </div>
-
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          VENTANA CERRADA
-        </div>
-
-        <p class="countdown-date">
-          Lanzamiento programado: <strong>12/04/2026 · 12:00 PM</strong>
-        </p>
-
-        <div class="timer-grid">
-          <div class="timer-box">
-            <span class="num" id="cd-days">00</span>
-            <span class="lbl">Días</span>
-          </div>
-          <div class="timer-box">
-            <span class="num" id="cd-hours">00</span>
-            <span class="lbl">Horas</span>
-          </div>
-          <div class="timer-box">
-            <span class="num" id="cd-mins">00</span>
-            <span class="lbl">Min</span>
-          </div>
-          <div class="timer-box">
-            <span class="num" id="cd-secs">00</span>
-            <span class="lbl">Seg</span>
-          </div>
-        </div>
-
-        <div class="countdown-footer">
-          <strong>Rocket Tec · Campus Sinaloa</strong>
-          Equipo 05 · Grupo 502
-        </div>
-      </aside>
-    </div>
-  </header>
-
-  <!-- SECCIÓN COHETE ÍCARO -->
-  <section id="icaro">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Vehículo de Lanzamiento</span>
-        <h2 class="section-title">COHETE ÍCARO</h2>
-        <p class="section-sub">
-          “Precisión en el diseño, potencia en el impulso.”
-        </p>
-      </div>
-
-      <div class="icaro-panel">
-        <div>
-          <h3 style="font-family: 'Syncopate', sans-serif; color: var(--rocket-gold-light); margin-bottom: 14px; font-size: 1.25rem;">
-            INGENIERÍA DE VUELO
-          </h3>
-          <p style="color: var(--text-muted); margin-bottom: 20px; font-family: 'Montserrat', sans-serif;">
-            Ícaro ha sido concebido para optimizar la relación empuje-peso y mantener una trayectoria estable hacia su apogeo objetivo, integrando materiales ligeros de alta resistencia y electrónica embarcada.
+          <p class="hero-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
+          <p class="hero-description">
+            Un proyecto aeroespacial que impulsa el conocimiento, la ingeniería de alto rendimiento y la exploración del futuro desde Sinaloa.
           </p>
+
+          <!-- IDENTIFICACIÓN DEL EQUIPO -->
+          <div class="team-id-card">
+            <div class="team-id-top">
+              <span>Identificación del equipo</span>
+              <span>Rocket Tec · 2026</span>
+            </div>
+            <div class="team-id-body">
+              <div class="mini-logo-tale">
+                <img src="logotipotale_2.jpg" alt="Logo pequeño TΔLE" />
+              </div>
+              <div class="team-id-badges">
+                <div class="id-badge-item">
+                  <span>Sede</span>
+                  <strong>Campus Sinaloa</strong>
+                </div>
+                <div class="id-badge-item">
+                  <span>Equipo</span>
+                  <strong>TΔLE</strong>
+                </div>
+                <div class="id-badge-item">
+                  <span>Grupo</span>
+                  <strong>Grupo 502</strong>
+                </div>
+                <div class="id-badge-item">
+                  <span>Registro</span>
+                  <strong>Equipo 05</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-pill-gold" onclick="abrirVentana('icaro')">
+            Conoce a Ícaro <span>›</span>
+          </button>
         </div>
 
-        <div class="specs-list">
-          <div class="spec-item">
-            <span>Vehículo</span>
-            <strong>TΔLE-I “Ícaro”</strong>
+        <!-- CONTADOR DE LANZAMIENTO -->
+        <aside class="countdown-card">
+          <div class="countdown-meta">
+            <span>TELEMETRÍA DE MISIÓN</span>
+            <span>SINALOA · 2026</span>
           </div>
-          <div class="spec-item">
-            <span>Equipo</span>
-            <strong>Grupo 502 · Equipo 05</strong>
+
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            VENTANA CERRADA
           </div>
-          <div class="spec-item">
-            <span>Propulsión</span>
-            <strong>Combustible Sólido</strong>
+
+          <p class="countdown-date">
+            Lanzamiento programado: <strong>12/04/2026 · 12:00 PM</strong>
+          </p>
+
+          <div class="timer-grid">
+            <div class="timer-box">
+              <span class="num" id="cd-days">00</span>
+              <span class="lbl">Días</span>
+            </div>
+            <div class="timer-box">
+              <span class="num" id="cd-hours">00</span>
+              <span class="lbl">Horas</span>
+            </div>
+            <div class="timer-box">
+              <span class="num" id="cd-mins">00</span>
+              <span class="lbl">Min</span>
+            </div>
+            <div class="timer-box">
+              <span class="num" id="cd-secs">00</span>
+              <span class="lbl">Seg</span>
+            </div>
           </div>
-          <div class="spec-item">
-            <span>Recuperación</span>
-            <strong>Doble Despliegue</strong>
+
+          <div class="countdown-footer">
+            <strong>Rocket Tec · Campus Sinaloa</strong>
+            Equipo 05 · Grupo 502
+          </div>
+        </aside>
+      </div>
+    </header>
+  </div>
+
+  <!-- =========================================================
+       VENTANA 2: ÍCARO (OCULTA AL INICIO, SE ABRE AL HACER CLIC)
+       ========================================================= -->
+  <div id="ventana-icaro" class="view-window">
+    <main class="icaro-window-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">VEHÍCULO AEROESPACIAL // TΔLE-I</span>
+        </div>
+
+        <div class="icaro-header">
+          <span class="section-tag">Vehículo de Lanzamiento</span>
+          <h1>ÍCARO</h1>
+          <p>“Precisión en el diseño, potencia en el impulso.”</p>
+        </div>
+
+        <div class="icaro-panel">
+          <div>
+            <h2>INGENIERÍA DE VUELO</h2>
+            <p>
+              Ícaro ha sido concebido por el Equipo 05 del Grupo 502 para optimizar la relación empuje-peso y mantener una trayectoria estable hacia su apogeo objetivo en Campus Sinaloa.
+            </p>
+            <p>
+              Su estructura integra materiales ligeros de alta resistencia, aletas estabilizadoras diseñadas con precisión aerodinámica y un sistema de recuperación de doble despliegue.
+            </p>
+          </div>
+
+          <div class="specs-list">
+            <div class="spec-item">
+              <span>Vehículo</span>
+              <strong>TΔLE-I “Ícaro”</strong>
+            </div>
+            <div class="spec-item">
+              <span>Equipo</span>
+              <strong>Grupo 502 · Equipo 05</strong>
+            </div>
+            <div class="spec-item">
+              <span>Propulsión</span>
+              <strong>Combustible Sólido</strong>
+            </div>
+            <div class="spec-item">
+              <span>Recuperación</span>
+              <strong>Doble Despliegue</strong>
+            </div>
+            <div class="spec-item">
+              <span>Sede</span>
+              <strong>Campus Sinaloa</strong>
+            </div>
+            <div class="spec-item">
+              <span>Estado de Misión</span>
+              <strong>Ventana Cerrada</strong>
+            </div>
           </div>
         </div>
+
       </div>
-    </div>
-  </section>
+    </main>
+  </div>
 
   <!-- FOOTER -->
-  <footer id="contacto">
+  <footer>
     <div class="container">
       <p class="footer-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
       <p>TΔLE · Rocket Tec · Grupo 502, Equipo 05 · Campus Sinaloa 2026</p>
@@ -802,6 +876,30 @@
   </footer>
 
   <script>
+    // Cambio entre ventanas (Inicio / Ícaro)
+    function abrirVentana(nombre) {
+      const ventanaInicio = document.getElementById("ventana-inicio");
+      const ventanaIcaro = document.getElementById("ventana-icaro");
+      const navInicio = document.getElementById("nav-inicio");
+      const navIcaro = document.getElementById("nav-icaro");
+
+      ventanaInicio.classList.remove("active-view");
+      ventanaIcaro.classList.remove("active-view");
+      navInicio.classList.remove("active");
+      navIcaro.classList.remove("active");
+
+      if (nombre === "icaro") {
+        ventanaIcaro.classList.add("active-view");
+        navIcaro.classList.add("active");
+      } else {
+        ventanaInicio.classList.add("active-view");
+        navInicio.classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Contador fecha objetivo: 12/04/2026 a las 12:00 PM
     const targetDate = new Date("2026-04-12T12:00:00").getTime();
 
     function updateCountdown() {
