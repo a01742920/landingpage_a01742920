@@ -590,7 +590,7 @@
     .subwindow-header {
       text-align: center;
       max-width: 740px;
-      margin: 0 auto 48px;
+      margin: 0 auto 44px;
     }
 
     .subwindow-header .section-tag {
@@ -677,14 +677,61 @@
     }
 
     /* =========================================================
-       VENTANA 3: CONOCE AL EQUIPO
+       VENTANA 3: CONOCE AL EQUIPO + FOTOGRAFÍA GRUPAL
        ========================================================= */
+    .team-photo-showcase {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .team-photo-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      background: #040208;
+    }
+
+    .team-photo-frame img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .team-photo-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 8px 4px;
+    }
+
+    .team-photo-caption strong {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 0.92rem;
+      color: var(--rocket-gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    .team-photo-caption span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+    }
+
     .team-summary-bar {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.35);
       border-radius: 18px;
       padding: 20px 26px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -731,7 +778,7 @@
 
     .members-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
@@ -739,8 +786,10 @@
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.32);
       border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
+      padding: 28px 26px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -751,9 +800,9 @@
     }
 
     .member-avatar {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 16px;
+      width: 62px;
+      height: 62px;
+      min-width: 62px;
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
       background: linear-gradient(145deg, #160f24 0%, #040208 100%);
@@ -761,7 +810,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'Syncopate', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: var(--rocket-gold-light);
       box-shadow: 0 0 18px rgba(212, 163, 72, 0.22);
     }
@@ -773,13 +822,13 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--rocket-gold);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .member-card h3 {
       font-size: 1.12rem;
       color: var(--text-white);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 600;
     }
 
@@ -814,11 +863,9 @@
 
     @media (max-width: 960px) {
       .hero-grid,
-      .icaro-panel {
-        grid-template-columns: 1fr;
-      }
+      .icaro-panel,
       .members-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
       }
       .team-id-badges {
         grid-template-columns: repeat(2, 1fr);
@@ -829,14 +876,16 @@
     }
 
     @media (max-width: 640px) {
-      .members-grid {
-        grid-template-columns: 1fr;
-      }
       .nav-links {
         gap: 16px;
       }
       .nav-links a {
         font-size: 0.84rem;
+      }
+      .member-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
     }
   </style>
@@ -1048,11 +1097,22 @@
         </div>
 
         <div class="subwindow-header">
-          <span class="section-tag">Ingeniería & Colaboración</span>
+          <span class="section-tag">Ciencia · Innovación · Trabajo en Equipo</span>
           <h1>CONOCE AL EQUIPO</h1>
           <p>
             Estudiantes de Campus Sinaloa detrás del diseño, manufactura, telemetría y lanzamiento del cohete TΔLE-I “Ícaro”.
           </p>
+        </div>
+
+        <!-- FOTOGRAFÍA GRUPAL OFICIAL -->
+        <div class="team-photo-showcase">
+          <div class="team-photo-frame">
+            <img src="Foto_grupal.jpg" alt="Fotografía grupal oficial del Equipo TΔLE — Grupo 502, Equipo 05" />
+          </div>
+          <div class="team-photo-caption">
+            <strong>TRIPULACIÓN OFICIAL · TΔLE</strong>
+            <span>Campus Sinaloa · Grupo 502 · Equipo 05 · Rocket Tec 2026</span>
+          </div>
         </div>
 
         <div class="team-summary-bar">
@@ -1068,51 +1128,45 @@
           <div class="team-summary-pills">
             <span class="summary-pill">Grupo 502</span>
             <span class="summary-pill">Equipo 05</span>
-            <span class="summary-pill">Rocket Tec 2026</span>
+            <span class="summary-pill">4 Integrantes</span>
           </div>
         </div>
 
         <div class="members-grid">
           <article class="member-card">
             <div class="member-avatar">01</div>
-            <span class="member-role">Líder de Misión</span>
-            <h3>Integrante 01</h3>
-            <p>Coordinación general del proyecto, gestión de cronograma y verificación de seguridad en lanzamiento.</p>
+            <div>
+              <span class="member-role">Líder de Misión & Aerodinámica</span>
+              <h3>Integrante 01</h3>
+              <p>Coordinación general del proyecto, diseño del fuselaje y verificación de estabilidad de vuelo.</p>
+            </div>
           </article>
 
           <article class="member-card">
             <div class="member-avatar">02</div>
-            <span class="member-role">Aerodinámica & Estructura</span>
-            <h3>Integrante 02</h3>
-            <p>Diseño del fuselaje, perfil de aletas, estabilidad estática y simulación de trayectoria de vuelo.</p>
+            <div>
+              <span class="member-role">Propulsión & Rendimiento</span>
+              <h3>Integrante 02</h3>
+              <p>Cálculo de relación empuje-peso ($F = ma$), selección de motor y simulación de trayectoria.</p>
+            </div>
           </article>
 
           <article class="member-card">
             <div class="member-avatar">03</div>
-            <span class="member-role">Propulsión & Rendimiento</span>
-            <h3>Integrante 03</h3>
-            <p>Cálculo de relación empuje-peso, selección de motor e integración del sistema de ignición.</p>
+            <div>
+              <span class="member-role">Aviónica & Telemetría</span>
+              <h3>Integrante 03</h3>
+              <p>Monitoreo de datos de vuelo, análisis físico y registro de variables atmosféricas.</p>
+            </div>
           </article>
 
           <article class="member-card">
             <div class="member-avatar">04</div>
-            <span class="member-role">Aviónica & Telemetría</span>
-            <h3>Integrante 04</h3>
-            <p>Sensores de altitud, registro de datos de vuelo y monitoreo de variables atmosféricas.</p>
-          </article>
-
-          <article class="member-card">
-            <div class="member-avatar">05</div>
-            <span class="member-role">Sistema de Recuperación</span>
-            <h3>Integrante 05</h3>
-            <p>Diseño, plegado y pruebas de despliegue del paracaídas principal para descenso controlado.</p>
-          </article>
-
-          <article class="member-card">
-            <div class="member-avatar">06</div>
-            <span class="member-role">Manufactura & Diseño</span>
-            <h3>Integrante 06</h3>
-            <p>Fabricación de componentes, ensamblaje de precisión e identidad visual del proyecto TΔLE.</p>
+            <div>
+              <span class="member-role">Estructura & Recuperación</span>
+              <h3>Integrante 04</h3>
+              <p>Ensamblaje de precisión, pruebas de despliegue del paracaídas y control de calidad.</p>
+            </div>
           </article>
         </div>
 
