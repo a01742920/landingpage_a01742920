@@ -14,7 +14,7 @@
       --space-deep-purple: #040208;
       --nebula-purple: #0b0714;
       --cloud-purple: #160f24;
-      /* Dorados luminosos originales */
+      /* Dorados luminosos */
       --rocket-gold: #d4a348;
       --rocket-gold-light: #fae19d;
       --rocket-gold-dark: #8c621b;
@@ -182,7 +182,7 @@
     }
 
     /* =========================================================
-       VENTANA 1: INICIO (MORADOS MUY OSCUROS + DORADOS INTENSOS)
+       VENTANA 1: INICIO
        ========================================================= */
     .hero {
       position: relative;
@@ -197,7 +197,6 @@
       isolation: isolate;
     }
 
-    /* Oscurece los morados brillantes de la imagen de fondo y funde al negro espacial */
     .hero::before {
       content: "";
       position: absolute;
@@ -383,20 +382,27 @@
       line-height: 1.25;
     }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
     .btn-pill-gold {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 34px;
+      gap: 10px;
+      padding: 13px 28px;
       border-radius: 999px;
       border: 1.5px solid var(--rocket-gold);
       background: rgba(8, 5, 14, 0.85);
       color: var(--rocket-gold-light);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       letter-spacing: 0.05em;
-      box-shadow: 0 0 24px rgba(212, 163, 72, 0.28);
+      box-shadow: 0 0 24px rgba(212, 163, 72, 0.25);
       transition: all 0.3s ease;
       cursor: pointer;
     }
@@ -405,6 +411,29 @@
       background: rgba(212, 163, 72, 0.22);
       border-color: var(--rocket-gold-light);
       box-shadow: 0 0 32px rgba(250, 225, 157, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      background: rgba(8, 5, 14, 0.68);
+      color: var(--text-white);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-pill-subtle:hover {
+      border-color: var(--rocket-gold-light);
+      color: var(--rocket-gold-light);
+      background: rgba(212, 163, 72, 0.14);
       transform: translateY(-2px);
     }
 
@@ -512,9 +541,9 @@
     }
 
     /* =========================================================
-       VENTANA 2: ÍCARO (FONDO NEGRO/MORADO APAGADO + DORADOS INTENSOS)
+       ESTILOS COMPARTIDOS PARA VENTANAS SECUNDARIAS (ÍCARO / EQUIPO)
        ========================================================= */
-    .icaro-window-wrap {
+    .subwindow-wrap {
       min-height: calc(100vh - 82px);
       padding: 56px 0 90px;
       background-color: var(--space-deep-purple);
@@ -558,13 +587,13 @@
       color: var(--rocket-gold);
     }
 
-    .icaro-header {
+    .subwindow-header {
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto 48px;
     }
 
-    .icaro-header .section-tag {
+    .subwindow-header .section-tag {
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.34em;
@@ -574,22 +603,25 @@
       margin-bottom: 10px;
     }
 
-    .icaro-header h1 {
+    .subwindow-header h1 {
       font-family: 'Syncopate', sans-serif;
-      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-      letter-spacing: 0.14em;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: 0.12em;
       background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 12px;
     }
 
-    .icaro-header p {
-      color: var(--rocket-gold-light);
-      font-size: 1rem;
+    .subwindow-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
       font-family: 'Montserrat', sans-serif;
     }
 
+    /* =========================================================
+       VENTANA 2: ÍCARO
+       ========================================================= */
     .icaro-panel {
       background: var(--glass-panel);
       border: 1px solid rgba(212, 163, 72, 0.42);
@@ -645,6 +677,120 @@
     }
 
     /* =========================================================
+       VENTANA 3: CONOCE AL EQUIPO
+       ========================================================= */
+    .team-summary-bar {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.35);
+      border-radius: 18px;
+      padding: 20px 26px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .team-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .team-summary-left strong {
+      display: block;
+      font-family: 'Syncopate', sans-serif;
+      font-size: 0.98rem;
+      color: var(--rocket-gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    .team-summary-left span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .team-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(4, 2, 8, 0.9);
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .member-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rocket-gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    .member-avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rocket-gold);
+      background: linear-gradient(145deg, #160f24 0%, #040208 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syncopate', sans-serif;
+      font-size: 1.15rem;
+      color: var(--rocket-gold-light);
+      box-shadow: 0 0 18px rgba(212, 163, 72, 0.22);
+    }
+
+    .member-role {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 6px;
+    }
+
+    .member-card h3 {
+      font-size: 1.12rem;
+      color: var(--text-white);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .member-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.55;
+    }
+
+    /* =========================================================
        FOOTER
        ========================================================= */
     footer {
@@ -671,11 +817,26 @@
       .icaro-panel {
         grid-template-columns: 1fr;
       }
+      .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .team-id-badges {
         grid-template-columns: repeat(2, 1fr);
       }
       .hero {
         background-position: 72% center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links a {
+        font-size: 0.84rem;
       }
     }
   </style>
@@ -699,6 +860,7 @@
       <ul class="nav-links">
         <li><a id="nav-inicio" class="active" onclick="abrirVentana('inicio')">Inicio</a></li>
         <li><a id="nav-icaro" onclick="abrirVentana('icaro')">Ícaro</a></li>
+        <li><a id="nav-equipo" onclick="abrirVentana('equipo')">Conoce al equipo</a></li>
       </ul>
     </div>
   </nav>
@@ -754,9 +916,14 @@
             </div>
           </div>
 
-          <button type="button" class="btn-pill-gold" onclick="abrirVentana('icaro')">
-            Conoce a Ícaro <span>›</span>
-          </button>
+          <div class="hero-actions">
+            <button type="button" class="btn-pill-gold" onclick="abrirVentana('icaro')">
+              Conoce a Ícaro <span>›</span>
+            </button>
+            <button type="button" class="btn-pill-subtle" onclick="abrirVentana('equipo')">
+              Conoce al equipo <span>›</span>
+            </button>
+          </div>
         </div>
 
         <!-- CONTADOR DE LANZAMIENTO -->
@@ -807,7 +974,7 @@
        VENTANA 2: ÍCARO (OCULTA AL INICIO, SE ABRE AL HACER CLIC)
        ========================================================= -->
   <div id="ventana-icaro" class="view-window">
-    <main class="icaro-window-wrap">
+    <main class="subwindow-wrap">
       <div class="container">
 
         <div class="window-topbar">
@@ -817,10 +984,10 @@
           <span class="window-crumb">VEHÍCULO AEROESPACIAL // TΔLE-I</span>
         </div>
 
-        <div class="icaro-header">
+        <div class="subwindow-header">
           <span class="section-tag">Vehículo de Lanzamiento</span>
           <h1>ÍCARO</h1>
-          <p>“Precisión en el diseño, potencia en el impulso.”</p>
+          <p style="color: var(--rocket-gold-light);">“Precisión en el diseño, potencia en el impulso.”</p>
         </div>
 
         <div class="icaro-panel">
@@ -866,6 +1033,93 @@
     </main>
   </div>
 
+  <!-- =========================================================
+       VENTANA 3: CONOCE AL EQUIPO (OCULTA AL INICIO, SE ABRE AL HACER CLIC)
+       ========================================================= -->
+  <div id="ventana-equipo" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">TRIPULACIÓN // GRUPO 502 · EQUIPO 05</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Ingeniería & Colaboración</span>
+          <h1>CONOCE AL EQUIPO</h1>
+          <p>
+            Estudiantes de Campus Sinaloa detrás del diseño, manufactura, telemetría y lanzamiento del cohete TΔLE-I “Ícaro”.
+          </p>
+        </div>
+
+        <div class="team-summary-bar">
+          <div class="team-summary-left">
+            <div class="mini-logo-tale">
+              <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
+            </div>
+            <div>
+              <strong>EQUIPO TΔLE</strong>
+              <span>Tecnológico de Monterrey · Campus Sinaloa</span>
+            </div>
+          </div>
+          <div class="team-summary-pills">
+            <span class="summary-pill">Grupo 502</span>
+            <span class="summary-pill">Equipo 05</span>
+            <span class="summary-pill">Rocket Tec 2026</span>
+          </div>
+        </div>
+
+        <div class="members-grid">
+          <article class="member-card">
+            <div class="member-avatar">01</div>
+            <span class="member-role">Líder de Misión</span>
+            <h3>Integrante 01</h3>
+            <p>Coordinación general del proyecto, gestión de cronograma y verificación de seguridad en lanzamiento.</p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">02</div>
+            <span class="member-role">Aerodinámica & Estructura</span>
+            <h3>Integrante 02</h3>
+            <p>Diseño del fuselaje, perfil de aletas, estabilidad estática y simulación de trayectoria de vuelo.</p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">03</div>
+            <span class="member-role">Propulsión & Rendimiento</span>
+            <h3>Integrante 03</h3>
+            <p>Cálculo de relación empuje-peso, selección de motor e integración del sistema de ignición.</p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">04</div>
+            <span class="member-role">Aviónica & Telemetría</span>
+            <h3>Integrante 04</h3>
+            <p>Sensores de altitud, registro de datos de vuelo y monitoreo de variables atmosféricas.</p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">05</div>
+            <span class="member-role">Sistema de Recuperación</span>
+            <h3>Integrante 05</h3>
+            <p>Diseño, plegado y pruebas de despliegue del paracaídas principal para descenso controlado.</p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">06</div>
+            <span class="member-role">Manufactura & Diseño</span>
+            <h3>Integrante 06</h3>
+            <p>Fabricación de componentes, ensamblaje de precisión e identidad visual del proyecto TΔLE.</p>
+          </article>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="container">
@@ -876,23 +1130,26 @@
 
   <script>
     function abrirVentana(nombre) {
-      const ventanaInicio = document.getElementById("ventana-inicio");
-      const ventanaIcaro = document.getElementById("ventana-icaro");
-      const navInicio = document.getElementById("nav-inicio");
-      const navIcaro = document.getElementById("nav-icaro");
+      const ventanas = {
+        inicio: document.getElementById("ventana-inicio"),
+        icaro: document.getElementById("ventana-icaro"),
+        equipo: document.getElementById("ventana-equipo")
+      };
 
-      ventanaInicio.classList.remove("active-view");
-      ventanaIcaro.classList.remove("active-view");
-      navInicio.classList.remove("active");
-      navIcaro.classList.remove("active");
+      const enlaces = {
+        inicio: document.getElementById("nav-inicio"),
+        icaro: document.getElementById("nav-icaro"),
+        equipo: document.getElementById("nav-equipo")
+      };
 
-      if (nombre === "icaro") {
-        ventanaIcaro.classList.add("active-view");
-        navIcaro.classList.add("active");
-      } else {
-        ventanaInicio.classList.add("active-view");
-        navInicio.classList.add("active");
-      }
+      Object.keys(ventanas).forEach((clave) => {
+        ventanas[clave].classList.remove("active-view");
+        enlaces[clave].classList.remove("active");
+      });
+
+      const destino = ventanas[nombre] ? nombre : "inicio";
+      ventanas[destino].classList.add("active-view");
+      enlaces[destino].classList.add("active");
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
