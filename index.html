@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TΔLE · Rocket League — Grupo 502, Equipo 05</title>
+  <title>TΔLE · Rocket Tec — Grupo 502, Equipo 05</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
@@ -54,8 +54,8 @@
       background: linear-gradient(
         90deg,
         rgba(7, 3, 18, 0.75) 0%,
-        rgba(7, 3, 18, 0.45) 52%,
-        rgba(7, 3, 18, 0.15) 100%
+        rgba(7, 3, 18, 0.48) 52%,
+        rgba(7, 3, 18, 0.25) 100%
       );
     }
 
@@ -91,18 +91,11 @@
       text-decoration: none;
     }
 
-    .brand-logos {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
     .emblem-circle {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      min-height: 46px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
       border-radius: 50%;
       border: 1.5px solid var(--rocket-gold);
       background: var(--space-deep-purple);
@@ -111,20 +104,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .emblem-circle img,
-    .emblem-circle svg {
-      width: 46px;
-      height: 46px;
+    .emblem-circle img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .logo-sep {
-      width: 1px;
-      height: 30px;
-      background: linear-gradient(180deg, transparent, var(--rocket-gold), transparent);
     }
 
     .brand-wordmark {
@@ -184,21 +171,21 @@
     }
 
     /* =========================================================
-       SECCIÓN HERO
+       SECCIÓN HERO + CONTADOR
        ========================================================= */
     .hero {
       position: relative;
       min-height: calc(100vh - 82px);
       display: flex;
       align-items: center;
-      padding: 60px 0 110px;
+      padding: 60px 0 90px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       align-items: center;
-      gap: 40px;
+      gap: 44px;
     }
 
     .hero-left {
@@ -303,8 +290,107 @@
       transform: translateY(-2px);
     }
 
-    .hero-right {
-      min-height: 320px;
+    /* Panel del Contador */
+    .countdown-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      border-radius: 22px;
+      padding: 34px 28px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .countdown-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--rocket-gold);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(212, 163, 72, 0.14);
+      border: 1px solid var(--rocket-gold);
+      color: var(--rocket-gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5c5c;
+      box-shadow: 0 0 10px #ff5c5c;
+    }
+
+    .countdown-date {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .countdown-date strong {
+      color: var(--text-white);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .timer-box {
+      background: rgba(7, 3, 18, 0.82);
+      border: 1px solid rgba(212, 163, 72, 0.35);
+      border-radius: 12px;
+      padding: 16px 8px;
+    }
+
+    .timer-box .num {
+      display: block;
+      font-family: 'Syncopate', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--rocket-gold-light);
+      line-height: 1.1;
+    }
+
+    .timer-box .lbl {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .countdown-footer {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .countdown-footer strong {
+      color: var(--rocket-gold-light);
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
     }
 
     /* =========================================================
@@ -520,9 +606,6 @@
       .nav-links {
         display: none;
       }
-      .hero-right {
-        display: none;
-      }
       body {
         background-position: 72% center;
       }
@@ -531,50 +614,17 @@
 </head>
 <body>
 
-  <!-- BARRA DE NAVEGACIÓN -->
+  <!-- BARRA DE NAVEGACIÓN (SOLO LOGO Y TEXTO DE TΔLE) -->
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="#inicio" class="brand">
-        <div class="brand-logos">
-          <!-- Logo oficial de TΔLE -->
-          <div class="emblem-circle">
-            <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
-          </div>
-
-          <span class="logo-sep"></span>
-
-          <!-- Logo vectorial de Rocket League (no depende de imagen externa) -->
-          <div class="emblem-circle" title="Rocket League">
-            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="rlBg" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#3a1269"/>
-                  <stop offset="100%" stop-color="#0d051a"/>
-                </radialGradient>
-                <linearGradient id="rlFlame" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="50%" stop-color="#d4a348"/>
-                  <stop offset="100%" stop-color="#8b2be2"/>
-                </linearGradient>
-              </defs>
-              <circle cx="50" cy="50" r="48" fill="url(#rlBg)" stroke="#d4a348" stroke-width="3"/>
-              <circle cx="24" cy="30" r="1.5" fill="#fae19d"/>
-              <circle cx="76" cy="28" r="1.8" fill="#ffffff"/>
-              <circle cx="28" cy="65" r="1.2" fill="#ffffff"/>
-              <circle cx="74" cy="62" r="1.5" fill="#fae19d"/>
-              <path d="M43 66 L50 92 L57 66 Z" fill="url(#rlFlame)"/>
-              <path d="M38 52 L26 66 L39 62 Z" fill="#d4a348"/>
-              <path d="M62 52 L74 66 L61 62 Z" fill="#d4a348"/>
-              <path d="M50 16 C39 30 38 48 39 64 L61 64 C62 48 61 30 50 16 Z" fill="#f7f4fc" stroke="#d4a348" stroke-width="1.5"/>
-              <path d="M50 16 C44 23 42 29 41 34 L59 34 C58 29 56 23 50 16 Z" fill="#d4a348"/>
-              <circle cx="50" cy="44" r="6.5" fill="#18082e" stroke="#d4a348" stroke-width="2"/>
-            </svg>
-          </div>
+        <div class="emblem-circle">
+          <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
         </div>
 
         <div class="brand-wordmark">
-          <span class="main-logo-text">TΔLE  ·  Rocket League</span>
-          <span class="sub-logo-text">Grupo 502, Equipo 05</span>
+          <span class="main-logo-text">TΔLE  ·  Rocket Tec</span>
+          <span class="sub-logo-text">Grupo 502 · Equipo 05</span>
         </div>
       </a>
 
@@ -587,7 +637,7 @@
     </div>
   </nav>
 
-  <!-- HERO PRINCIPAL -->
+  <!-- HERO PRINCIPAL + CONTADOR -->
   <header id="inicio" class="hero">
     <div class="container hero-grid">
       <div class="hero-left">
@@ -608,7 +658,46 @@
         </a>
       </div>
 
-      <div class="hero-right"></div>
+      <!-- CONTADOR DE LANZAMIENTO -->
+      <aside class="countdown-card">
+        <div class="countdown-meta">
+          <span>TELEMETRÍA DE MISIÓN</span>
+          <span>SINALOA · 2026</span>
+        </div>
+
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          VENTANA CERRADA
+        </div>
+
+        <p class="countdown-date">
+          Lanzamiento programado: <strong>12/04/2026 · 12:00 PM</strong>
+        </p>
+
+        <div class="timer-grid">
+          <div class="timer-box">
+            <span class="num" id="cd-days">00</span>
+            <span class="lbl">Días</span>
+          </div>
+          <div class="timer-box">
+            <span class="num" id="cd-hours">00</span>
+            <span class="lbl">Horas</span>
+          </div>
+          <div class="timer-box">
+            <span class="num" id="cd-mins">00</span>
+            <span class="lbl">Min</span>
+          </div>
+          <div class="timer-box">
+            <span class="num" id="cd-secs">00</span>
+            <span class="lbl">Seg</span>
+          </div>
+        </div>
+
+        <div class="countdown-footer">
+          <strong>Rocket Tec Sinaloa · Campus Culiacán</strong>
+          Equipo 05 · Grupo 502
+        </div>
+      </aside>
     </div>
   </header>
 
@@ -725,9 +814,39 @@
   <footer id="contacto">
     <div class="container">
       <p class="footer-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
-      <p>TΔLE · Rocket League · Grupo 502, Equipo 05 · Sinaloa 2026</p>
+      <p>TΔLE · Rocket Tec · Grupo 502, Equipo 05 · Sinaloa 2026</p>
     </div>
   </footer>
+
+  <script>
+    const targetDate = new Date("2026-04-12T12:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 
 </body>
 </html>
