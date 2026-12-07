@@ -48,13 +48,13 @@
     }
 
     /* =========================================================
-       BARRA DE NAVEGACIÓN
+       BARRA DE NAVEGACIÓN (LIMPIA Y ORDENADA)
        ========================================================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(4, 2, 8, 0.94);
+      background: rgba(4, 2, 8, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(212, 163, 72, 0.38);
     }
@@ -62,83 +62,31 @@
     .nav-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 82px;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .emblem-circle {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      min-height: 48px;
-      border-radius: 50%;
-      border: 1.5px solid var(--rocket-gold);
-      background: var(--space-deep-purple);
-      box-shadow: 0 0 16px rgba(212, 163, 72, 0.38);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .emblem-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-wordmark .main-logo-text {
-      font-family: 'Syncopate', sans-serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      background: linear-gradient(180deg, #fff3c4 0%, #d4a348 55%, #8c621b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-    }
-
-    .brand-wordmark .sub-logo-text {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--rocket-gold-light);
-      margin-top: 2px;
+      min-height: 72px;
+      padding: 12px 0;
     }
 
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 15px;
+      gap: 22px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: center;
+      align-items: center;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-white);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      padding-bottom: 6px;
+      letter-spacing: 0.04em;
+      padding: 6px 4px;
       position: relative;
       transition: color 0.25s ease;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
@@ -180,7 +128,7 @@
        ========================================================= */
     .hero {
       position: relative;
-      min-height: calc(100vh - 82px);
+      min-height: calc(100vh - 72px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -710,7 +658,7 @@
        ESTILOS COMPARTIDOS PARA VENTANAS SECUNDARIAS
        ========================================================= */
     .subwindow-wrap {
-      min-height: calc(100vh - 82px);
+      min-height: calc(100vh - 72px);
       padding: 48px 0 90px;
       background-color: var(--space-deep-purple);
     }
@@ -783,6 +731,70 @@
       color: var(--text-muted);
       font-size: 0.96rem;
       font-family: 'Montserrat', sans-serif;
+    }
+
+    /* BANNER OFICIAL EXTERNO (USADO EN ÍCARO Y CAMPAÑA) */
+    .official-resource-banner {
+      margin-top: 40px;
+      background: linear-gradient(135deg, rgba(212, 163, 72, 0.16) 0%, rgba(8, 5, 14, 0.96) 50%, rgba(212, 163, 72, 0.16) 100%);
+      border: 1.5px solid rgba(212, 163, 72, 0.55);
+      border-radius: 20px;
+      padding: 26px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.82);
+    }
+
+    .official-resource-info span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 6px;
+    }
+
+    .official-resource-info p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-white);
+      margin: 0;
+    }
+
+    .official-resource-info a {
+      color: var(--rocket-gold-light);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .btn-official-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rocket-gold-light);
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      color: #08050e;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(212, 163, 72, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-official-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(250, 225, 157, 0.5);
     }
 
     /* =========================================================
@@ -2293,7 +2305,7 @@
     }
 
     /* =========================================================
-       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (7 APARTADOS)
+       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (8 APARTADOS)
        ========================================================= */
     .gallery-nav-pills {
       display: flex;
@@ -2340,7 +2352,7 @@
       min-height: 390px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82);
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      scroll-margin-top: 105px;
+      scroll-margin-top: 95px;
     }
 
     .gallery-feature-card:hover {
@@ -2560,6 +2572,46 @@
       font-size: 0.73rem;
       color: var(--rocket-gold);
       letter-spacing: 0.06em;
+    }
+
+    .external-video-card-slot {
+      width: 100%;
+      height: 100%;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .external-video-icon-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rocket-gold);
+      background: rgba(212, 163, 72, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      color: var(--rocket-gold-light);
+      box-shadow: 0 0 24px rgba(212, 163, 72, 0.28);
+    }
+
+    .external-video-card-slot strong {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--rocket-gold-light);
+    }
+
+    .external-video-card-slot span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      max-width: 320px;
     }
 
     /* =========================================================
@@ -3574,8 +3626,8 @@
     }
 
     @media (max-width: 640px) {
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: 0.74rem; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 0.76rem; }
       .countdown-rectangle,
       .our-mission-card,
       .cad-spec-card,
@@ -3593,7 +3645,8 @@
       .gamma-main-card,
       .predictive-banner-top,
       .predictive-body,
-      .learning-card {
+      .learning-card,
+      .official-resource-banner {
         padding: 24px 18px;
       }
       .cad-meta-grid,
@@ -3615,26 +3668,15 @@
 </head>
 <body>
 
-  <!-- BARRA DE NAVEGACIÓN -->
+  <!-- BARRA DE NAVEGACIÓN (ORDEN SOLICITADO Y SIN LOGO/TEXTO EXTRA) -->
   <nav class="navbar">
     <div class="container nav-inner">
-      <a class="brand" onclick="abrirVentana('inicio')">
-        <div class="emblem-circle">
-          <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
-        </div>
-
-        <div class="brand-wordmark">
-          <span class="main-logo-text">TΔLE  ·  Rocket Tec</span>
-          <span class="sub-logo-text">Grupo 502 · Equipo 05</span>
-        </div>
-      </a>
-
       <ul class="nav-links">
         <li><a id="nav-inicio" class="active" onclick="abrirVentana('inicio')">Inicio</a></li>
-        <li><a id="nav-campana" onclick="abrirVentana('campana')">Campaña de lanzamiento</a></li>
         <li><a id="nav-icaro" onclick="abrirVentana('icaro')">Ícaro</a></li>
-        <li><a id="nav-fisica" onclick="abrirVentana('fisica')">La física del vuelo</a></li>
+        <li><a id="nav-fisica" onclick="abrirVentana('fisica')">Física del vuelo</a></li>
         <li><a id="nav-galeria" onclick="abrirVentana('galeria')">Experimentación y simulación</a></li>
+        <li><a id="nav-campana" onclick="abrirVentana('campana')">Campaña de lanzamiento</a></li>
         <li><a id="nav-aprendizajes" onclick="abrirVentana('aprendizajes')">Aprendizajes y conclusiones</a></li>
         <li><a id="nav-equipo" onclick="abrirVentana('equipo')">Conoce al equipo</a></li>
       </ul>
@@ -3697,7 +3739,7 @@
               Conoce a Ícaro <span>›</span>
             </button>
             <button type="button" class="btn-pill-subtle" onclick="abrirVentana('fisica')">
-              La física del vuelo <span>›</span>
+              Física del vuelo <span>›</span>
             </button>
             <button type="button" class="btn-pill-subtle" onclick="abrirVentana('galeria')">
               Experimentación y simulación <span>›</span>
@@ -3809,437 +3851,6 @@
         </article>
       </div>
     </section>
-  </div>
-
-  <!-- =========================================================
-       VENTANA 6: CAMPAÑA DE LANZAMIENTO
-       ========================================================= -->
-  <div id="ventana-campana" class="view-window">
-    <main class="subwindow-wrap">
-      <div class="container">
-
-        <div class="window-topbar">
-          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
-            ‹ Volver a Inicio
-          </button>
-          <span class="window-crumb">BITÁCORA DE VUELOS // CAMPAÑA 2026</span>
-        </div>
-
-        <div class="subwindow-header">
-          <span class="section-tag">Campaña Experimental · Campus Sinaloa</span>
-          <h1>CAMPAÑA DE LANZAMIENTO</h1>
-          <p>
-            Historial de pruebas de vuelo, iteraciones estructurales y resultados oficiales de la campaña aeroespacial del Equipo 05 (Grupo 502).
-          </p>
-        </div>
-
-        <!-- CONTADOR DE ESTADO DE VENTANA -->
-        <aside class="countdown-rectangle">
-          <div class="countdown-rect-info">
-            <div class="countdown-meta">
-              <span>ESTADO DE CAMPAÑA</span>
-              <span>·</span>
-              <span>SINALOA 2026</span>
-            </div>
-
-            <div class="status-badge">
-              <span class="status-dot"></span>
-              VENTANA CERRADA
-            </div>
-
-            <p class="countdown-date">
-              Lanzamiento final: <strong>2026-12-05 · 12:07 PM</strong>
-            </p>
-
-            <p class="countdown-subnote" style="margin-bottom: 0;">
-              Misión Gamma-502-05 · Campaña completada con éxito
-            </p>
-          </div>
-
-          <div class="timer-grid">
-            <div class="timer-box">
-              <span class="num">00</span>
-              <span class="lbl">Días</span>
-            </div>
-            <div class="timer-box">
-              <span class="num">00</span>
-              <span class="lbl">Horas</span>
-            </div>
-            <div class="timer-box">
-              <span class="num">00</span>
-              <span class="lbl">Min</span>
-            </div>
-            <div class="timer-box">
-              <span class="num">00</span>
-              <span class="lbl">Seg</span>
-            </div>
-          </div>
-        </aside>
-
-        <!-- DIVISIÓN -->
-        <div class="campaign-divider"></div>
-
-        <!-- RECTÁNGULO 1: ALFA-5/TALE -->
-        <article class="campaign-prototype-card">
-          <div class="campaign-proto-info">
-            <div class="campaign-proto-header">
-              <h2>ALFA-5/TALE</h2>
-              <span class="campaign-proto-tag">Iteración 01 · Prueba Preliminar</span>
-            </div>
-
-            <div class="campaign-specs-grid">
-              <div class="campaign-spec-item">
-                <span>Fecha de lanzamiento</span>
-                <strong>2026-11-13</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Diseño</span>
-                <strong>PLA</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Masa declarada</span>
-                <strong>49 g</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Encendido y salida de base</span>
-                <strong>Encendió y salió de la base</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Recuperación</span>
-                <strong>Recuperado parcialmente</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Trayectoria observada</span>
-                <strong>Presentó giros u oscilaciones</strong>
-              </div>
-              <div class="campaign-spec-item" style="grid-column: 1 / -1;">
-                <span>Despliegue del paracaídas</span>
-                <strong>No se desplegó</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="campaign-proto-photo">
-            <span class="gallery-media-badge">ALFA-5/TALE</span>
-            <img
-              src="alfa5_tale.jpg"
-              alt="Fotografía del lanzamiento ALFA-5/TALE"
-              onerror="fallbackGaleria(this, 'FOTOGRAFÍA ALFA-5/TALE', 'alfa5_tale.jpg')"
-            />
-          </div>
-        </article>
-
-        <!-- RECTÁNGULO 2: BETA-3/TALE -->
-        <article class="campaign-prototype-card">
-          <div class="campaign-proto-info">
-            <div class="campaign-proto-header">
-              <h2>BETA-3/TALE</h2>
-              <span class="campaign-proto-tag">Iteración 02 · Optimización PLA AERO</span>
-            </div>
-
-            <div class="campaign-specs-grid">
-              <div class="campaign-spec-item">
-                <span>Fecha de lanzamiento</span>
-                <strong>2026-12-01</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Diseño</span>
-                <strong>PLA AERO</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Masa declarada</span>
-                <strong>36.7 g</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Encendido y salida de base</span>
-                <strong>Encendió y salió de la base</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Recuperación</span>
-                <strong>Recuperado completo</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Trayectoria observada</span>
-                <strong>Principalmente vertical</strong>
-              </div>
-              <div class="campaign-spec-item" style="grid-column: 1 / -1;">
-                <span>Despliegue del paracaídas</span>
-                <strong>Se desplegó parcialmente</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="campaign-proto-photo">
-            <span class="gallery-media-badge">BETA-3/TALE</span>
-            <img
-              src="beta3_tale.jpg"
-              alt="Fotografía del lanzamiento BETA-3/TALE"
-              onerror="fallbackGaleria(this, 'FOTOGRAFÍA BETA-3/TALE', 'beta3_tale.jpg')"
-            />
-          </div>
-        </article>
-
-        <!-- SECCIÓN MISIÓN GAMMA-502-05 -->
-        <section class="gamma-mission-wrapper">
-          <article class="gamma-main-card">
-            <div class="gamma-card-header">
-              <div>
-                <span class="campaign-proto-tag" style="margin-bottom: 8px; display: inline-block;">Vuelo Oficial · TΔLE-I “Ícaro”</span>
-                <h2>Misión GAMMA-502-05</h2>
-              </div>
-              <span class="campaign-proto-tag">Recuperación Exitosa · Sin Daños</span>
-            </div>
-
-            <div class="gamma-data-grid">
-              <div class="campaign-spec-item">
-                <span>Fecha de lanzamiento</span>
-                <strong>2026-12-05</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Hora de lanzamiento</span>
-                <strong>12:07 PM</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Diseño</span>
-                <strong>PLA AERO</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Masa</span>
-                <strong>47.5 g</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Masa RPL</span>
-                <strong>47.5 g</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Altura RPL</span>
-                <strong>60.1 m</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Altura</span>
-                <strong>57 m</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Temperatura</span>
-                <strong>23 °C</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Humedad</span>
-                <strong>44.5 %</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Resultado</span>
-                <strong>Encendió y salió de la base</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Recuperación</span>
-                <strong>Recuperado completamente</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Trayectoria</span>
-                <strong>Se desvió lateralmente</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Paracaídas</span>
-                <strong>Se desplegó completamente sin quemaduras presentes</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Estabilidad</span>
-                <strong>Estable</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Descenso</span>
-                <strong>Controlado con paracaídas</strong>
-              </div>
-              <div class="campaign-spec-item">
-                <span>Aterrizaje</span>
-                <strong>Suave</strong>
-              </div>
-            </div>
-
-            <div class="gamma-obs-box">
-              <span>◈ Observaciones de Misión</span>
-              <p>
-                El cohete fue capaz de abandonar la base sin alguna complicación presente. Al momento de alcanzar su altura máxima, las corrientes de viento provocaron que el cohete tuviera una ligera desviación, cambiando su dirección de aterrizaje levemente. La recuperación fue un éxito, sin daños presentes en el altímetro, ni en el cuerpo del cohete o paracaídas, los cuales no sufrieron de quemaduras.
-              </p>
-            </div>
-          </article>
-
-          <!-- GALERÍA DE 3 RECUADROS PARA FOTOS + 2 ENLACES DE VIDEO -->
-          <div class="gamma-media-attached">
-
-            <!-- 3 RECUADROS PARA FOTOS -->
-            <div class="gamma-photos-grid-3">
-              <article class="gamma-photo-slot">
-                <div class="gamma-photo-frame">
-                  <span class="gallery-media-badge">01 · Pre-Lanzamiento</span>
-                  <img
-                    src="gamma_grupal_antes.jpg"
-                    alt="Fotografía grupal oficial antes del lanzamiento"
-                    onerror="fallbackGaleria(this, '01 · GRUPAL ANTES DEL LANZAMIENTO', 'gamma_grupal_antes.jpg')"
-                  />
-                </div>
-                <div class="gamma-photo-caption">
-                  <span>Registro 01</span>
-                  <strong>Fotografía grupal oficial antes del lanzamiento</strong>
-                </div>
-              </article>
-
-              <article class="gamma-photo-slot">
-                <div class="gamma-photo-frame">
-                  <span class="gallery-media-badge">02 · Post-Recuperación</span>
-                  <img
-                    src="gamma_grupal_despues.jpg"
-                    alt="Fotografía grupal oficial después de la recuperación"
-                    onerror="fallbackGaleria(this, '02 · GRUPAL DESPUÉS DE RECUPERACIÓN', 'gamma_grupal_despues.jpg')"
-                  />
-                </div>
-                <div class="gamma-photo-caption">
-                  <span>Registro 02</span>
-                  <strong>Fotografía grupal oficial después de la recuperación</strong>
-                </div>
-              </article>
-
-              <article class="gamma-photo-slot">
-                <div class="gamma-photo-frame">
-                  <span class="gallery-media-badge">03 · Estado Final</span>
-                  <img
-                    src="gamma_estado_final.jpg"
-                    alt="Estado final del prototipo recuperado"
-                    onerror="fallbackGaleria(this, '03 · ESTADO FINAL DEL PROTOTIPO', 'gamma_estado_final.jpg')"
-                  />
-                </div>
-                <div class="gamma-photo-caption">
-                  <span>Registro 03</span>
-                  <strong>Estado final del prototipo recuperado</strong>
-                </div>
-              </article>
-            </div>
-
-            <!-- 2 ESPACIOS PARA ENLACES A VIDEOS -->
-            <div class="gamma-videos-grid-2">
-              <article class="gamma-video-link-card">
-                <div class="gamma-video-meta">
-                  <span>Registro Audiovisual 04</span>
-                  <h3>Video del despegue en cámara lenta</h3>
-                  <p>Visualización de ignición, salida de torre y fase inicial de empuje de GAMMA-502-05.</p>
-                </div>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
-                  ▶ Ver video ↗
-                </a>
-              </article>
-
-              <article class="gamma-video-link-card">
-                <div class="gamma-video-meta">
-                  <span>Registro Audiovisual 05</span>
-                  <h3>Video del vuelo completo en cámara normal</h3>
-                  <p>Trayectoria completa desde el encendido hasta la apertura del paracaídas y aterrizaje.</p>
-                </div>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
-                  ▶ Ver video ↗
-                </a>
-              </article>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- SECCIÓN FINAL DE CAMPAÑA: RESULTADOS Y CAPACIDAD PREDICTIVA -->
-        <section class="predictive-results-section">
-          <div class="predictive-banner-top">
-            <h2>09 · Resultados y capacidad predictiva</h2>
-            <span class="campaign-proto-tag">Misión GAMMA-502-05 · Validación</span>
-          </div>
-
-          <div class="predictive-body">
-            <p class="predictive-lead">
-              Comparativa cuantitativa entre las predicciones matemáticas y la medición real registrada por el altímetro barométrico a bordo de <strong>TΔLE-I “Ícaro”</strong>.
-            </p>
-
-            <!-- TARJETAS DE APOGEO: RPL vs EXPERIMENTAL vs MATLAB -->
-            <div class="apogee-cards-grid-3">
-              <div class="apogee-stat-box">
-                <span>Apogeo Predicho · RPL</span>
-                <strong>60.1 m</strong>
-                <small>Simulación aerodinámica preliminar</small>
-              </div>
-
-              <div class="apogee-stat-box">
-                <span>Apogeo Experimental</span>
-                <strong>57 m</strong>
-                <small>Medición real vía altímetro Estes</small>
-              </div>
-
-              <div class="apogee-stat-box pending-box">
-                <span>Apogeo Predicho · MATLAB</span>
-                <strong>Pendiente</strong>
-                <small>Dato numérico aún no obtenido</small>
-              </div>
-            </div>
-
-            <!-- RECTÁNGULO DESTACADO DE ERROR PORCENTUAL RPL -->
-            <div class="error-highlight-banner">
-              <span>Error Porcentual · RPL</span>
-              <strong>5.44 %</strong>
-              <small>Cálculo: |60.1 m − 57 m| / 57 m × 100 = 5.44 %  ·  Error MATLAB: No disponible (sin predicción registrada)</small>
-            </div>
-
-            <!-- COMPARACIÓN VISUAL ENTRE PREDICCIONES Y EXPERIMENTO -->
-            <div class="visual-comparison-card">
-              <h3>Comparación Visual entre Predicciones y Experimento</h3>
-
-              <div class="comp-bar-row">
-                <div class="comp-bar-label">
-                  <span>Predicción RPL (60.1 m)</span>
-                  <strong>100 % escala ref.</strong>
-                </div>
-                <div class="comp-bar-track">
-                  <div class="comp-bar-fill rpl-bar" style="width: 100%;"></div>
-                </div>
-              </div>
-
-              <div class="comp-bar-row">
-                <div class="comp-bar-label">
-                  <span>Apogeo Experimental · Altímetro (57 m)</span>
-                  <strong>94.8 % de RPL</strong>
-                </div>
-                <div class="comp-bar-track">
-                  <div class="comp-bar-fill exp-bar" style="width: 94.84%;"></div>
-                </div>
-              </div>
-
-              <div class="comp-bar-row">
-                <div class="comp-bar-label">
-                  <span>Predicción MATLAB (Dato no obtenido aún)</span>
-                  <strong>N/D</strong>
-                </div>
-                <div class="comp-bar-track">
-                  <div class="comp-bar-fill matlab-bar" style="width: 0%;"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- DESCRIPCIÓN DEL COMPORTAMIENTO Y EXPLICACIÓN DE DISCREPANCIAS -->
-            <div class="predictive-analysis-grid">
-              <div class="analysis-text-box">
-                <span>◈ Descripción del comportamiento observado</span>
-                <p>
-                  El vehículo despegó de manera limpia y estable siguiendo una trayectoria ascendente recta durante la fase propulsada. Al aproximarse a su punto máximo de altura (<strong>57 m</strong>), las corrientes de viento provocaron una ligera desviación lateral antes de que el paracaídas se desplegara por completo sin quemaduras, logrando un descenso controlado y un aterrizaje suave sin daños en la estructura ni en el altímetro.
-                </p>
-              </div>
-
-              <div class="analysis-text-box">
-                <span>◈ Explicación breve de las discrepancias encontradas</span>
-                <p>
-                  La diferencia de <strong>3.1 m</strong> (<strong>5.44 %</strong> de error) entre el apogeo predicho por RPL (<strong>60.1 m</strong>) y la altura real medida (<strong>57 m</strong>) se atribuye principalmente a la ligera desviación lateral provocada por ráfagas de viento cerca del apogeo —que transfirió parte de la energía vertical hacia desplazamiento horizontal—, además de pérdidas reales por fricción en la torre de lanzamiento y variaciones atmosféricas locales (23 °C y 44.5 % de humedad). El valor de MATLAB permanece pendiente de ejecución.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </main>
   </div>
 
   <!-- =========================================================
@@ -5069,445 +4680,20 @@
           </div>
         </section>
 
-      </div>
-    </main>
-  </div>
-
-  <!-- =========================================================
-       VENTANA 3: CONOCE AL EQUIPO
-       ========================================================= -->
-  <div id="ventana-equipo" class="view-window">
-    <main class="subwindow-wrap">
-      <div class="container">
-
-        <div class="window-topbar">
-          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
-            ‹ Volver a Inicio
-          </button>
-          <span class="window-crumb">TRIPULACIÓN // GRUPO 502 · EQUIPO 05</span>
-        </div>
-
-        <div class="subwindow-header">
-          <span class="section-tag">Ciencia · Innovación · Trabajo en Equipo</span>
-          <h1>CONOCE AL EQUIPO</h1>
-          <p>
-            Más que roles individuales, somos una tripulación unida por la ciencia y la innovación, donde cada aporte impulsa el éxito de nuestra misión.
-          </p>
-        </div>
-
-        <div class="team-photo-showcase">
-          <div class="team-photo-frame">
-            <img
-              id="foto-grupal-img"
-              src="Foto_grupal.jpg"
-              alt="Fotografía grupal oficial del Equipo TΔLE — Grupo 502, Equipo 05"
-              onerror="probarRutaFoto(this)"
-            />
+        <!-- BANNER SIMULADOR OFICIAL RPL (AL FINAL DE ÍCARO) -->
+        <aside class="official-resource-banner">
+          <div class="official-resource-info">
+            <span>Plataforma Oficial de Simulación · Campus Sinaloa</span>
+            <p>
+              Visita el simulador oficial de Rocket Physics Lab Sinaloa:
+              <a href="https://echucuan.github.io/rpl/" target="_blank" rel="noopener noreferrer">https://echucuan.github.io/rpl/</a>
+            </p>
           </div>
-          <div class="team-photo-caption">
-            <strong>TRIPULACIÓN OFICIAL · TΔLE</strong>
-            <span>Campus Sinaloa · Grupo 502 · Equipo 05</span>
-          </div>
-        </div>
+          <a href="https://echucuan.github.io/rpl/" target="_blank" rel="noopener noreferrer" class="btn-official-link">
+            Abrir Simulador RPL ↗
+          </a>
+        </aside>
 
-        <div class="team-summary-bar">
-          <div class="team-summary-left">
-            <div class="mini-logo-tale">
-              <img src="logotipotale_2.jpg" alt="Emblema TΔLE" />
-            </div>
-            <div>
-              <strong>EQUIPO TΔLE</strong>
-              <span>Tecnológico de Monterrey · Campus Sinaloa</span>
-            </div>
-          </div>
-          <div class="team-summary-pills">
-            <span class="summary-pill">Grupo 502</span>
-            <span class="summary-pill">Equipo 05</span>
-            <span class="summary-pill">4 Integrantes</span>
-          </div>
-        </div>
-
-        <div class="members-grid">
-          <article class="member-card">
-            <div class="member-avatar">
-              <img src="jose_enrique.jpg" alt="José Enrique Castro Ávila" onerror="fallbackAvatar(this, 'JE')" />
-            </div>
-            <div>
-              <span class="member-role">Simulaciones & Pruebas</span>
-              <h3>José Enrique Castro Ávila</h3>
-              <p>Me encargo de los calculos pertinente necesarios para las simulaciones y pruebas</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="member-avatar">
-              <img src="beria_tamara.jpg" alt="Beria Tamara Ortiz León" onerror="fallbackAvatar(this, 'BT')" />
-            </div>
-            <div>
-              <span class="member-role">Formulación & Producción</span>
-              <h3>Beria Tamara Ortiz León</h3>
-              <p>Formo parte del equipo de formulacion y producción.</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="member-avatar">
-              <img src="leslie_abigail.jpg" alt="Leslie Abigail Medina Yañez" onerror="fallbackAvatar(this, 'LA')" />
-            </div>
-            <div>
-              <span class="member-role">Producción & Identidad Visual</span>
-              <h3>Leslie Abigail Medina Yañez</h3>
-              <p>Formo parte del equipo de producción del cohete e identidad visual del equipo.</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="member-avatar">
-              <img src="lilian_migleidy.jpg" alt="Lilian Migleidy Valdez Iribe" onerror="fallbackAvatar(this, 'LM')" />
-            </div>
-            <div>
-              <span class="member-role">Diseño & Producción</span>
-              <h3>Lilian Migleidy Valdez Iribe</h3>
-              <p>Me encargo del diseño y produccion del cohete.</p>
-            </div>
-          </article>
-        </div>
-
-      </div>
-    </main>
-  </div>
-
-  <!-- =========================================================
-       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (7 APARTADOS)
-       ========================================================= -->
-  <div id="ventana-galeria" class="view-window">
-    <main class="subwindow-wrap">
-      <div class="container">
-
-        <div class="window-topbar">
-          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
-            ‹ Volver a Inicio
-          </button>
-          <span class="window-crumb">BITÁCORA EXPERIMENTAL // MISIÓN GAMMA-502-05</span>
-        </div>
-
-        <div class="subwindow-header">
-          <span class="section-tag">Evidencia de Ingeniería · Campus Sinaloa</span>
-          <h1>EXPERIMENTACIÓN Y SIMULACIÓN</h1>
-          <p>
-            Documentación visual de cada fase del desarrollo de <strong>TΔLE-I “Ícaro”</strong>: prueba estática del motor, simulación preliminar, modelado CAD, manufactura aditiva, integración física y modelación matemática.
-          </p>
-        </div>
-
-        <div class="gallery-nav-pills">
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-estatica').scrollIntoView({ behavior: 'smooth' })">01 · Prueba Estática</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-rpl').scrollIntoView({ behavior: 'smooth' })">02 · Diseño RPL</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-solidworks').scrollIntoView({ behavior: 'smooth' })">03 · SolidWorks</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-impresion3d').scrollIntoView({ behavior: 'smooth' })">04 · Impresión 3D</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-ensamble').scrollIntoView({ behavior: 'smooth' })">05 · Ensamble</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-terminado').scrollIntoView({ behavior: 'smooth' })">06 · Cohete Terminado</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-matlab').scrollIntoView({ behavior: 'smooth' })">07 · MATLAB & Gráficos</button>
-        </div>
-
-        <div class="gallery-stack">
-
-          <!-- ESPACIO 01: PRUEBA ESTÁTICA -->
-          <article id="gal-estatica" class="gallery-feature-card">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">01 · Banco de Prueba Estática</span>
-              <img
-                src="prueba_estatica.jpg"
-                alt="Evidencia de prueba estática del motor de combustible sólido"
-                onerror="fallbackGaleria(this, 'PRUEBA ESTÁTICA DEL MOTOR', 'prueba_estatica.jpg')"
-              />
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 01 · Caracterización Experimental de Empuje</span>
-                <h2 class="gallery-info-title">Prueba Estática del Motor</h2>
-                <p class="gallery-info-desc">
-                  Evaluación controlada en banco de pruebas fijo del motor de combustible sólido <strong>Estes A10-3T</strong> antes del lanzamiento real, registrando su curva de empuje en función del tiempo, el tiempo de combustión activa, el consumo de masa de propelente y la activación del retardo pirotécnico de eyección.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad del ensayo estático en banco de pruebas</span>
-                  <p>
-                    Permite medir experimentalmente el impulso total (<em>I = ∫ T dt</em>) y la curva real de empuje <em>T(t)</em> del propulsor, alimentando nuestros modelos matemáticos en RPL y MATLAB con datos reales en lugar de depender únicamente de valores teóricos de catálogo.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Curva T(t)</span>
-                  <span class="gallery-tag">Motor Estes A10-3T</span>
-                  <span class="gallery-tag">Impulso Total</span>
-                </div>
-                <span class="gallery-file-hint">Archivo: prueba_estatica.jpg</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESPACIO 02: COHETE DISEÑADO EN RPL -->
-          <article id="gal-rpl" class="gallery-feature-card">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">02 · Simulación RPL</span>
-              <img
-                src="cohete_rpl.jpg"
-                alt="Diseño y simulación del cohete TΔLE-I Ícaro en RPL"
-                onerror="fallbackGaleria(this, 'DISEÑO EN RPL', 'cohete_rpl.jpg')"
-              />
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 02 · Conceptualización & Estabilidad</span>
-                <h2 class="gallery-info-title">Cohete Diseñado en RPL</h2>
-                <p class="gallery-info-desc">
-                  Modelado preliminar de la configuración aerodinámica completa de <strong>TΔLE-I “Ícaro”</strong>, definiendo las dimensiones del fuselaje, la geometría de la ojiva, la distribución de masas y la posición relativa entre el Centro de Gravedad (CG) y el Centro de Presión (CP) junto con el perfil de empuje del motor Estes A10-3T.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad del programa (RPL)</span>
-                  <p>
-                    Permite simular la trayectoria de vuelo completa antes de fabricar una sola pieza, validando el margen estático de estabilidad, la velocidad de salida de la torre de lanzamiento y una primera estimación del apogeo y tiempo de retardo óptimo para el paracaídas.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Estabilidad CG / CP</span>
-                  <span class="gallery-tag">Motor A10-3T</span>
-                  <span class="gallery-tag">Perfil de Vuelo</span>
-                </div>
-                <span class="gallery-file-hint">Archivo: cohete_rpl.jpg</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESPACIO 03: COMPONENTES DISEÑADOS EN SOLIDWORKS -->
-          <article id="gal-solidworks" class="gallery-feature-card">
-            <div class="gallery-media-side" id="media-box-solidworks">
-              <span class="gallery-media-badge" id="badge-solidworks">03 · SolidWorks · Ensamble CAD</span>
-              <img
-                id="img-solidworks"
-                src="sw_ensamble.jpg"
-                alt="Componentes diseñados en SolidWorks"
-                onerror="fallbackGaleria(this, 'SOLIDWORKS · ENSAMBLE CAD', 'sw_ensamble.jpg')"
-              />
-
-              <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ensamble.jpg', '03 · SolidWorks · Ensamble CAD', 'SOLIDWORKS · ENSAMBLE CAD', this)">Ensamble</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '03 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_alerones.jpg', '03 · SolidWorks · Alerones', 'SOLIDWORKS · ALERONES', this)">Alerones</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portamotor.jpg', '03 · SolidWorks · Portamotor', 'SOLIDWORKS · PORTAMOTOR', this)">Portamotor</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portaguia.jpg', '03 · SolidWorks · Portaguía', 'SOLIDWORKS · PORTAGUÍA', this)">Portaguía</button>
-              </div>
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 03 · Diseño Mecánico Paramétrico 3D</span>
-                <h2 class="gallery-info-title">Componentes Diseñados en SolidWorks</h2>
-                <p class="gallery-info-desc">
-                  Modelado tridimensional de alta precisión de los componentes estructurales críticos de Ícaro: ojiva con bahía ventilada para el altímetro Estes, alerones estabilizadores, portamotor con centrado axial y portaguía lateral. Puedes alternar entre los diferentes modelos en el visor izquierdo.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad del programa (SolidWorks)</span>
-                  <p>
-                    Facilita el diseño paramétrico con tolerancias milimétricas para asegurar un ajuste exacto entre piezas, permite calcular propiedades físicas reales (volumen, masa y centro de gravedad) y exporta mallas limpias en formato STL listas para manufactura aditiva.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Modelado CAD 3D</span>
-                  <span class="gallery-tag">Tolerancias de Ajuste</span>
-                  <span class="gallery-tag">Exportación STL</span>
-                </div>
-                <span class="gallery-file-hint" id="hint-solidworks">Archivo: sw_ensamble.jpg</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESPACIO 04: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D -->
-          <article id="gal-impresion3d" class="gallery-feature-card">
-            <div class="gallery-media-side">
-              <span class="gallery-media-badge">04 · Manufactura Aditiva</span>
-              <img
-                src="evidencia_impresion3d.jpg"
-                alt="Evidencia del proceso de impresión 3D en PLA-AERO"
-                onerror="fallbackGaleria(this, 'IMPRESIÓN 3D · PLA-AERO', 'evidencia_impresion3d.jpg')"
-              />
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 04 · Fabricación de Piezas Ligeras</span>
-                <h2 class="gallery-info-title">Evidencia del Proceso de Impresión 3D</h2>
-                <p class="gallery-info-desc">
-                  Registro fotográfico de la fabricación por deposición fundida (FDM) utilizando filamento espumante ligero <strong>PLA-AERO</strong>, calibrando temperatura de extrusión, porcentaje de relleno y altura de capa para producir piezas aerodinámicas resistentes con una fracción del peso del PLA convencional.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad de la manufactura 3D y software laminador (Slicer)</span>
-                  <p>
-                    El software laminador convierte los modelos CAD en instrucciones G-Code optimizadas, permitiendo controlar con precisión la densidad de relleno, el grosor de pared y los soportes para minimizar el peso muerto del cohete y maximizar la altura alcanzada.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Filamento PLA-AERO</span>
-                  <span class="gallery-tag">Reducción de Peso</span>
-                  <span class="gallery-tag">G-Code Calibrado</span>
-                </div>
-                <span class="gallery-file-hint">Archivo: evidencia_impresion3d.jpg</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESPACIO 05: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE -->
-          <article id="gal-ensamble" class="gallery-feature-card">
-            <div class="gallery-media-side" id="media-box-ensamble">
-              <span class="gallery-media-badge" id="badge-ensamble">05 · Integración & Ensamble</span>
-              <img
-                id="img-ensamble"
-                src="proceso_ensamble_1.jpg"
-                alt="Fotografías del proceso de ensamble de TΔLE-I Ícaro"
-                onerror="fallbackGaleria(this, 'PROCESO DE ENSAMBLE', 'proceso_ensamble_1.jpg')"
-              />
-
-              <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_1.jpg', '05 · Ensamble · Fuselaje y Alerones', 'ENSAMBLE · FUSELAJE', this)">Fuselaje</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_2.jpg', '05 · Ensamble · Sistema Recuperación', 'ENSAMBLE · RECUPERACIÓN', this)">Recuperación</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_3.jpg', '05 · Ensamble · Aviónica y Motor', 'ENSAMBLE · AVIÓNICA', this)">Aviónica</button>
-              </div>
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 05 · Integración Estructural y Aviónica</span>
-                <h2 class="gallery-info-title">Fotografías del Proceso de Ensamble</h2>
-                <p class="gallery-info-desc">
-                  Documentación paso a paso de la unión entre el tubo estructural de opalina ignífuga, el alineamiento simétrico de los alerones a 120°, la fijación del portamotor interno, el plegado del paracaídas octagonal y la integración del altímetro barométrico Estes dentro de la ojiva.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad de la integración y control dimensional</span>
-                  <p>
-                    Garantiza la simetría axial de las superficies estabilizadoras para evitar giros erráticos en vuelo, verifica que la ojiva se desprenda sin fricción excesiva durante la eyección y asegura que el centro de gravedad real coincida con el modelo teórico.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Alineación Simétrica</span>
-                  <span class="gallery-tag">Opalina Ignífuga</span>
-                  <span class="gallery-tag">Prueba de Eyección</span>
-                </div>
-                <span class="gallery-file-hint" id="hint-ensamble">Archivo: proceso_ensamble_1.jpg</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESPACIO 06: FOTOGRAFÍAS DEL COHETE TERMINADO -->
-          <article id="gal-terminado" class="gallery-feature-card">
-            <div class="gallery-media-side" id="media-box-terminado">
-              <span class="gallery-media-badge" id="badge-terminado">06 · Vehículo Listo para Vuelo</span>
-              <img
-                id="img-terminado"
-                src="cohete_terminado_1.jpg"
-                alt="Fotografías del cohete terminado TΔLE-I Ícaro"
-                onerror="fallbackGaleria(this, 'COHETE TERMINADO · TΔLE-I', 'cohete_terminado_1.jpg')"
-              />
-
-              <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_1.jpg', '06 · Cohete Terminado · Vista General', 'TΔLE-I · VISTA GENERAL', this)">Vista General</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_2.jpg', '06 · Cohete Terminado · Detalle Acabado', 'TΔLE-I · DETALLE', this)">Detalle Acabado</button>
-              </div>
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 06 · Inspección Final Pre-Lanzamiento</span>
-                <h2 class="gallery-info-title">Fotografías del Cohete Terminado</h2>
-                <p class="gallery-info-desc">
-                  Resultado final del vehículo aeroespacial <strong>TΔLE-I “Ícaro”</strong> tras concluir el acabado aerodinámico, la rotulación oficial del Equipo 05 (Grupo 502) y el pesaje final en báscula de precisión previo a su colocación en la plataforma de lanzamiento en Campus Sinaloa.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad de la verificación final y pesaje de vuelo</span>
-                  <p>
-                    Permite registrar la masa seca exacta del cohete terminado para alimentar por última vez los algoritmos de predicción antes del encendido, asegurando que la teoría y la configuración física real estén 100 % sincronizadas.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">TΔLE-I “Ícaro”</span>
-                  <span class="gallery-tag">Inspección Pre-Vuelo</span>
-                  <span class="gallery-tag">Misión Gamma-502-05</span>
-                </div>
-                <span class="gallery-file-hint" id="hint-terminado">Archivo: cohete_terminado_1.jpg</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESPACIO 07: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB -->
-          <article id="gal-matlab" class="gallery-feature-card">
-            <div class="gallery-media-side" id="media-box-matlab">
-              <span class="gallery-media-badge" id="badge-matlab">07 · MATLAB · Código & Script</span>
-              <img
-                id="img-matlab"
-                src="matlab_codigo.jpg"
-                alt="Captura de código y gráficos diseñados en MATLAB"
-                onerror="fallbackGaleria(this, 'MATLAB · SCRIPT DE SIMULACIÓN', 'matlab_codigo.jpg')"
-              />
-
-              <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('matlab', 'matlab_codigo.jpg', '07 · MATLAB · Código & Script', 'MATLAB · SCRIPT DE SIMULACIÓN', this)">Código MATLAB</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_altura.jpg', '07 · MATLAB · Gráfica Altura h(t)', 'MATLAB · GRÁFICA ALTURA h(t)', this)">Gráfica h(t)</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_velocidad.jpg', '07 · MATLAB · Gráfica Velocidad v(t)', 'MATLAB · GRÁFICA VELOCIDAD v(t)', this)">Gráfica v(t)</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_aceleracion.jpg', '07 · MATLAB · Gráfica Aceleración a(t)', 'MATLAB · GRÁFICA ACELERACIÓN a(t)', this)">Gráfica a(t)</button>
-              </div>
-            </div>
-
-            <div class="gallery-info-side">
-              <div>
-                <span class="gallery-info-kicker">Fase 07 · Modelación Numérica & Análisis de Datos</span>
-                <h2 class="gallery-info-title">MATLAB y Gráficos de Simulación</h2>
-                <p class="gallery-info-desc">
-                  Implementación computacional de las ecuaciones diferenciales de movimiento de <strong>TΔLE-I “Ícaro”</strong> y visualización de las curvas de altitud <em>h(t)</em>, velocidad <em>v(t)</em> y aceleración <em>a(t)</em> diseñadas en MATLAB. Usa las pestañas inferiores en la imagen para alternar entre el entorno de código y los gráficos generados.
-                </p>
-
-                <div class="software-utility-box">
-                  <span>◈ Utilidad del programa (MATLAB)</span>
-                  <p>
-                    Resuelve numéricamente las ecuaciones no lineales del vuelo (integrando el empuje variable del motor, la pérdida de masa del propelente y el arrastre aerodinámico cuadrático), generando gráficas de alta precisión para predecir el apogeo matemático y contrastarlo con los datos reales del altímetro Estes.
-                  </p>
-                </div>
-              </div>
-
-              <div class="gallery-info-footer">
-                <div class="gallery-meta-tags">
-                  <span class="gallery-tag">Ecuaciones Diferenciales</span>
-                  <span class="gallery-tag">Gráficas h(t), v(t), a(t)</span>
-                  <span class="gallery-tag">Predicción de Apogeo</span>
-                </div>
-                <span class="gallery-file-hint" id="hint-matlab">Archivo: matlab_codigo.jpg</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
       </div>
     </main>
   </div>
@@ -5528,7 +4714,7 @@
 
         <div class="subwindow-header">
           <span class="section-tag">Mecánica & Telemetría de Vuelo · Campus Sinaloa</span>
-          <h1>LA FÍSICA DEL VUELO</h1>
+          <h1>FÍSICA DEL VUELO</h1>
           <p>
             Análisis por etapas de las fuerzas aerodinámicas y gravitacionales que gobiernan la trayectoria de <strong>TΔLE-I “Ícaro”</strong> y gráficas propias de nuestro cohete.
           </p>
@@ -5717,6 +4903,828 @@
   </div>
 
   <!-- =========================================================
+       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (8 APARTADOS)
+       ========================================================= -->
+  <div id="ventana-galeria" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">BITÁCORA EXPERIMENTAL // MISIÓN GAMMA-502-05</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Evidencia de Ingeniería · Campus Sinaloa</span>
+          <h1>EXPERIMENTACIÓN Y SIMULACIÓN</h1>
+          <p>
+            Documentación visual de cada fase del desarrollo de <strong>TΔLE-I “Ícaro”</strong>: prueba estática del motor, pruebas del paracaídas, simulación preliminar, modelado CAD, manufactura aditiva, integración física y modelación matemática.
+          </p>
+        </div>
+
+        <div class="gallery-nav-pills">
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-estatica').scrollIntoView({ behavior: 'smooth' })">01 · Prueba Estática</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-paracaidas-video').scrollIntoView({ behavior: 'smooth' })">02 · Pruebas del Paracaídas</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-rpl').scrollIntoView({ behavior: 'smooth' })">03 · Diseño RPL</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-solidworks').scrollIntoView({ behavior: 'smooth' })">04 · SolidWorks</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-impresion3d').scrollIntoView({ behavior: 'smooth' })">05 · Impresión 3D</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-ensamble').scrollIntoView({ behavior: 'smooth' })">06 · Ensamble</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-terminado').scrollIntoView({ behavior: 'smooth' })">07 · Cohete Terminado</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-matlab').scrollIntoView({ behavior: 'smooth' })">08 · MATLAB & Gráficos</button>
+        </div>
+
+        <div class="gallery-stack">
+
+          <!-- ESPACIO 01: PRUEBA ESTÁTICA -->
+          <article id="gal-estatica" class="gallery-feature-card">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">01 · Banco de Prueba Estática</span>
+              <img
+                src="prueba_estatica.jpg"
+                alt="Evidencia de prueba estática del motor de combustible sólido"
+                onerror="fallbackGaleria(this, 'PRUEBA ESTÁTICA DEL MOTOR', 'prueba_estatica.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 01 · Caracterización Experimental de Empuje</span>
+                <h2 class="gallery-info-title">Prueba Estática del Motor</h2>
+                <p class="gallery-info-desc">
+                  Evaluación controlada en banco de pruebas fijo del motor de combustible sólido <strong>Estes A10-3T</strong> antes del lanzamiento real, registrando su curva de empuje en función del tiempo, el tiempo de combustión activa, el consumo de masa de propelente y la activación del retardo pirotécnico de eyección.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del ensayo estático en banco de pruebas</span>
+                  <p>
+                    Permite medir experimentalmente el impulso total (<em>I = ∫ T dt</em>) y la curva real de empuje <em>T(t)</em> del propulsor, alimentando nuestros modelos matemáticos en RPL y MATLAB con datos reales en lugar de depender únicamente de valores teóricos de catálogo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Curva T(t)</span>
+                  <span class="gallery-tag">Motor Estes A10-3T</span>
+                  <span class="gallery-tag">Impulso Total</span>
+                </div>
+                <span class="gallery-file-hint">Archivo: prueba_estatica.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 02 (NUEVO): PRUEBAS DEL PARACAÍDAS CON VIDEO EXTERNO -->
+          <article id="gal-paracaidas-video" class="gallery-feature-card">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">02 · Video Experimental</span>
+              <div class="external-video-card-slot">
+                <div class="external-video-icon-ring">▶</div>
+                <strong>PRUEBAS DEL PARACAÍDAS</strong>
+                <span>Registro en video de las pruebas de caída libre (Drop Tests), apertura de campana y medición de descenso controlado.</span>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
+                  ▶ Ver video externo ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 02 · Validación Empírica del Sistema de Recuperación</span>
+                <h2 class="gallery-info-title">Pruebas del Paracaídas</h2>
+                <p class="gallery-info-desc">
+                  Ensayos experimentales de caída controlada realizados para evaluar la apertura instantánea y la estabilidad aerodinámica del paracaídas de plástico, superando los problemas de fricción observados inicialmente con campanas de tela y determinando el coeficiente de arrastre real del sistema.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de las pruebas experimentales de caída</span>
+                  <p>
+                    Permite verificar que la campana se despliegue sin enredos ni fricción excesiva, medir experimentalmente la velocidad terminal de aterrizaje y confirmar que el altímetro Estes y la estructura de <strong>TΔLE-I “Ícaro”</strong> regresen intactos a tierra.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Drop Tests</span>
+                  <span class="gallery-tag">Campana de Plástico</span>
+                  <span class="gallery-tag">Velocidad Terminal</span>
+                </div>
+                <span class="gallery-file-hint">Formato: Enlace a video externo</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 03: COHETE DISEÑADO EN RPL -->
+          <article id="gal-rpl" class="gallery-feature-card">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">03 · Simulación RPL</span>
+              <img
+                src="cohete_rpl.jpg"
+                alt="Diseño y simulación del cohete TΔLE-I Ícaro en RPL"
+                onerror="fallbackGaleria(this, 'DISEÑO EN RPL', 'cohete_rpl.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 03 · Conceptualización & Estabilidad</span>
+                <h2 class="gallery-info-title">Cohete Diseñado en RPL</h2>
+                <p class="gallery-info-desc">
+                  Modelado preliminar de la configuración aerodinámica completa de <strong>TΔLE-I “Ícaro”</strong>, definiendo las dimensiones del fuselaje, la geometría de la ojiva, la distribución de masas y la posición relativa entre el Centro de Gravedad (CG) y el Centro de Presión (CP) junto con el perfil de empuje del motor Estes A10-3T.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del programa (RPL)</span>
+                  <p>
+                    Permite simular la trayectoria de vuelo completa antes de fabricar una sola pieza, validando el margen estático de estabilidad, la velocidad de salida de la torre de lanzamiento y una primera estimación del apogeo y tiempo de retardo óptimo para el paracaídas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Estabilidad CG / CP</span>
+                  <span class="gallery-tag">Motor A10-3T</span>
+                  <span class="gallery-tag">Perfil de Vuelo</span>
+                </div>
+                <span class="gallery-file-hint">Archivo: cohete_rpl.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 04: COMPONENTES DISEÑADOS EN SOLIDWORKS -->
+          <article id="gal-solidworks" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-solidworks">
+              <span class="gallery-media-badge" id="badge-solidworks">04 · SolidWorks · Ensamble CAD</span>
+              <img
+                id="img-solidworks"
+                src="sw_ensamble.jpg"
+                alt="Componentes diseñados en SolidWorks"
+                onerror="fallbackGaleria(this, 'SOLIDWORKS · ENSAMBLE CAD', 'sw_ensamble.jpg')"
+              />
+
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ensamble.jpg', '04 · SolidWorks · Ensamble CAD', 'SOLIDWORKS · ENSAMBLE CAD', this)">Ensamble</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '04 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_alerones.jpg', '04 · SolidWorks · Alerones', 'SOLIDWORKS · ALERONES', this)">Alerones</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portamotor.jpg', '04 · SolidWorks · Portamotor', 'SOLIDWORKS · PORTAMOTOR', this)">Portamotor</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portaguia.jpg', '04 · SolidWorks · Portaguía', 'SOLIDWORKS · PORTAGUÍA', this)">Portaguía</button>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 04 · Diseño Mecánico Paramétrico 3D</span>
+                <h2 class="gallery-info-title">Componentes Diseñados en SolidWorks</h2>
+                <p class="gallery-info-desc">
+                  Modelado tridimensional de alta precisión de los componentes estructurales críticos de Ícaro: ojiva con bahía ventilada para el altímetro Estes, alerones estabilizadores, portamotor con centrado axial y portaguía lateral. Puedes alternar entre los diferentes modelos en el visor izquierdo.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del programa (SolidWorks)</span>
+                  <p>
+                    Facilita el diseño paramétrico con tolerancias milimétricas para asegurar un ajuste exacto entre piezas, permite calcular propiedades físicas reales (volumen, masa y centro de gravedad) y exporta mallas limpias en formato STL listas para manufactura aditiva.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Modelado CAD 3D</span>
+                  <span class="gallery-tag">Tolerancias de Ajuste</span>
+                  <span class="gallery-tag">Exportación STL</span>
+                </div>
+                <span class="gallery-file-hint" id="hint-solidworks">Archivo: sw_ensamble.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 05: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D -->
+          <article id="gal-impresion3d" class="gallery-feature-card">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">05 · Manufactura Aditiva</span>
+              <img
+                src="evidencia_impresion3d.jpg"
+                alt="Evidencia del proceso de impresión 3D en PLA-AERO"
+                onerror="fallbackGaleria(this, 'IMPRESIÓN 3D · PLA-AERO', 'evidencia_impresion3d.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 05 · Fabricación de Piezas Ligeras</span>
+                <h2 class="gallery-info-title">Evidencia del Proceso de Impresión 3D</h2>
+                <p class="gallery-info-desc">
+                  Registro fotográfico de la fabricación por deposición fundida (FDM) utilizando filamento espumante ligero <strong>PLA-AERO</strong>, calibrando temperatura de extrusión, porcentaje de relleno y altura de capa para producir piezas aerodinámicas resistentes con una fracción del peso del PLA convencional.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de la manufactura 3D y software laminador (Slicer)</span>
+                  <p>
+                    El software laminador convierte los modelos CAD en instrucciones G-Code optimizadas, permitiendo controlar con precisión la densidad de relleno, el grosor de pared y los soportes para minimizar el peso muerto del cohete y maximizar la altura alcanzada.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Filamento PLA-AERO</span>
+                  <span class="gallery-tag">Reducción de Peso</span>
+                  <span class="gallery-tag">G-Code Calibrado</span>
+                </div>
+                <span class="gallery-file-hint">Archivo: evidencia_impresion3d.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 06: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE -->
+          <article id="gal-ensamble" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-ensamble">
+              <span class="gallery-media-badge" id="badge-ensamble">06 · Integración & Ensamble</span>
+              <img
+                id="img-ensamble"
+                src="proceso_ensamble_1.jpg"
+                alt="Fotografías del proceso de ensamble de TΔLE-I Ícaro"
+                onerror="fallbackGaleria(this, 'PROCESO DE ENSAMBLE', 'proceso_ensamble_1.jpg')"
+              />
+
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_1.jpg', '06 · Ensamble · Fuselaje y Alerones', 'ENSAMBLE · FUSELAJE', this)">Fuselaje</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_2.jpg', '06 · Ensamble · Sistema Recuperación', 'ENSAMBLE · RECUPERACIÓN', this)">Recuperación</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_3.jpg', '06 · Ensamble · Aviónica y Motor', 'ENSAMBLE · AVIÓNICA', this)">Aviónica</button>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 06 · Integración Estructural y Aviónica</span>
+                <h2 class="gallery-info-title">Fotografías del Proceso de Ensamble</h2>
+                <p class="gallery-info-desc">
+                  Documentación paso a paso de la unión entre el tubo estructural de opalina ignífuga, el alineamiento simétrico de los alerones a 120°, la fijación del portamotor interno, el plegado del paracaídas octagonal y la integración del altímetro barométrico Estes dentro de la ojiva.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de la integración y control dimensional</span>
+                  <p>
+                    Garantiza la simetría axial de las superficies estabilizadoras para evitar giros erráticos en vuelo, verifica que la ojiva se desprenda sin fricción excesiva durante la eyección y asegura que el centro de gravedad real coincida con el modelo teórico.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Alineación Simétrica</span>
+                  <span class="gallery-tag">Opalina Ignífuga</span>
+                  <span class="gallery-tag">Prueba de Eyección</span>
+                </div>
+                <span class="gallery-file-hint" id="hint-ensamble">Archivo: proceso_ensamble_1.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 07: FOTOGRAFÍAS DEL COHETE TERMINADO -->
+          <article id="gal-terminado" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-terminado">
+              <span class="gallery-media-badge" id="badge-terminado">07 · Vehículo Listo para Vuelo</span>
+              <img
+                id="img-terminado"
+                src="cohete_terminado_1.jpg"
+                alt="Fotografías del cohete terminado TΔLE-I Ícaro"
+                onerror="fallbackGaleria(this, 'COHETE TERMINADO · TΔLE-I', 'cohete_terminado_1.jpg')"
+              />
+
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_1.jpg', '07 · Cohete Terminado · Vista General', 'TΔLE-I · VISTA GENERAL', this)">Vista General</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_2.jpg', '07 · Cohete Terminado · Detalle Acabado', 'TΔLE-I · DETALLE', this)">Detalle Acabado</button>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 07 · Inspección Final Pre-Lanzamiento</span>
+                <h2 class="gallery-info-title">Fotografías del Cohete Terminado</h2>
+                <p class="gallery-info-desc">
+                  Resultado final del vehículo aeroespacial <strong>TΔLE-I “Ícaro”</strong> tras concluir el acabado aerodinámico, la rotulación oficial del Equipo 05 (Grupo 502) y el pesaje final en báscula de precisión previo a su colocación en la plataforma de lanzamiento en Campus Sinaloa.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad de la verificación final y pesaje de vuelo</span>
+                  <p>
+                    Permite registrar la masa seca exacta del cohete terminado para alimentar por última vez los algoritmos de predicción antes del encendido, asegurando que la teoría y la configuración física real estén 100 % sincronizadas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">TΔLE-I “Ícaro”</span>
+                  <span class="gallery-tag">Inspección Pre-Vuelo</span>
+                  <span class="gallery-tag">Misión Gamma-502-05</span>
+                </div>
+                <span class="gallery-file-hint" id="hint-terminado">Archivo: cohete_terminado_1.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 08: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB -->
+          <article id="gal-matlab" class="gallery-feature-card">
+            <div class="gallery-media-side" id="media-box-matlab">
+              <span class="gallery-media-badge" id="badge-matlab">08 · MATLAB · Código & Script</span>
+              <img
+                id="img-matlab"
+                src="matlab_codigo.jpg"
+                alt="Captura de código y gráficos diseñados en MATLAB"
+                onerror="fallbackGaleria(this, 'MATLAB · SCRIPT DE SIMULACIÓN', 'matlab_codigo.jpg')"
+              />
+
+              <div class="media-subswitcher">
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('matlab', 'matlab_codigo.jpg', '08 · MATLAB · Código & Script', 'MATLAB · SCRIPT DE SIMULACIÓN', this)">Código MATLAB</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_altura.jpg', '08 · MATLAB · Gráfica Altura h(t)', 'MATLAB · GRÁFICA ALTURA h(t)', this)">Gráfica h(t)</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_velocidad.jpg', '08 · MATLAB · Gráfica Velocidad v(t)', 'MATLAB · GRÁFICA VELOCIDAD v(t)', this)">Gráfica v(t)</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_aceleracion.jpg', '08 · MATLAB · Gráfica Aceleración a(t)', 'MATLAB · GRÁFICA ACELERACIÓN a(t)', this)">Gráfica a(t)</button>
+              </div>
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 08 · Modelación Numérica & Análisis de Datos</span>
+                <h2 class="gallery-info-title">MATLAB y Gráficos de Simulación</h2>
+                <p class="gallery-info-desc">
+                  Implementación computacional de las ecuaciones diferenciales de movimiento de <strong>TΔLE-I “Ícaro”</strong> y visualización de las curvas de altitud <em>h(t)</em>, velocidad <em>v(t)</em> y aceleración <em>a(t)</em> diseñadas en MATLAB. Usa las pestañas inferiores en la imagen para alternar entre el entorno de código y los gráficos generados.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del programa (MATLAB)</span>
+                  <p>
+                    Resuelve numéricamente las ecuaciones no lineales del vuelo (integrando el empuje variable del motor, la pérdida de masa del propelente y el arrastre aerodinámico cuadrático), generando gráficas de alta precisión para predecir el apogeo matemático y contrastarlo con los datos reales del altímetro Estes.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Ecuaciones Diferenciales</span>
+                  <span class="gallery-tag">Gráficas h(t), v(t), a(t)</span>
+                  <span class="gallery-tag">Predicción de Apogeo</span>
+                </div>
+                <span class="gallery-file-hint" id="hint-matlab">Archivo: matlab_codigo.jpg</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VENTANA 6: CAMPAÑA DE LANZAMIENTO
+       ========================================================= -->
+  <div id="ventana-campana" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">BITÁCORA DE VUELOS // CAMPAÑA 2026</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Campaña Experimental · Campus Sinaloa</span>
+          <h1>CAMPAÑA DE LANZAMIENTO</h1>
+          <p>
+            Historial de pruebas de vuelo, iteraciones estructurales y resultados oficiales de la campaña aeroespacial del Equipo 05 (Grupo 502).
+          </p>
+        </div>
+
+        <!-- CONTADOR DE ESTADO DE VENTANA -->
+        <aside class="countdown-rectangle">
+          <div class="countdown-rect-info">
+            <div class="countdown-meta">
+              <span>ESTADO DE CAMPAÑA</span>
+              <span>·</span>
+              <span>SINALOA 2026</span>
+            </div>
+
+            <div class="status-badge">
+              <span class="status-dot"></span>
+              VENTANA CERRADA
+            </div>
+
+            <p class="countdown-date">
+              Lanzamiento final: <strong>2026-12-05 · 12:07 PM</strong>
+            </p>
+
+            <p class="countdown-subnote" style="margin-bottom: 0;">
+              Misión Gamma-502-05 · Campaña completada con éxito
+            </p>
+          </div>
+
+          <div class="timer-grid">
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Días</span>
+            </div>
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Horas</span>
+            </div>
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Min</span>
+            </div>
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Seg</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- DIVISIÓN -->
+        <div class="campaign-divider"></div>
+
+        <!-- RECTÁNGULO 1: ALFA-5/TALE -->
+        <article class="campaign-prototype-card">
+          <div class="campaign-proto-info">
+            <div class="campaign-proto-header">
+              <h2>ALFA-5/TALE</h2>
+              <span class="campaign-proto-tag">Iteración 01 · Prueba Preliminar</span>
+            </div>
+
+            <div class="campaign-specs-grid">
+              <div class="campaign-spec-item">
+                <span>Fecha de lanzamiento</span>
+                <strong>2026-11-13</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Diseño</span>
+                <strong>PLA</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa declarada</span>
+                <strong>49 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Encendido y salida de base</span>
+                <strong>Encendió y salió de la base</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Recuperación</span>
+                <strong>Recuperado parcialmente</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Trayectoria observada</span>
+                <strong>Presentó giros u oscilaciones</strong>
+              </div>
+              <div class="campaign-spec-item" style="grid-column: 1 / -1;">
+                <span>Despliegue del paracaídas</span>
+                <strong>No se desplegó</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="campaign-proto-photo">
+            <span class="gallery-media-badge">ALFA-5/TALE</span>
+            <img
+              src="alfa5_tale.jpg"
+              alt="Fotografía del lanzamiento ALFA-5/TALE"
+              onerror="fallbackGaleria(this, 'FOTOGRAFÍA ALFA-5/TALE', 'alfa5_tale.jpg')"
+            />
+          </div>
+        </article>
+
+        <!-- RECTÁNGULO 2: BETA-3/TALE -->
+        <article class="campaign-prototype-card">
+          <div class="campaign-proto-info">
+            <div class="campaign-proto-header">
+              <h2>BETA-3/TALE</h2>
+              <span class="campaign-proto-tag">Iteración 02 · Optimización PLA AERO</span>
+            </div>
+
+            <div class="campaign-specs-grid">
+              <div class="campaign-spec-item">
+                <span>Fecha de lanzamiento</span>
+                <strong>2026-12-01</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Diseño</span>
+                <strong>PLA AERO</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa declarada</span>
+                <strong>36.7 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Encendido y salida de base</span>
+                <strong>Encendió y salió de la base</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Recuperación</span>
+                <strong>Recuperado completo</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Trayectoria observada</span>
+                <strong>Principalmente vertical</strong>
+              </div>
+              <div class="campaign-spec-item" style="grid-column: 1 / -1;">
+                <span>Despliegue del paracaídas</span>
+                <strong>Se desplegó parcialmente</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="campaign-proto-photo">
+            <span class="gallery-media-badge">BETA-3/TALE</span>
+            <img
+              src="beta3_tale.jpg"
+              alt="Fotografía del lanzamiento BETA-3/TALE"
+              onerror="fallbackGaleria(this, 'FOTOGRAFÍA BETA-3/TALE', 'beta3_tale.jpg')"
+            />
+          </div>
+        </article>
+
+        <!-- SECCIÓN MISIÓN GAMMA-502-05 -->
+        <section class="gamma-mission-wrapper">
+          <article class="gamma-main-card">
+            <div class="gamma-card-header">
+              <div>
+                <span class="campaign-proto-tag" style="margin-bottom: 8px; display: inline-block;">Vuelo Oficial · TΔLE-I “Ícaro”</span>
+                <h2>Misión GAMMA-502-05</h2>
+              </div>
+              <span class="campaign-proto-tag">Recuperación Exitosa · Sin Daños</span>
+            </div>
+
+            <div class="gamma-data-grid">
+              <div class="campaign-spec-item">
+                <span>Fecha de lanzamiento</span>
+                <strong>2026-12-05</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Hora de lanzamiento</span>
+                <strong>12:07 PM</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Diseño</span>
+                <strong>PLA AERO</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa</span>
+                <strong>47.5 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa RPL</span>
+                <strong>47.5 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Altura RPL</span>
+                <strong>60.1 m</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Altura</span>
+                <strong>57 m</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Temperatura</span>
+                <strong>23 °C</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Humedad</span>
+                <strong>44.5 %</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Resultado</span>
+                <strong>Encendió y salió de la base</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Recuperación</span>
+                <strong>Recuperado completamente</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Trayectoria</span>
+                <strong>Se desvió lateralmente</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Paracaídas</span>
+                <strong>Se desplegó completamente sin quemaduras presentes</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Estabilidad</span>
+                <strong>Estable</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Descenso</span>
+                <strong>Controlado con paracaídas</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Aterrizaje</span>
+                <strong>Suave</strong>
+              </div>
+            </div>
+
+            <div class="gamma-obs-box">
+              <span>◈ Observaciones de Misión</span>
+              <p>
+                El cohete fue capaz de abandonar la base sin alguna complicación presente. Al momento de alcanzar su altura máxima, las corrientes de viento provocaron que el cohete tuviera una ligera desviación, cambiando su dirección de aterrizaje levemente. La recuperación fue un éxito, sin daños presentes en el altímetro, ni en el cuerpo del cohete o paracaídas, los cuales no sufrieron de quemaduras.
+              </p>
+            </div>
+          </article>
+
+          <!-- GALERÍA DE 3 RECUADROS PARA FOTOS + 2 ENLACES DE VIDEO -->
+          <div class="gamma-media-attached">
+
+            <!-- 3 RECUADROS PARA FOTOS -->
+            <div class="gamma-photos-grid-3">
+              <article class="gamma-photo-slot">
+                <div class="gamma-photo-frame">
+                  <span class="gallery-media-badge">01 · Pre-Lanzamiento</span>
+                  <img
+                    src="gamma_grupal_antes.jpg"
+                    alt="Fotografía grupal oficial antes del lanzamiento"
+                    onerror="fallbackGaleria(this, '01 · GRUPAL ANTES DEL LANZAMIENTO', 'gamma_grupal_antes.jpg')"
+                  />
+                </div>
+                <div class="gamma-photo-caption">
+                  <span>Registro 01</span>
+                  <strong>Fotografía grupal oficial antes del lanzamiento</strong>
+                </div>
+              </article>
+
+              <article class="gamma-photo-slot">
+                <div class="gamma-photo-frame">
+                  <span class="gallery-media-badge">02 · Post-Recuperación</span>
+                  <img
+                    src="gamma_grupal_despues.jpg"
+                    alt="Fotografía grupal oficial después de la recuperación"
+                    onerror="fallbackGaleria(this, '02 · GRUPAL DESPUÉS DE RECUPERACIÓN', 'gamma_grupal_despues.jpg')"
+                  />
+                </div>
+                <div class="gamma-photo-caption">
+                  <span>Registro 02</span>
+                  <strong>Fotografía grupal oficial después de la recuperación</strong>
+                </div>
+              </article>
+
+              <article class="gamma-photo-slot">
+                <div class="gamma-photo-frame">
+                  <span class="gallery-media-badge">03 · Estado Final</span>
+                  <img
+                    src="gamma_estado_final.jpg"
+                    alt="Estado final del prototipo recuperado"
+                    onerror="fallbackGaleria(this, '03 · ESTADO FINAL DEL PROTOTIPO', 'gamma_estado_final.jpg')"
+                  />
+                </div>
+                <div class="gamma-photo-caption">
+                  <span>Registro 03</span>
+                  <strong>Estado final del prototipo recuperado</strong>
+                </div>
+              </article>
+            </div>
+
+            <!-- 2 ESPACIOS PARA ENLACES A VIDEOS -->
+            <div class="gamma-videos-grid-2">
+              <article class="gamma-video-link-card">
+                <div class="gamma-video-meta">
+                  <span>Registro Audiovisual 04</span>
+                  <h3>Video del despegue en cámara lenta</h3>
+                  <p>Visualización de ignición, salida de torre y fase inicial de empuje de GAMMA-502-05.</p>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
+                  ▶ Ver video ↗
+                </a>
+              </article>
+
+              <article class="gamma-video-link-card">
+                <div class="gamma-video-meta">
+                  <span>Registro Audiovisual 05</span>
+                  <h3>Video del vuelo completo en cámara normal</h3>
+                  <p>Trayectoria completa desde el encendido hasta la apertura del paracaídas y aterrizaje.</p>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
+                  ▶ Ver video ↗
+                </a>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- BANNER SITIO OFICIAL ROCKET TEC SINALOA 2026 (DEBAJO DE MISIÓN GAMMA-502-05) -->
+        <aside class="official-resource-banner">
+          <div class="official-resource-info">
+            <span>Portal Oficial de Competencia · Tecnológico de Monterrey</span>
+            <p>
+              Visita el sitio oficial de Rocket Tec Sinaloa 2026:
+              <a href="https://echucuan.github.io/rocketTecSinaloa2026/" target="_blank" rel="noopener noreferrer">https://echucuan.github.io/rocketTecSinaloa2026/</a>
+            </p>
+          </div>
+          <a href="https://echucuan.github.io/rocketTecSinaloa2026/" target="_blank" rel="noopener noreferrer" class="btn-official-link">
+            Ir al Sitio Oficial ↗
+          </a>
+        </aside>
+
+        <!-- SECCIÓN FINAL DE CAMPAÑA: RESULTADOS Y CAPACIDAD PREDICTIVA -->
+        <section class="predictive-results-section">
+          <div class="predictive-banner-top">
+            <h2>09 · Resultados y capacidad predictiva</h2>
+            <span class="campaign-proto-tag">Misión GAMMA-502-05 · Validación</span>
+          </div>
+
+          <div class="predictive-body">
+            <p class="predictive-lead">
+              Comparativa cuantitativa entre las predicciones matemáticas y la medición real registrada por el altímetro barométrico a bordo de <strong>TΔLE-I “Ícaro”</strong>.
+            </p>
+
+            <!-- TARJETAS DE APOGEO: RPL vs EXPERIMENTAL vs MATLAB -->
+            <div class="apogee-cards-grid-3">
+              <div class="apogee-stat-box">
+                <span>Apogeo Predicho · RPL</span>
+                <strong>60.1 m</strong>
+                <small>Simulación aerodinámica preliminar</small>
+              </div>
+
+              <div class="apogee-stat-box">
+                <span>Apogeo Experimental</span>
+                <strong>57 m</strong>
+                <small>Medición real vía altímetro Estes</small>
+              </div>
+
+              <div class="apogee-stat-box pending-box">
+                <span>Apogeo Predicho · MATLAB</span>
+                <strong>Pendiente</strong>
+                <small>Dato numérico aún no obtenido</small>
+              </div>
+            </div>
+
+            <!-- RECTÁNGULO DESTACADO DE ERROR PORCENTUAL RPL -->
+            <div class="error-highlight-banner">
+              <span>Error Porcentual · RPL</span>
+              <strong>5.44 %</strong>
+              <small>Cálculo: |60.1 m − 57 m| / 57 m × 100 = 5.44 %  ·  Error MATLAB: No disponible (sin predicción registrada)</small>
+            </div>
+
+            <!-- COMPARACIÓN VISUAL ENTRE PREDICCIONES Y EXPERIMENTO -->
+            <div class="visual-comparison-card">
+              <h3>Comparación Visual entre Predicciones y Experimento</h3>
+
+              <div class="comp-bar-row">
+                <div class="comp-bar-label">
+                  <span>Predicción RPL (60.1 m)</span>
+                  <strong>100 % escala ref.</strong>
+                </div>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill rpl-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="comp-bar-row">
+                <div class="comp-bar-label">
+                  <span>Apogeo Experimental · Altímetro (57 m)</span>
+                  <strong>94.8 % de RPL</strong>
+                </div>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill exp-bar" style="width: 94.84%;"></div>
+                </div>
+              </div>
+
+              <div class="comp-bar-row">
+                <div class="comp-bar-label">
+                  <span>Predicción MATLAB (Dato no obtenido aún)</span>
+                  <strong>N/D</strong>
+                </div>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill matlab-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DESCRIPCIÓN DEL COMPORTAMIENTO Y EXPLICACIÓN DE DISCREPANCIAS -->
+            <div class="predictive-analysis-grid">
+              <div class="analysis-text-box">
+                <span>◈ Descripción del comportamiento observado</span>
+                <p>
+                  El vehículo despegó de manera limpia y estable siguiendo una trayectoria ascendente recta durante la fase propulsada. Al aproximarse a su punto máximo de altura (<strong>57 m</strong>), las corrientes de viento provocaron una ligera desviación lateral antes de que el paracaídas se desplegara por completo sin quemaduras, logrando un descenso controlado y un aterrizaje suave sin daños en la estructura ni en el altímetro.
+                </p>
+              </div>
+
+              <div class="analysis-text-box">
+                <span>◈ Explicación breve de las discrepancias encontradas</span>
+                <p>
+                  La diferencia de <strong>3.1 m</strong> (<strong>5.44 %</strong> de error) entre el apogeo predicho por RPL (<strong>60.1 m</strong>) y la altura real medida (<strong>57 m</strong>) se atribuye principalmente a la ligera desviación lateral provocada por ráfagas de viento cerca del apogeo —que transfirió parte de la energía vertical hacia desplazamiento horizontal—, además de pérdidas reales por fricción en la torre de lanzamiento y variaciones atmosféricas locales (23 °C y 44.5 % de humedad). El valor de MATLAB permanece pendiente de ejecución.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
        VENTANA 7: APRENDIZAJES Y CONCLUSIONES
        ========================================================= -->
   <div id="ventana-aprendizajes" class="view-window">
@@ -5843,917 +5851,1002 @@
     </main>
   </div>
 
+  <!-- =========================================================
+       VENTANA 3: CONOCE AL EQUIPO
+       ========================================================= -->
+  <div id="ventana-equipo" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">TRIPULACIÓN // GRUPO 502 · EQUIPO 05</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Ciencia · Innovación · Trabajo en Equipo</span>
+          <h1>CONOCE AL EQUIPO</h1>
+          <p>
+            Más que roles individuales, somos una tripulación unida por la ciencia y la innovación, donde cada aporte impulsa el éxito de nuestra misión.
+          </p>
+        </div>
+
+        <div class="team-photo-showcase">
+          <div class="team-photo-frame">
+            <img
+              id="foto-grupal-img"
+              src="Foto_grupal.jpg"
+              alt="Fotografía grupal oficial del Equipo TΔLE — Grupo 502, Equipo 05"
+              onerror="probarRutaFoto(this)"
+            />
+          </div>
+          <div class="team-photo-caption">
+            <strong>TRIPULACIÓN OFICIAL · TΔLE ROCKET TEC</strong>
+            <span>Grupo 502 · Equipo 05 · Campus Sinaloa · 2026</span>
+          </div>
+        </div>
+
+        <div class="team-summary-bar">
+          <div class="team-summary-left">
+            <div class="mini-logo-tale">
+              <img src="logotipotale_2.jpg" alt="Logo TΔLE" />
+            </div>
+            <div>
+              <strong>EQUIPO TΔLE · ROCKET TEC</strong>
+              <span>Campus Sinaloa · Grupo 502 · Equipo 05</span>
+            </div>
+          </div>
+          <div class="team-summary-pills">
+            <span class="summary-pill">4 Integrantes</span>
+            <span class="summary-pill">Sinaloa 2026</span>
+            <span class="summary-pill">Misión Gamma-502-05</span>
+          </div>
+        </div>
+
+        <div class="members-grid">
+          <article class="member-card">
+            <div class="member-avatar">
+              <img src="Eduardo.jpg" alt="Eduardo Iván Quintero Chávez" onerror="fallbackAvatar(this, 'EQ')" />
+            </div>
+            <div>
+              <span class="member-role">Líder de Manufactura & Simulación</span>
+              <h3>Eduardo Iván Quintero Chávez</h3>
+              <p>Encargado del diseño estructural y fabricación de piezas, además de ejecutar las simulaciones aerodinámicas y trayectorias en RPL y MATLAB.</p>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">
+              <img src="Leonardo.jpg" alt="Leonardo Arámburo Salcido" onerror="fallbackAvatar(this, 'LA')" />
+            </div>
+            <div>
+              <span class="member-role">Modelado CAD & Prototipado 3D</span>
+              <h3>Leonardo Arámburo Salcido</h3>
+              <p>Encargado del modelado paramétrico en SolidWorks, impresión 3D de componentes y manufactura de las piezas del vehículo.</p>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">
+              <img src="Tomas.jpg" alt="Tomás Castro Castro" onerror="fallbackAvatar(this, 'TC')" />
+            </div>
+            <div>
+              <span class="member-role">Ensamble Estructural & Recuperación</span>
+              <h3>Tomás Castro Castro</h3>
+              <p>Encargado del armado integral del cohete, ajustes mecánicos en plataforma y fabricación del sistema de recuperación con paracaídas.</p>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <div class="member-avatar">
+              <img src="Angel.jpg" alt="Ángel Alejandro Pérez Reyes" onerror="fallbackAvatar(this, 'ÁP')" />
+            </div>
+            <div>
+              <span class="member-role">Documentación Técnica & Desarrollo Web</span>
+              <h3>Ángel Alejandro Pérez Reyes</h3>
+              <p>Encargado del desarrollo de la página web del equipo, además de la redacción de la bitácora técnica, análisis de datos y documentación del proyecto.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="container">
       <p class="footer-slogan">“Precisión en el diseño, potencia en el impulso.”</p>
-      <p>TΔLE · Rocket Tec · Grupo 502, Equipo 05 · Campus Sinaloa 2026</p>
+      <p>TΔLE · Rocket Tec · Grupo 502 · Equipo 05 · Campus Sinaloa · 2026</p>
     </div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script>
-    const variantesFoto = [
-      "foto_grupal.jpg", "Foto_grupal.JPG", "foto_grupal.JPG",
-      "Foto_grupal.png", "foto_grupal.png", "Foto_grupal.jpeg", "foto_grupal.jpeg"
+    function abrirVentana(nombre, seccionDestinoId) {
+      document.querySelectorAll('.view-window').forEach(v => v.classList.remove('active-view'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+      const ventana = document.getElementById('ventana-' + nombre);
+      const enlace = document.getElementById('nav-' + nombre);
+
+      if (ventana) ventana.classList.add('active-view');
+      if (enlace) enlace.classList.add('active');
+
+      if (nombre === 'icaro') {
+        actualizarTodoParacaidas();
+        iniciarTunelViento();
+        actualizarSimulacionAero();
+      }
+
+      if (seccionDestinoId) {
+        setTimeout(() => {
+          const destino = document.getElementById(seccionDestinoId);
+          if (destino) {
+            destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function cambiarVistaGaleria(grupo, archivo, textoBadge, tituloFallback, boton) {
+      const box = document.getElementById('media-box-' + grupo);
+      const badge = document.getElementById('badge-' + grupo);
+      const hint = document.getElementById('hint-' + grupo);
+
+      if (badge) badge.textContent = textoBadge;
+      if (hint) hint.textContent = 'Archivo: ' + archivo;
+
+      if (boton && boton.parentElement) {
+        boton.parentElement.querySelectorAll('.media-sub-btn').forEach(b => b.classList.remove('active'));
+        boton.classList.add('active');
+      }
+
+      let img = document.getElementById('img-' + grupo);
+      const placeholder = box ? box.querySelector('.gallery-placeholder-box') : null;
+
+      if (!img && box) {
+        if (placeholder) placeholder.remove();
+        img = document.createElement('img');
+        img.id = 'img-' + grupo;
+        box.insertBefore(img, box.querySelector('.media-subswitcher'));
+      }
+
+      if (img) {
+        img.alt = tituloFallback;
+        img.onerror = function() {
+          fallbackGaleria(this, tituloFallback, archivo);
+        };
+        img.src = archivo;
+      }
+    }
+
+    const PIEZAS_ICARO = {
+      ojiva: {
+        subsystem: 'AERODINÁMICA & AVIÓNICA',
+        title: 'Ojiva',
+        file: 'Subensamble · TΔLE-I “Ícaro”',
+        desc: 'Cúpula aerodinámica frontal diseñada para reducir la resistencia del aire durante el ascenso supersónico y alojar de forma segura el altímetro barométrico Estes.',
+        material: 'PLA-AERO',
+        thermal: 'Aerodinámica frontal + bahía para altímetro Estes',
+        bullets: [
+          'Perfil optimizado para minimizar el arrastre aerodinámico (drag) en el despegue.',
+          'Aloja y protege el altímetro Estes, separándose en el apogeo para liberar el paracaídas.'
+        ]
+      },
+      cuerpo: {
+        subsystem: 'ESTRUCTURA PRINCIPAL',
+        title: 'Cuerpo del cohete',
+        file: 'Subensamble · TΔLE-I “Ícaro”',
+        desc: 'Fuselaje cilíndrico principal que conecta la ojiva con la sección de propulsión, conteniendo la bahía de recuperación y resistiendo el calor de la carga de eyección.',
+        material: 'Opalina recubierta de material ignífugo',
+        thermal: 'Resistencia térmica interna a eyección pirotécnica',
+        bullets: [
+          'Fabricado con opalina tratada con recubrimiento ignífugo para soportar los gases calientes de eyección.',
+          'Mantiene la rigidez estructural con un peso mínimo para maximizar el apogeo.'
+        ]
+      },
+      portaguia: {
+        subsystem: 'INTERFAZ DE LANZAMIENTO',
+        title: 'Portaguía',
+        file: 'Subensamble · TΔLE-I “Ícaro”',
+        desc: 'Guía tubular adherida lateralmente al cuerpo del cohete que desliza sobre la varilla de lanzamiento hasta alcanzar velocidad estable de vuelo.',
+        material: 'PLA-AERO',
+        thermal: 'Deslizamiento de baja fricción en riel de lanzamiento',
+        bullets: [
+          'Alinea el vector de empuje durante los primeros metros críticos del despegue.',
+          'Impreso en PLA-AERO para evitar penalizaciones de peso lateral.'
+        ]
+      },
+      alerones: {
+        subsystem: 'CONTROL & ESTABILIDAD',
+        title: 'Alerones',
+        file: 'Subensamble · TΔLE-I “Ícaro”',
+        desc: 'Superficies estabilizadoras distribuidas simétricamente en la base del fuselaje para desplazar el centro de presión (CP) detrás del centro de gravedad (CG).',
+        material: 'PLA-AERO',
+        thermal: 'Estabilización pasiva en trayectoria vertical',
+        bullets: [
+          'Garantizan un vuelo recto y estable corrigiendo perturbaciones por ráfagas de viento.',
+          'Construidos en PLA-AERO para ofrecer rigidez aerodinámica con masa reducida.'
+        ]
+      },
+      portamotor: {
+        subsystem: 'PROPULSIÓN & ESTABILIDAD',
+        title: 'Portamotor',
+        file: 'Subensamble · TΔLE-I “Ícaro”',
+        desc: 'Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro.',
+        material: 'PLA-AERO',
+        thermal: 'Retención axial y transmisión directa de empuje',
+        bullets: [
+          'Mantiene centrado el motor Estes A10-3T sobre el eje longitudinal de Ícaro.',
+          'Transfiere el impulso de despegue hacia el cuerpo del cohete sin deformación estructural.'
+        ]
+      },
+      paracaidas: {
+        subsystem: 'SISTEMA DE RECUPERACIÓN',
+        title: 'Paracaídas',
+        file: 'Subensamble · TΔLE-I “Ícaro”',
+        desc: 'Superficie flexible de frenado aerodinámico plegada dentro del cuerpo del cohete que se despliega en el apogeo para asegurar un aterrizaje suave e intacto.',
+        material: 'Plástico',
+        thermal: 'Despliegue rápido de baja fricción y descenso controlado',
+        bullets: [
+          'Fabricado en plástico ligero para desplegarse instantáneamente sin enredos tras la separación de la ojiva.',
+          'Reduce la velocidad de descenso para proteger la estructura y recuperar los datos del altímetro Estes.'
+        ]
+      },
+      motor: {
+        subsystem: 'SISTEMA DE PROPULSIÓN',
+        title: 'Motor Estes A10-3T',
+        file: 'Propulsor Sólido · Comercial Certificado',
+        desc: 'Motor comercial de combustible sólido de alta respuesta que proporciona el impulso inicial de despegue y activa la eyección tras 3 segundos de retardo.',
+        material: 'Propelente sólido comercial (Estes A10-3T)',
+        thermal: 'Impulso total 2.50 N·s · Retardo de eyección de 3 s',
+        bullets: [
+          'Ofrece un pico de empuje inicial elevado ideal para una salida rápida y estable de la guía.',
+          'Integra carga de retardo de 3 segundos y carga pirotécnica de eyección para abrir el paracaídas.'
+        ]
+      },
+      altimetro: {
+        subsystem: 'AVIÓNICA & TELEMETRÍA',
+        title: 'Altímetro Estes',
+        file: 'Instrumentación · Sensor Barométrico',
+        desc: 'Sensor electrónico de precisión embarcado dentro de la ojiva que registra la altitud máxima (apogeo) alcanzada durante el vuelo mediante presión barométrica.',
+        material: 'Electrónica de precisión (Altímetro Estes)',
+        thermal: 'Medición digital exacta de apogeo en vuelo',
+        bullets: [
+          'Permite contrastar la altura real alcanzada por Ícaro frente a las predicciones matemáticas de RPL y MATLAB.',
+          'Cuenta con pantalla digital integrada para lectura inmediata tras la recuperación.'
+        ]
+      }
+    };
+
+    let vistaDespieceActiva = true;
+
+    const OFFSETS_EXPLODE = {
+      ojiva: 'translate(0, -14)',
+      altimetro: 'translate(0, -9)',
+      paracaidas: 'translate(0, -4)',
+      cuerpo: 'translate(0, 0)',
+      portaguia: 'translate(-4, 0)',
+      alerones: 'translate(0, 3)',
+      portamotor: 'translate(0, 9)',
+      motor: 'translate(0, 15)'
+    };
+
+    function seleccionarPieza(idPieza) {
+      const data = PIEZAS_ICARO[idPieza];
+      if (!data) return;
+
+      document.querySelectorAll('.cad-tab-btn').forEach(btn => {
+        btn.classList.toggle('active-tab', btn.dataset.part === idPieza);
+      });
+
+      document.querySelectorAll('.cad-part-group').forEach(g => {
+        g.classList.toggle('active-part', g.id === 'svg-part-' + idPieza);
+      });
+
+      document.getElementById('cad-detail-subsystem').textContent = data.subsystem;
+      document.getElementById('cad-detail-title').textContent = data.title;
+      document.getElementById('cad-detail-file').textContent = data.file;
+      document.getElementById('cad-detail-desc').textContent = data.desc;
+      document.getElementById('cad-detail-material').textContent = data.material;
+      document.getElementById('cad-detail-thermal').textContent = data.thermal;
+
+      const ul = document.getElementById('cad-detail-bullets');
+      ul.innerHTML = data.bullets.map(texto => `
+        <li>
+          <span class="cad-bullet-icon">◎</span>
+          <span>${texto}</span>
+        </li>
+      `).join('');
+    }
+
+    function toggleExplodeView() {
+      vistaDespieceActiva = !vistaDespieceActiva;
+
+      const label = document.getElementById('cad-mode-label');
+      const textBtn = document.getElementById('cad-toggle-text');
+
+      if (vistaDespieceActiva) {
+        label.textContent = 'Separación de etapas';
+        textBtn.textContent = 'Ensamblar';
+      } else {
+        label.textContent = 'Vista ensamblada';
+        textBtn.textContent = 'Despiezar';
+      }
+
+      Object.keys(OFFSETS_EXPLODE).forEach(part => {
+        const g = document.getElementById('svg-part-' + part);
+        if (g) {
+          g.setAttribute('transform', vistaDespieceActiva ? OFFSETS_EXPLODE[part] : 'translate(0, 0)');
+        }
+      });
+    }
+
+    let cdChuteActual = 0.82;
+    let simTrajectory = [];
+    let simAnimId = null;
+    let simRunning = false;
+    let simFrameIdx = 0;
+
+    function seleccionarGeometriaChute(btn) {
+      document.querySelectorAll('.sim-shape-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cdChuteActual = parseFloat(btn.dataset.cd);
+      document.getElementById('val-chute-cd').textContent = 'Cd = ' + cdChuteActual.toFixed(2);
+      actualizarTodoParacaidas();
+    }
+
+    function generarTrayectoriaParacaidas(diamCm, massG, h0, cd) {
+      const rho = 1.16;
+      const g = 9.81;
+      const dM = diamCm / 100;
+      const mKg = massG / 1000;
+      const area = Math.PI * Math.pow(dM / 2, 2);
+      const vt = Math.sqrt((2 * mKg * g) / (rho * cd * area));
+
+      const dt = 0.04;
+      let t = 0;
+      let h = h0;
+      let v = 0;
+      const pts = [{ t: 0, h: h0, v: 0, fd: 0, a: g, openFactor: 0.15 }];
+
+      while (h > 0 && t < 180) {
+        const openFactor = Math.min(1, 0.15 + 0.85 * (t / 0.65));
+        const fd = 0.5 * rho * cd * (area * openFactor) * v * v;
+        const a = g - (fd / mKg);
+        v = Math.max(0, v + a * dt);
+        h = Math.max(0, h - v * dt);
+        t += dt;
+        pts.push({ t, h, v, fd, a, openFactor });
+      }
+
+      return { pts, vt, area, totalTime: t, h0, mKg, dM, cd, rho, g };
+    }
+
+    function construirPathSVG(pts, maxT, maxY, getterY) {
+      if (!pts.length) return '';
+      return pts.map((p, idx) => {
+        const x = 42 + (p.t / maxT) * 402;
+        const y = 108 - (getterY(p) / maxY) * 92;
+        return (idx === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }).join(' ');
+    }
+
+    function actualizarTodoParacaidas() {
+      const diamInput = document.getElementById('input-chute-diam');
+      if (!diamInput) return;
+
+      const diamCm = parseFloat(diamInput.value);
+      const massG = parseFloat(document.getElementById('input-chute-mass').value);
+      const h0 = parseFloat(document.getElementById('input-chute-height').value);
+
+      document.getElementById('val-chute-diam').textContent = diamCm + ' cm';
+      document.getElementById('val-chute-mass').textContent = massG + ' g';
+      document.getElementById('val-chute-height').textContent = h0 + ' m';
+
+      const simData = generarTrayectoriaParacaidas(diamCm, massG, h0, cdChuteActual);
+      simTrajectory = simData.pts;
+
+      const areaCm2 = Math.round(simData.area * 10000);
+      const cuerdasCm = (diamCm * 1.3).toFixed(1);
+
+      document.getElementById('res-chute-vel').textContent = simData.vt.toFixed(2) + ' m/s';
+      document.getElementById('res-chute-area').textContent = areaCm2 + ' cm²';
+      document.getElementById('res-chute-lines').textContent = cuerdasCm + ' cm';
+      document.getElementById('res-chute-time').textContent = simData.totalTime.toFixed(1) + ' s';
+
+      const statusBanner = document.getElementById('res-chute-status');
+      if (simData.vt <= 4.0) {
+        statusBanner.textContent = '◎ Aterrizaje seguro: protege el altímetro Estes y la estructura de PLA-AERO.';
+        statusBanner.style.color = 'var(--rocket-gold-light)';
+      } else if (simData.vt <= 5.2) {
+        statusBanner.textContent = '△ Descenso moderado: considera aumentar ligeramente el diámetro de campana.';
+        statusBanner.style.color = '#f6d28b';
+      } else {
+        statusBanner.textContent = '⚠ Velocidad elevada: riesgo de impacto brusco en el aterrizaje.';
+        statusBanner.style.color = '#ff9c8a';
+      }
+
+      const tau = simData.vt / simData.g;
+      const analyticTime = tau * Math.acosh(Math.exp((simData.g * h0) / (simData.vt * simData.vt)));
+      const brakeDist = ((simData.vt * simData.vt) / (2 * simData.g)) * Math.log(1 / (1 - 0.95 * 0.95));
+      const reynolds = Math.round((simData.rho * simData.vt * simData.dM) / 1.81e-5);
+
+      document.getElementById('phys-tau-val').textContent = tau.toFixed(2) + ' s';
+      document.getElementById('val-time-analytic').textContent = analyticTime.toFixed(1) + ' s';
+      document.getElementById('val-time-numeric').textContent = simData.totalTime.toFixed(1) + ' s';
+      document.getElementById('val-brake-dist').textContent = brakeDist.toFixed(2) + ' m';
+      document.getElementById('val-re-terminal').textContent = 'Re ≈ ' + reynolds.toLocaleString('es-MX');
+
+      const diffTime = Math.max(0, simData.totalTime - analyticTime);
+      document.getElementById('phys-validation-note').textContent =
+        '◎ Concordancia teórica: el transitorio de apertura añade solo +' + diffTime.toFixed(1) + ' s respecto a la ecuación cerrada.';
+
+      document.getElementById('lbl-alt-100').textContent = h0 + 'm';
+      document.getElementById('lbl-alt-50').textContent = Math.round(h0 / 2) + 'm';
+      document.getElementById('axis-h-max').textContent = h0 + 'm';
+      document.getElementById('axis-t-max1').textContent = simData.totalTime.toFixed(1) + 's';
+      document.getElementById('axis-t-max2').textContent = simData.totalTime.toFixed(1) + 's';
+
+      const maxVChart = Math.max(6, Math.ceil(simData.vt * 1.35));
+      document.getElementById('axis-v-max').textContent = maxVChart.toFixed(1) + 'm/s';
+
+      const previewAlt = construirPathSVG(simTrajectory, simData.totalTime, h0, p => p.h);
+      const previewVel = construirPathSVG(simTrajectory, simData.totalTime, maxVChart, p => p.v);
+      document.getElementById('path-alt-preview').setAttribute('d', previewAlt);
+      document.getElementById('path-vel-preview').setAttribute('d', previewVel);
+
+      if (!simRunning) {
+        simFrameIdx = 0;
+        renderizarFrameParacaidas(0);
+      }
+    }
+
+    function renderizarFrameParacaidas(idx) {
+      if (!simTrajectory.length) return;
+      const safeIdx = Math.min(idx, simTrajectory.length - 1);
+      const pt = simTrajectory[safeIdx];
+      const totalT = simTrajectory[simTrajectory.length - 1].t;
+      const h0 = simTrajectory[0].h;
+      const maxVChart = parseFloat(document.getElementById('axis-v-max').textContent) || 8;
+      const massG = parseFloat(document.getElementById('input-chute-mass').value);
+      const diamCm = parseFloat(document.getElementById('input-chute-diam').value);
+      const mKg = massG / 1000;
+      const weightN = mKg * 9.81;
+
+      document.getElementById('sim-live-clock').textContent =
+        't = ' + pt.t.toFixed(1) + ' s  |  h = ' + pt.h.toFixed(1) + ' m';
+      document.getElementById('tower-alt-readout').textContent = pt.h.toFixed(1) + ' m';
+      document.getElementById('chart-alt-val').textContent = 'h = ' + pt.h.toFixed(1) + ' m';
+      document.getElementById('chart-vel-val').textContent = 'v = ' + pt.v.toFixed(2) + ' m/s';
+
+      const progressY = 1 - (pt.h / Math.max(1, h0));
+      const rigY = progressY * 226;
+      const scaleCanopy = 0.72 + ((diamCm - 18) / 32) * 0.58;
+      const openScaleX = 0.45 + 0.55 * pt.openFactor;
+
+      const rig = document.getElementById('anim-chute-rig');
+      const canopy = document.getElementById('anim-chute-canopy');
+      if (rig) rig.setAttribute('transform', 'translate(0, ' + rigY.toFixed(1) + ')');
+      if (canopy) {
+        canopy.setAttribute(
+          'transform',
+          'translate(112, 18) scale(' + (scaleCanopy * openScaleX).toFixed(2) + ', ' + scaleCanopy.toFixed(2) + ')'
+        );
+      }
+
+      const subPts = simTrajectory.slice(0, safeIdx + 1);
+      document.getElementById('path-alt-live').setAttribute('d', construirPathSVG(subPts, totalT, h0, p => p.h));
+      document.getElementById('path-vel-live').setAttribute('d', construirPathSVG(subPts, totalT, maxVChart, p => p.v));
+
+      const dotX = 42 + (pt.t / totalT) * 402;
+      const dotAltY = 108 - (pt.h / h0) * 92;
+      const dotVelY = 108 - (pt.v / maxVChart) * 92;
+
+      const dotAlt = document.getElementById('dot-alt-live');
+      const dotVel = document.getElementById('dot-vel-live');
+      dotAlt.setAttribute('cx', dotX.toFixed(1));
+      dotAlt.setAttribute('cy', dotAltY.toFixed(1));
+      dotVel.setAttribute('cx', dotX.toFixed(1));
+      dotVel.setAttribute('cy', dotVelY.toFixed(1));
+
+      const dragRatio = Math.min(1.15, pt.fd / Math.max(0.001, weightN));
+      const dragLen = dragRatio * 54;
+      const dragTopY = 82 - dragLen;
+
+      const dragLine = document.getElementById('fbd-drag-line');
+      const dragHead = document.getElementById('fbd-drag-head');
+      if (dragLine && dragHead) {
+        dragLine.setAttribute('y2', dragTopY.toFixed(1));
+        if (dragLen > 4) {
+          dragHead.setAttribute('opacity', '1');
+          dragHead.setAttribute(
+            'points',
+            `170,${(dragTopY - 6).toFixed(1)} 165,${(dragTopY + 3).toFixed(1)} 175,${(dragTopY + 3).toFixed(1)}`
+          );
+        } else {
+          dragHead.setAttribute('opacity', '0');
+        }
+      }
+
+      document.getElementById('fbd-weight-lbl').textContent = 'W = ' + weightN.toFixed(3) + ' N';
+      document.getElementById('fbd-drag-lbl').textContent = 'F_D = ' + pt.fd.toFixed(3) + ' N';
+      document.getElementById('fbd-accel-text').textContent = 'a = ' + Math.max(0, pt.a).toFixed(2) + ' m/s²';
+
+      const regimeEl = document.getElementById('fbd-regime-text');
+      if (pt.h <= 0.01) {
+        regimeEl.textContent = 'Aterrizaje (h = 0)';
+      } else if (pt.openFactor < 0.98) {
+        regimeEl.textContent = 'Inflado de campana';
+      } else if (pt.a > 0.25) {
+        regimeEl.textContent = 'Aceleración transitoria';
+      } else {
+        regimeEl.textContent = 'Velocidad terminal';
+      }
+
+      document.getElementById('phys-weight-val').textContent = weightN.toFixed(3) + ' N';
+      document.getElementById('phys-drag-val').textContent = pt.fd.toFixed(3) + ' N';
+      document.getElementById('phys-drag-bar').style.width = Math.min(100, dragRatio * 100).toFixed(1) + '%';
+
+      const ep = mKg * 9.81 * pt.h;
+      const ek = 0.5 * mKg * pt.v * pt.v;
+      const ep0 = mKg * 9.81 * h0;
+      const ediss = Math.max(0, ep0 - ep - ek);
+      const powerD = pt.fd * pt.v;
+
+      document.getElementById('phys-ep-val').textContent = ep.toFixed(2) + ' J';
+      document.getElementById('phys-ek-val').textContent = ek.toFixed(2) + ' J';
+      document.getElementById('phys-ediss-val').textContent = ediss.toFixed(2) + ' J';
+      document.getElementById('phys-power-val').textContent = powerD.toFixed(2) + ' W';
+      document.getElementById('phys-re-ratio-val').textContent = (dragRatio * 100).toFixed(1) + ' %';
+    }
+
+    function toggleSimulacionParacaidas() {
+      const btn = document.getElementById('btn-toggle-chute-sim');
+      if (simRunning) {
+        simRunning = false;
+        cancelAnimationFrame(simAnimId);
+        btn.textContent = '▶ Continuar';
+        return;
+      }
+
+      if (simFrameIdx >= simTrajectory.length - 1) {
+        simFrameIdx = 0;
+      }
+
+      simRunning = true;
+      btn.textContent = '❚❚ Pausar';
+
+      function step() {
+        if (!simRunning) return;
+        renderizarFrameParacaidas(simFrameIdx);
+        simFrameIdx += 2;
+        if (simFrameIdx < simTrajectory.length) {
+          simAnimId = requestAnimationFrame(step);
+        } else {
+          renderizarFrameParacaidas(simTrajectory.length - 1);
+          simRunning = false;
+          btn.textContent = '▶ Simular caída';
+        }
+      }
+
+      simAnimId = requestAnimationFrame(step);
+    }
+
+    function reiniciarSimulacionParacaidas() {
+      simRunning = false;
+      cancelAnimationFrame(simAnimId);
+      simFrameIdx = 0;
+      const btn = document.getElementById('btn-toggle-chute-sim');
+      if (btn) btn.textContent = '▶ Simular caída';
+      renderizarFrameParacaidas(0);
+    }
+
+    let perfilAeroActual = 'cohete';
+    let windStreamlines = [];
+    let windAnimId = null;
+
+    const PERFILES_AERO = {
+      cohete: {
+        label: 'Fuselaje Completo TΔLE-I',
+        cd0: 0.48,
+        kInduced: 0.0022,
+        clSlope: 0.085,
+        areaRef: 0.0022,
+        charLen: 0.34,
+        deflect: 26,
+        wakeSpread: 18
+      },
+      ojiva: {
+        label: 'Ojiva Parabólica (PLA-AERO)',
+        cd0: 0.24,
+        kInduced: 0.0014,
+        clSlope: 0.055,
+        areaRef: 0.0011,
+        charLen: 0.09,
+        deflect: 16,
+        wakeSpread: 8
+      },
+      aleron: {
+        label: 'Alerón Estabilizador Trapezoidal',
+        cd0: 0.14,
+        kInduced: 0.0035,
+        clSlope: 0.11,
+        areaRef: 0.0018,
+        charLen: 0.065,
+        deflect: 14,
+        wakeSpread: 10
+      },
+      paracaidas: {
+        label: 'Campana Paracaídas Desplegada',
+        cd0: 0.82,
+        kInduced: 0.0008,
+        clSlope: 0.02,
+        areaRef: 0.0804,
+        charLen: 0.32,
+        deflect: 56,
+        wakeSpread: 48
+      }
+    };
+
+    function seleccionarPerfilAero(btn) {
+      document.querySelectorAll('.aero-prof-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      perfilAeroActual = btn.dataset.prof;
+      actualizarSimulacionAero();
+    }
+
+    function actualizarSimulacionAero() {
+      const velInput = document.getElementById('input-aero-vel');
+      if (!velInput) return;
+
+      const v = parseFloat(velInput.value);
+      const aoa = parseFloat(document.getElementById('input-aero-aoa').value);
+      const prof = PERFILES_AERO[perfilAeroActual];
+      const rho = 1.16;
+
+      document.getElementById('val-aero-vel').textContent = v + ' m/s (' + Math.round(v * 3.6) + ' km/h)';
+      document.getElementById('val-aero-aoa').textContent = aoa.toFixed(1) + '°';
+      document.getElementById('aero-active-profile-lbl').textContent = prof.label;
+
+      const q = 0.5 * rho * v * v;
+      const mach = v / 343;
+      const cl = prof.clSlope * aoa;
+      const cd = prof.cd0 + prof.kInduced * aoa * aoa;
+      const dragN = q * prof.areaRef * cd;
+      const liftN = q * prof.areaRef * cl;
+      const re = (rho * v * prof.charLen) / 1.81e-5;
+
+      document.getElementById('aero-q-readout').textContent = q.toFixed(1) + ' Pa';
+      document.getElementById('aero-mach-readout').textContent = 'Mach ' + mach.toFixed(2) + ' (Subsónico)';
+      document.getElementById('res-aero-drag').textContent = dragN.toFixed(2) + ' N';
+      document.getElementById('res-aero-lift').textContent = liftN.toFixed(2) + ' N';
+      document.getElementById('res-aero-cd').textContent = cd.toFixed(2);
+      document.getElementById('res-aero-re').textContent = (re / 1e5).toFixed(1) + '×10⁵';
+
+      const banner = document.getElementById('res-aero-banner');
+      if (perfilAeroActual === 'paracaidas') {
+        banner.textContent = '◎ Máxima resistencia aerodinámica: disipación eficiente de energía cinética.';
+        banner.style.color = 'var(--rocket-gold-light)';
+      } else if (Math.abs(aoa) <= 4) {
+        banner.textContent = '◎ Flujo adherido: mínima resistencia parasitaria en ascenso vertical.';
+        banner.style.color = 'var(--rocket-gold-light)';
+      } else if (Math.abs(aoa) <= 10) {
+        banner.textContent = '△ Sustentación lateral activa: los alerones generan momento restaurador.';
+        banner.style.color = '#f6d28b';
+      } else {
+        banner.textContent = '⚠ Ángulo elevado: incremento de estela turbulenta y arrastre inducido.';
+        banner.style.color = '#ff9c8a';
+      }
+
+      const cpCm = 24.5 - Math.abs(aoa) * 0.14;
+      const cgCm = 18.4;
+      const caliber = (cpCm - cgCm) / 3.7;
+      const cpPct = (cpCm / 34) * 100;
+
+      document.getElementById('aero-cp-marker').style.left = cpPct.toFixed(1) + '%';
+      document.getElementById('aero-cp-pos-lbl').textContent = '◎ CP: ' + cpCm.toFixed(1) + ' cm';
+      document.getElementById('aero-caliber-lbl').textContent = 'Margen: +' + caliber.toFixed(2) + ' Calibres';
+
+      dibujarPolarAerodinamica(prof, aoa, cd, cl);
+    }
+
+    function dibujarPolarAerodinamica(prof, aoaActual, cdActual, clActual) {
+      const pathEl = document.getElementById('polar-curve-path');
+      const dotEl = document.getElementById('polar-live-dot');
+      if (!pathEl || !dotEl) return;
+
+      const maxCd = Math.max(1.1, prof.cd0 + prof.kInduced * 225 + 0.15);
+      const maxCl = 1.8;
+      let dStr = '';
+
+      for (let a = -15; a <= 15; a += 1) {
+        const cL = prof.clSlope * a;
+        const cD = prof.cd0 + prof.kInduced * a * a;
+        const x = 42 + (cD / maxCd) * 365;
+        const y = 70 - (cL / maxCl) * 50;
+        dStr += (a === -15 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+      }
+
+      pathEl.setAttribute('d', dStr);
+
+      const dotX = 42 + (cdActual / maxCd) * 365;
+      const dotY = 70 - (clActual / maxCl) * 50;
+      dotEl.setAttribute('cx', dotX.toFixed(1));
+      dotEl.setAttribute('cy', dotY.toFixed(1));
+
+      document.getElementById('polar-point-lbl').textContent =
+        'α = ' + aoaActual.toFixed(1) + '° · C_L = ' + clActual.toFixed(2);
+    }
+
+    function iniciarTunelViento() {
+      const canvas = document.getElementById('aero-wind-canvas');
+      if (!canvas) return;
+
+      if (!windStreamlines.length) {
+        for (let i = 0; i < 16; i++) {
+          windStreamlines.push({
+            yBase: 20 + (i / 15) * 270,
+            phase: Math.random() * Math.PI * 2,
+            speedFactor: 0.92 + Math.random() * 0.18
+          });
+        }
+      }
+
+      if (windAnimId) return;
+
+      let tick = 0;
+      function animarTunel() {
+        const ventanaIcaro = document.getElementById('ventana-icaro');
+        if (!ventanaIcaro || !ventanaIcaro.classList.contains('active-view')) {
+          windAnimId = null;
+          return;
+        }
+
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const vel = parseFloat(document.getElementById('input-aero-vel').value) || 25;
+        const aoa = parseFloat(document.getElementById('input-aero-aoa').value) || 0;
+        const prof = PERFILES_AERO[perfilAeroActual];
+
+        tick += 0.04 + (vel / 65) * 0.12;
+
+        ctx.fillStyle = '#040208';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(212, 163, 72, 0.07)';
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < W; gx += 40) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, H);
+          ctx.stroke();
+        }
+        for (let gy = 40; gy < H; gy += 40) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+          ctx.stroke();
+        }
+
+        const cx = 300;
+        const cy = H / 2;
+        const aoaRad = (aoa * Math.PI) / 180;
+
+        windStreamlines.forEach(s => {
+          ctx.beginPath();
+          const dyFromCenter = s.yBase - cy;
+          const distAbs = Math.abs(dyFromCenter);
+
+          for (let x = 0; x <= W; x += 12) {
+            const dx = x - cx;
+            let yOffset = 0;
+
+            if (dx > -130 && dx < 160) {
+              const proximity = Math.exp(-(dx * dx) / 7200) * Math.exp(-(distAbs * distAbs) / 5500);
+              const sign = dyFromCenter >= 0 ? 1 : -1;
+              yOffset += sign * prof.deflect * proximity;
+            }
+
+            if (dx > -80) {
+              const downwashFactor = Math.min(1, (dx + 80) / 260);
+              yOffset += Math.sin(aoaRad) * 65 * downwashFactor * Math.exp(-(distAbs * distAbs) / 12000);
+            }
+
+            if (dx > 50 && distAbs < prof.wakeSpread * 1.4) {
+              const wakeEnv = Math.min(1, (dx - 50) / 140) * (1 - distAbs / (prof.wakeSpread * 1.5));
+              yOffset += Math.sin(x * 0.065 - tick * 2.2 * s.speedFactor + s.phase) * (5 + prof.wakeSpread * 0.25) * wakeEnv;
+            }
+
+            const y = s.yBase + yOffset;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          const nearBody = distAbs < prof.deflect + 14;
+          ctx.strokeStyle = nearBody ? 'rgba(250, 225, 157, 0.72)' : 'rgba(212, 163, 72, 0.28)';
+          ctx.lineWidth = nearBody ? 1.7 : 1.1;
+          ctx.stroke();
+
+          const pulseX = ((tick * 48 * s.speedFactor + s.yBase * 3) % W);
+          ctx.fillStyle = '#fff7d6';
+          ctx.fillRect(pulseX, s.yBase - 1, 7, 2);
+        });
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-aoaRad);
+
+        ctx.fillStyle = 'rgba(212, 163, 72, 0.26)';
+        ctx.strokeStyle = '#fae19d';
+        ctx.lineWidth = 2;
+
+        if (perfilAeroActual === 'cohete') {
+          ctx.beginPath();
+          ctx.moveTo(-115, 0);
+          ctx.quadraticCurveTo(-80, -16, -45, -16);
+          ctx.lineTo(85, -16);
+          ctx.lineTo(85, 16);
+          ctx.lineTo(-45, 16);
+          ctx.quadraticCurveTo(-80, 16, -115, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(45, -16);
+          ctx.lineTo(88, -42);
+          ctx.lineTo(96, -42);
+          ctx.lineTo(85, -16);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(45, 16);
+          ctx.lineTo(88, 42);
+          ctx.lineTo(96, 42);
+          ctx.lineTo(85, 16);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (perfilAeroActual === 'ojiva') {
+          ctx.beginPath();
+          ctx.moveTo(-95, 0);
+          ctx.quadraticCurveTo(-25, -34, 85, -34);
+          ctx.lineTo(85, 34);
+          ctx.quadraticCurveTo(-25, 34, -95, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (perfilAeroActual === 'aleron') {
+          ctx.beginPath();
+          ctx.moveTo(-90, 0);
+          ctx.quadraticCurveTo(-40, -18, 90, 0);
+          ctx.quadraticCurveTo(-40, 18, -90, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (perfilAeroActual === 'paracaidas') {
+          ctx.beginPath();
+          ctx.path;
+          ctx.moveTo(20, -68);
+          ctx.quadraticCurveTo(-45, 0, 20, 68);
+          ctx.lineTo(28, 62);
+          ctx.quadraticCurveTo(-26, 0, 28, -62);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(250, 225, 157, 0.65)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(20, -64);
+          ctx.lineTo(115, 0);
+          ctx.moveTo(20, -24);
+          ctx.lineTo(115, 0);
+          ctx.moveTo(20, 24);
+          ctx.lineTo(115, 0);
+          ctx.moveTo(20, 64);
+          ctx.lineTo(115, 0);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        windAnimId = requestAnimationFrame(animarTunel);
+      }
+
+      windAnimId = requestAnimationFrame(animarTunel);
+    }
+
+    const RUTAS_FOTO_GRUPAL = [
+      'Foto_grupal.jpg',
+      'foto_grupal.jpg',
+      'Foto_grupal.jpeg',
+      'foto_grupal.jpeg',
+      'Foto_grupal.png',
+      'foto_grupal.png'
     ];
     let intentoFoto = 0;
 
     function probarRutaFoto(img) {
-      if (intentoFoto < variantesFoto.length) {
-        img.src = variantesFoto[intentoFoto++];
+      intentoFoto++;
+      if (intentoFoto < RUTAS_FOTO_GRUPAL.length) {
+        img.src = RUTAS_FOTO_GRUPAL[intentoFoto];
       } else {
         img.onerror = null;
+        img.parentElement.innerHTML = `
+          <div style="padding: 40px 24px; text-align: center; color: #fae19d; font-family: 'Chakra Petch', sans-serif;">
+            <p style="font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 6px;">FOTOGRAFÍA GRUPAL OFICIAL · TΔLE</p>
+            <p style="font-size: 0.78rem; color: #c2b9cf;">Coloca el archivo <strong>Foto_grupal.jpg</strong> en la misma carpeta que este archivo HTML.</p>
+          </div>
+        `;
       }
     }
 
     function fallbackAvatar(img, iniciales) {
       const contenedor = img.parentElement;
-      if (contenedor) contenedor.textContent = iniciales;
+      if (contenedor) {
+        contenedor.textContent = iniciales;
+      }
     }
 
-    function fallbackGaleria(img, tituloPlaceholder, nombreArchivo) {
+    function fallbackGaleria(img, titulo, archivo) {
       const contenedor = img.parentElement;
-      if (!contenedor) return;
-      img.style.display = "none";
-
-      let box = contenedor.querySelector(".gallery-placeholder-box");
-      if (!box) {
-        box = document.createElement("div");
-        box.className = "gallery-placeholder-box";
-        contenedor.appendChild(box);
-      }
-
-      box.style.display = "flex";
-      box.innerHTML = `
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="12" width="52" height="40" rx="6" stroke="#d4a348" stroke-width="2"/>
-          <circle cx="22" cy="26" r="5" stroke="#fae19d" stroke-width="2"/>
-          <path d="M10 46L25 33L36 42L45 34L54 46" stroke="#fae19d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <strong>${tituloPlaceholder}</strong>
-        <span>Espacio reservado para "${nombreArchivo}"</span>
-      `;
-    }
-
-    function cambiarVistaGaleria(grupo, archivo, textoBadge, textoPlaceholder, botonActivo) {
-      const contenedor = document.getElementById(`media-box-${grupo}`);
-      const img = document.getElementById(`img-${grupo}`);
-      const badge = document.getElementById(`badge-${grupo}`);
-      const hint = document.getElementById(`hint-${grupo}`);
-
-      if (!contenedor || !img) return;
-
-      contenedor.querySelectorAll(".media-sub-btn").forEach((btn) => {
-        btn.classList.remove("active");
-      });
-      if (botonActivo) botonActivo.classList.add("active");
-
-      if (badge) badge.textContent = textoBadge;
-      if (hint) hint.textContent = `Archivo: ${archivo}`;
-
-      const placeholderExistente = contenedor.querySelector(".gallery-placeholder-box");
-      if (placeholderExistente) {
-        placeholderExistente.style.display = "none";
-      }
-
-      img.style.display = "block";
-      img.onerror = function () {
-        fallbackGaleria(img, textoPlaceholder, archivo);
-      };
-      img.src = archivo;
-    }
-
-    function abrirVentana(nombre, seccionId = null) {
-      const ventanas = {
-        inicio: document.getElementById("ventana-inicio"),
-        campana: document.getElementById("ventana-campana"),
-        icaro: document.getElementById("ventana-icaro"),
-        fisica: document.getElementById("ventana-fisica"),
-        galeria: document.getElementById("ventana-galeria"),
-        aprendizajes: document.getElementById("ventana-aprendizajes"),
-        equipo: document.getElementById("ventana-equipo")
-      };
-
-      const enlaces = {
-        inicio: document.getElementById("nav-inicio"),
-        campana: document.getElementById("nav-campana"),
-        icaro: document.getElementById("nav-icaro"),
-        fisica: document.getElementById("nav-fisica"),
-        galeria: document.getElementById("nav-galeria"),
-        aprendizajes: document.getElementById("nav-aprendizajes"),
-        equipo: document.getElementById("nav-equipo")
-      };
-
-      Object.keys(ventanas).forEach((clave) => {
-        if (ventanas[clave]) ventanas[clave].classList.remove("active-view");
-        if (enlaces[clave]) enlaces[clave].classList.remove("active");
-      });
-
-      const destino = ventanas[nombre] ? nombre : "inicio";
-      ventanas[destino].classList.add("active-view");
-      if (enlaces[destino]) enlaces[destino].classList.add("active");
-
-      if (destino === "icaro") {
-        setTimeout(() => {
-          actualizarTodoParacaidas();
-          actualizarSimulacionAero();
-        }, 40);
-      }
-
-      if (seccionId) {
-        setTimeout(() => {
-          const el = document.getElementById(seccionId);
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-        }, 80);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (contenedor) {
+        const div = document.createElement('div');
+        div.className = 'gallery-placeholder-box';
+        div.innerHTML = `
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="14" width="48" height="36" rx="6" stroke="#d4a348" stroke-width="2.2"/>
+            <circle cx="23" cy="26" r="4" stroke="#fae19d" stroke-width="2"/>
+            <path d="M12 44L25 32L34 40L43 31L52 44" stroke="#fae19d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong>${titulo}</strong>
+          <span>Agrega el archivo <strong>${archivo}</strong> en esta carpeta para visualizar la imagen aquí.</span>
+        `;
+        img.replaceWith(div);
       }
     }
 
-    const piezasIcaro = {
-      ojiva: {
-        subsistema: "AERODINÁMICA & AVIÓNICA",
-        titulo: "Ojiva",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Perfil cónico-parabólico de baja resistencia al avance que rompe el flujo de aire en el ascenso y aloja de manera protegida el altímetro Estes.",
-        material: "PLA-AERO",
-        funcion: "Penetración aerodinámica y alojamiento protegido del altímetro",
-        puntos: [
-          "Minimiza el arrastre parasitario durante la fase propulsada de ascenso.",
-          "Se separa limpiamente en el apogeo para liberar el sistema de recuperación."
-        ]
-      },
-      cuerpo: {
-        subsistema: "FUSELAJE PRINCIPAL & PROTECCIÓN TÉRMICA",
-        titulo: "Cuerpo del cohete",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Estructura cilíndrica ultraligera que conecta la ojiva con la sección propulsiva, resguardando el paracaídas contra el calor de eyección.",
-        material: "Opalina ignífuga",
-        funcion: "Contención estructural y aislamiento térmico interno",
-        puntos: [
-          "Soporta las cargas axiales del lanzamiento con un peso mínimo.",
-          "Actúa como barrera resistente al fuego frente a los gases de eyección del motor."
-        ]
-      },
-      portaguia: {
-        subsistema: "GUIADO INICIAL DE LANZAMIENTO",
-        titulo: "Portaguía",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Elemento tubular lateral alineado paralelamente al eje del cohete para deslizarse sobre la varilla de la torre de lanzamiento.",
-        material: "PLA-AERO",
-        funcion: "Alineación vertical en la rampa durante el despegue",
-        puntos: [
-          "Mantiene la trayectoria recta hasta alcanzar velocidad aerodinámica estable.",
-          "Reduce la fricción de salida gracias a su acabado liso y bajo peso."
-        ]
-      },
-      alerones: {
-        subsistema: "ESTABILIDAD DE VUELO",
-        titulo: "Alerones",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Superficies aerodinámicas ubicadas en la sección posterior para desplazar el Centro de Presión (CP) detrás del Centro de Gravedad (CG).",
-        material: "PLA-AERO",
-        funcion: "Control de actitud y estabilidad direccional pasiva",
-        puntos: [
-          "Corrige desviaciones causadas por ráfagas laterales durante el ascenso.",
-          "Fabricados en PLA-AERO para conservar ligereza en la cola del cohete."
-        ]
-      },
-      portamotor: {
-        subsistema: "PROPULSIÓN & ESTABILIDAD",
-        titulo: "Portamotor",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Subestructura interna de retención y centrado axial para el motor de combustible sólido. Transmite directamente el empuje generado hacia el fuselaje de Ícaro.",
-        material: "PLA-AERO",
-        funcion: "Retención axial y transmisión directa de empuje",
-        puntos: [
-          "Mantiene centrado el motor Estes A10-3T sobre el eje longitudinal de Ícaro.",
-          "Transfiere el impulso de despegue hacia el cuerpo del cohete sin deformación estructural."
-        ]
-      },
-      paracaidas: {
-        subsistema: "SISTEMA DE RECUPERACIÓN",
-        titulo: "Paracaídas",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Campana flexible plegada dentro del cuerpo de opalina ignífuga que se despliega tras el apogeo para frenar la caída del vehículo.",
-        material: "Plástico",
-        funcion: "Desaceleración aerodinámica y aterrizaje seguro",
-        puntos: [
-          "Aumenta drásticamente el área de arrastre para reducir la velocidad terminal.",
-          "Protege la integridad física de Ícaro y del altímetro Estes al tocar tierra."
-        ]
-      },
-      motor: {
-        subsistema: "SISTEMA PROPULSIVO",
-        titulo: "Motor Estes A10-3T",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Propulsor compacto de combustible sólido con fase de empuje inicial, 3 segundos de retardo y carga de eyección superior.",
-        material: "Propelente sólido (Estes A10-3T)",
-        funcion: "Generación de empuje vertical y eyección del paracaídas",
-        puntos: [
-          "Proporciona el impulso necesario para el despegue desde la base de lanzamiento.",
-          "Activa la expulsión de la ojiva y el paracaídas al cumplirse los 3 s de retardo."
-        ]
-      },
-      altimetro: {
-        subsistema: "TELEMETRÍA & MEDICIÓN EXPERIMENTAL",
-        titulo: "Altímetro Estes",
-        archivo: "Subensamble · TΔLE-I “Ícaro”",
-        descripcion: "Sensor barométrico de precisión embarcado en Ícaro para registrar la altitud máxima alcanzada durante el vuelo.",
-        material: "Sensor electrónico barométrico",
-        funcion: "Registro experimental de altura máxima (apogeo)",
-        puntos: [
-          "Permite contrastar la altura real alcanzada contra nuestras ecuaciones predictivas.",
-          "Opera mediante orificios de ventilación estática que miden la presión atmosférica."
-        ]
-      }
-    };
+    const launchDate = new Date("2026-12-05T12:07:00-07:00").getTime();
 
-    const offsetsDespiece = {
-      ojiva: -22,
-      altimetro: -15,
-      paracaidas: -8,
-      cuerpo: 0,
-      portaguia: 0,
-      alerones: 4,
-      portamotor: 12,
-      motor: 20
-    };
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
 
-    let vistaSeparada = true;
-
-    function seleccionarPieza(clave) {
-      const data = piezasIcaro[clave];
-      if (!data) return;
-
-      document.querySelectorAll(".cad-tab-btn").forEach((btn) => {
-        btn.classList.toggle("active-tab", btn.dataset.part === clave);
-      });
-
-      document.querySelectorAll(".cad-part-group").forEach((grp) => {
-        grp.classList.remove("active-part");
-      });
-      const svgActivo = document.getElementById(`svg-part-${clave}`);
-      if (svgActivo) svgActivo.classList.add("active-part");
-
-      document.getElementById("cad-detail-subsystem").textContent = data.subsistema;
-      document.getElementById("cad-detail-title").textContent = data.titulo;
-      document.getElementById("cad-detail-file").textContent = data.archivo;
-      document.getElementById("cad-detail-desc").textContent = data.descripcion;
-      document.getElementById("cad-detail-material").textContent = data.material;
-      document.getElementById("cad-detail-thermal").textContent = data.funcion;
-
-      const lista = document.getElementById("cad-detail-bullets");
-      lista.innerHTML = data.puntos
-        .map((txt) => `<li><span class="cad-bullet-icon">◎</span><span>${txt}</span></li>`)
-        .join("");
-    }
-
-    function aplicarTransformacionCad() {
-      Object.keys(offsetsDespiece).forEach((clave) => {
-        const el = document.getElementById(`svg-part-${clave}`);
-        if (!el) return;
-        const dy = vistaSeparada ? offsetsDespiece[clave] : 0;
-        el.setAttribute("transform", `translate(0, ${dy})`);
-      });
-
-      document.getElementById("cad-mode-label").textContent = vistaSeparada
-        ? "Separación de etapas"
-        : "Vista ensamblada";
-      document.getElementById("cad-toggle-text").textContent = vistaSeparada
-        ? "Ensamblar"
-        : "Separar";
-    }
-
-    function toggleExplodeView() {
-      vistaSeparada = !vistaSeparada;
-      aplicarTransformacionCad();
-    }
-
-    /* =========================================================
-       SIMULADOR EMPÍRICO DEL PARACAÍDAS + MODELACIÓN FÍSICA
-       ========================================================= */
-    let chuteCdActual = 0.82;
-    let chuteTrajectory = [];
-    let chuteTotalTime = 16.9;
-    let chuteSimRunning = false;
-    let chuteSimElapsed = 0;
-    let chuteLastFrameTime = null;
-    let chuteAnimFrameId = null;
-
-    function seleccionarGeometriaChute(boton) {
-      document.querySelectorAll(".sim-shape-btn").forEach((b) => b.classList.remove("active"));
-      boton.classList.add("active");
-      chuteCdActual = parseFloat(boton.dataset.cd) || 0.82;
-      document.getElementById("val-chute-cd").textContent = `Cd = ${chuteCdActual.toFixed(2)}`;
-      actualizarTodoParacaidas();
-    }
-
-    function generarTrayectoriaChute(h0, massKg, areaM2, cd) {
-      const rho = 1.16;
-      const g = 9.81;
-      const dt = 0.04;
-      const tOpen = 0.65;
-      const pts = [];
-
-      let t = 0;
-      let h = h0;
-      let v = 0;
-      let a = g;
-
-      pts.push({ t: 0, h: h0, v: 0, a: g, openFactor: 0.15 });
-
-      while (h > 0 && t < 180) {
-        t += dt;
-        const openFactor = Math.min(1, 0.15 + 0.85 * (t / tOpen));
-        const aEff = areaM2 * openFactor;
-        const drag = 0.5 * rho * cd * aEff * v * v;
-        a = g - drag / massKg;
-        v = Math.max(0, v + a * dt);
-        h = Math.max(0, h - v * dt);
-        pts.push({ t, h, v, a, openFactor });
-        if (h <= 0) break;
-      }
-
-      return pts;
-    }
-
-    function construirPathSvg(puntos, maxT, maxY, yAccessor, invertY) {
-      if (!puntos.length) return "";
-      const x0 = 42, x1 = 444;
-      const yTop = 16, yBot = 108;
-
-      return puntos
-        .map((p, idx) => {
-          const x = x0 + (p.t / maxT) * (x1 - x0);
-          const ratio = Math.min(1, Math.max(0, yAccessor(p) / maxY));
-          const y = invertY
-            ? yBot - ratio * (yBot - yTop)
-            : yTop + ratio * (yBot - yTop);
-          return `${idx === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
-        })
-        .join(" ");
-    }
-
-    function actualizarModelacionFisicaInstantanea(punto, h0, massKg, vt, areaM2) {
-      const g = 9.81;
-      const weight = massKg * g;
-      const drag = Math.max(0, massKg * (g - punto.a));
-      const accel = punto.a;
-
-      const ep = massKg * g * punto.h;
-      const ek = 0.5 * massKg * punto.v * punto.v;
-      const eTotal0 = massKg * g * h0;
-      const eDiss = Math.max(0, eTotal0 - ep - ek);
-      const powerD = drag * punto.v;
-      const ratioPct = Math.min(100, (drag / weight) * 100);
-
-      document.getElementById("phys-weight-val").textContent = `${weight.toFixed(3)} N`;
-      document.getElementById("phys-drag-val").textContent = `${drag.toFixed(3)} N`;
-      document.getElementById("phys-drag-bar").style.width = `${ratioPct.toFixed(1)}%`;
-
-      document.getElementById("phys-ep-val").textContent = `${ep.toFixed(1)} J`;
-      document.getElementById("phys-ek-val").textContent = `${ek.toFixed(2)} J`;
-      document.getElementById("phys-ediss-val").textContent = `${eDiss.toFixed(1)} J`;
-      document.getElementById("phys-power-val").textContent = `${powerD.toFixed(2)} W`;
-      document.getElementById("phys-re-ratio-val").textContent = `${ratioPct.toFixed(1)} %`;
-
-      const fbdWeightLbl = document.getElementById("fbd-weight-lbl");
-      const fbdDragLbl = document.getElementById("fbd-drag-lbl");
-      const fbdDragLine = document.getElementById("fbd-drag-line");
-      const fbdDragHead = document.getElementById("fbd-drag-head");
-      const fbdAccelText = document.getElementById("fbd-accel-text");
-      const fbdRegimeText = document.getElementById("fbd-regime-text");
-
-      if (fbdWeightLbl) fbdWeightLbl.textContent = `W = ${weight.toFixed(3)} N`;
-      if (fbdDragLbl) fbdDragLbl.textContent = `F_D = ${drag.toFixed(3)} N`;
-      if (fbdAccelText) fbdAccelText.textContent = `a = ${accel.toFixed(2)} m/s²`;
-
-      if (fbdDragLine && fbdDragHead) {
-        const arrowLen = Math.min(56, (drag / weight) * 54);
-        const yTip = 82 - arrowLen;
-        fbdDragLine.setAttribute("y2", yTip.toFixed(1));
-        if (arrowLen > 4) {
-          fbdDragHead.setAttribute("opacity", "1");
-          fbdDragHead.setAttribute("points", `170,${yTip.toFixed(1)} 165,${(yTip + 8).toFixed(1)} 175,${(yTip + 8).toFixed(1)}`);
-        } else {
-          fbdDragHead.setAttribute("opacity", "0");
-        }
-      }
-
-      if (fbdRegimeText) {
-        if (punto.t === 0) {
-          fbdRegimeText.textContent = "Apogeo (v = 0)";
-        } else if (punto.h <= 0.01) {
-          fbdRegimeText.textContent = "Aterrizaje (h = 0)";
-        } else if (punto.openFactor < 1) {
-          fbdRegimeText.textContent = "Inflado de campana";
-        } else if (ratioPct >= 97) {
-          fbdRegimeText.textContent = "Velocidad terminal";
-        } else {
-          fbdRegimeText.textContent = "Aceleración transitoria";
-        }
-      }
-    }
-
-    function renderizarEstadoSimulacionChute(tiempoActual) {
-      const h0 = parseFloat(document.getElementById("input-chute-height").value) || 60;
-      const massKg = (parseFloat(document.getElementById("input-chute-mass").value) || 55) / 1000;
-      const diamM = (parseFloat(document.getElementById("input-chute-diam").value) || 32) / 100;
-      const areaM2 = Math.PI * Math.pow(diamM / 2, 2);
-      const vt = Math.sqrt((2 * massKg * 9.81) / (1.16 * chuteCdActual * areaM2));
-      const vMaxChart = Math.max(6, Math.ceil(vt * 1.25));
-
-      let idx = 0;
-      for (let i = 0; i < chuteTrajectory.length; i++) {
-        if (chuteTrajectory[i].t <= tiempoActual) {
-          idx = i;
-        } else {
-          break;
-        }
-      }
-      const pActual = chuteTrajectory[idx] || { t: 0, h: h0, v: 0, a: 9.81, openFactor: 0.15 };
-
-      document.getElementById("sim-live-clock").textContent =
-        `t = ${pActual.t.toFixed(1)} s  |  h = ${pActual.h.toFixed(1)} m`;
-      document.getElementById("tower-alt-readout").textContent = `${pActual.h.toFixed(1)} m`;
-      document.getElementById("chart-alt-val").textContent = `h = ${pActual.h.toFixed(1)} m`;
-      document.getElementById("chart-vel-val").textContent = `v = ${pActual.v.toFixed(2)} m/s`;
-
-      const progresoCaida = 1 - pActual.h / h0;
-      const yRig = progresoCaida * 244;
-      const rigEl = document.getElementById("anim-chute-rig");
-      if (rigEl) rigEl.setAttribute("transform", `translate(0, ${yRig.toFixed(1)})`);
-
-      const canopyEl = document.getElementById("anim-chute-canopy");
-      if (canopyEl) {
-        const scaleX = (0.35 + 0.65 * pActual.openFactor) * (diamM / 0.32);
-        const scaleY = 0.55 + 0.45 * pActual.openFactor;
-        canopyEl.setAttribute("transform", `translate(112, 18) scale(${scaleX.toFixed(2)}, ${scaleY.toFixed(2)})`);
-      }
-
-      const subTrayectoria = chuteTrajectory.slice(0, idx + 1);
-      document.getElementById("path-alt-live").setAttribute(
-        "d",
-        construirPathSvg(subTrayectoria, chuteTotalTime, h0, (p) => p.h, true)
-      );
-      document.getElementById("path-vel-live").setAttribute(
-        "d",
-        construirPathSvg(subTrayectoria, chuteTotalTime, vMaxChart, (p) => p.v, true)
-      );
-
-      const xDot = 42 + (pActual.t / chuteTotalTime) * (444 - 42);
-      const yDotAlt = 108 - (pActual.h / h0) * (108 - 16);
-      const yDotVel = 108 - Math.min(1, pActual.v / vMaxChart) * (108 - 16);
-
-      const dotAlt = document.getElementById("dot-alt-live");
-      const dotVel = document.getElementById("dot-vel-live");
-      if (dotAlt) {
-        dotAlt.setAttribute("cx", xDot.toFixed(1));
-        dotAlt.setAttribute("cy", yDotAlt.toFixed(1));
-      }
-      if (dotVel) {
-        dotVel.setAttribute("cx", xDot.toFixed(1));
-        dotVel.setAttribute("cy", yDotVel.toFixed(1));
-      }
-
-      actualizarModelacionFisicaInstantanea(pActual, h0, massKg, vt, areaM2);
-    }
-
-    function actualizarTodoParacaidas() {
-      const diamCm = parseFloat(document.getElementById("input-chute-diam").value) || 32;
-      const massG = parseFloat(document.getElementById("input-chute-mass").value) || 55;
-      const h0 = parseFloat(document.getElementById("input-chute-height").value) || 60;
-
-      document.getElementById("val-chute-diam").textContent = `${diamCm} cm`;
-      document.getElementById("val-chute-mass").textContent = `${massG} g`;
-      document.getElementById("val-chute-height").textContent = `${h0} m`;
-
-      const rho = 1.16;
-      const g = 9.81;
-      const diamM = diamCm / 100;
-      const massKg = massG / 1000;
-      const areaM2 = Math.PI * Math.pow(diamM / 2, 2);
-      const areaCm2 = areaM2 * 10000;
-      const vt = Math.sqrt((2 * massKg * g) / (rho * chuteCdActual * areaM2));
-      const linesCm = diamCm * 1.3;
-
-      chuteTrajectory = generarTrayectoriaChute(h0, massKg, areaM2, chuteCdActual);
-      chuteTotalTime = chuteTrajectory[chuteTrajectory.length - 1].t || 1;
-
-      document.getElementById("res-chute-vel").textContent = `${vt.toFixed(2)} m/s`;
-      document.getElementById("res-chute-area").textContent = `${Math.round(areaCm2)} cm²`;
-      document.getElementById("res-chute-lines").textContent = `${linesCm.toFixed(1)} cm`;
-      document.getElementById("res-chute-time").textContent = `${chuteTotalTime.toFixed(1)} s`;
-
-      const tau = vt / g;
-      const tAnalytic = (vt / g) * Math.acosh(Math.exp((g * h0) / (vt * vt)));
-      const brakeDist = ((vt * vt) / (2 * g)) * Math.log(1 / (1 - Math.pow(0.95, 2)));
-      const reTerminal = (rho * vt * diamM) / 1.81e-5;
-
-      document.getElementById("phys-tau-val").textContent = `${tau.toFixed(2)} s`;
-      document.getElementById("val-time-analytic").textContent = `${tAnalytic.toFixed(1)} s`;
-      document.getElementById("val-time-numeric").textContent = `${chuteTotalTime.toFixed(1)} s`;
-      document.getElementById("val-brake-dist").textContent = `${brakeDist.toFixed(2)} m`;
-      document.getElementById("val-re-terminal").textContent = `Re ≈ ${Math.round(reTerminal).toLocaleString("es-MX")}`;
-
-      const diffTime = Math.max(0, chuteTotalTime - tAnalytic);
-      document.getElementById("phys-validation-note").textContent =
-        `◎ Concordancia teórica: el transitorio de apertura añade +${diffTime.toFixed(2)} s respecto a la ecuación cerrada.`;
-
-      const banner = document.getElementById("res-chute-status");
-      if (vt <= 4.3) {
-        banner.textContent = "◎ Aterrizaje seguro: protege el altímetro Estes y la estructura de PLA-AERO.";
-        banner.style.color = "#fae19d";
-        banner.style.borderColor = "rgba(212, 163, 72, 0.5)";
-      } else if (vt <= 5.5) {
-        banner.textContent = "△ Velocidad moderada: se sugiere ampliar el diámetro para amortiguar más el aterrizaje.";
-        banner.style.color = "#ffd584";
-        banner.style.borderColor = "rgba(255, 213, 132, 0.5)";
-      } else {
-        banner.textContent = "✕ Descenso rápido: riesgo de impacto duro; aumenta el diámetro de la campana.";
-        banner.style.color = "#ff9494";
-        banner.style.borderColor = "rgba(255, 110, 110, 0.5)";
-      }
-
-      const vMaxChart = Math.max(6, Math.ceil(vt * 1.25));
-      document.getElementById("lbl-alt-100").textContent = `${h0}m`;
-      document.getElementById("lbl-alt-50").textContent = `${Math.round(h0 / 2)}m`;
-      document.getElementById("axis-h-max").textContent = `${h0}m`;
-      document.getElementById("axis-v-max").textContent = `${vMaxChart.toFixed(1)}m/s`;
-      document.getElementById("axis-t-max1").textContent = `${chuteTotalTime.toFixed(1)}s`;
-      document.getElementById("axis-t-max2").textContent = `${chuteTotalTime.toFixed(1)}s`;
-
-      document.getElementById("path-alt-preview").setAttribute(
-        "d",
-        construirPathSvg(chuteTrajectory, chuteTotalTime, h0, (p) => p.h, true)
-      );
-      document.getElementById("path-vel-preview").setAttribute(
-        "d",
-        construirPathSvg(chuteTrajectory, chuteTotalTime, vMaxChart, (p) => p.v, true)
-      );
-
-      if (!chuteSimRunning) {
-        chuteSimElapsed = 0;
-        renderizarEstadoSimulacionChute(0);
-      }
-    }
-
-    function pasoAnimacionParacaidas(timestamp) {
-      if (!chuteSimRunning) return;
-      if (!chuteLastFrameTime) chuteLastFrameTime = timestamp;
-
-      const deltaSec = (timestamp - chuteLastFrameTime) / 1000;
-      chuteLastFrameTime = timestamp;
-      const factorVelocidad = Math.max(1.5, chuteTotalTime / 6.5);
-      chuteSimElapsed += deltaSec * factorVelocidad;
-
-      if (chuteSimElapsed >= chuteTotalTime) {
-        chuteSimElapsed = chuteTotalTime;
-        renderizarEstadoSimulacionChute(chuteSimElapsed);
-        chuteSimRunning = false;
-        document.getElementById("btn-toggle-chute-sim").textContent = "↻ Repetir caída";
+      if (distance <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
         return;
       }
 
-      renderizarEstadoSimulacionChute(chuteSimElapsed);
-      chuteAnimFrameId = requestAnimationFrame(pasoAnimacionParacaidas);
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
     }
 
-    function toggleSimulacionParacaidas() {
-      const btn = document.getElementById("btn-toggle-chute-sim");
-      if (chuteSimRunning) {
-        chuteSimRunning = false;
-        if (chuteAnimFrameId) cancelAnimationFrame(chuteAnimFrameId);
-        btn.textContent = "▶ Continuar";
-        return;
-      }
-
-      if (chuteSimElapsed >= chuteTotalTime) {
-        chuteSimElapsed = 0;
-      }
-
-      chuteSimRunning = true;
-      chuteLastFrameTime = null;
-      btn.textContent = "❚❚ Pausar";
-      chuteAnimFrameId = requestAnimationFrame(pasoAnimacionParacaidas);
-    }
-
-    function reiniciarSimulacionParacaidas() {
-      chuteSimRunning = false;
-      if (chuteAnimFrameId) cancelAnimationFrame(chuteAnimFrameId);
-      chuteSimElapsed = 0;
-      chuteLastFrameTime = null;
-      document.getElementById("btn-toggle-chute-sim").textContent = "▶ Simular caída";
-      renderizarEstadoSimulacionChute(0);
-    }
-
-    /* =========================================================
-       SIMULACIÓN AERODINÁMICA (TÚNEL DE VIENTO VIRTUAL 2D)
-       ========================================================= */
-    let aeroPerfilActual = "cohete";
-    let aeroParticles = [];
-    let aeroAnimFrameId = null;
-
-    const aeroPerfilesConfig = {
-      cohete: {
-        nombre: "Fuselaje Completo TΔLE-I",
-        cd0: 0.48,
-        kInd: 0.0022,
-        clSlope: 0.085,
-        areaRef: 0.00112,
-        longRef: 0.34,
-        cpBase: 24.5
-      },
-      ojiva: {
-        nombre: "Ojiva Parabólica PLA-AERO",
-        cd0: 0.24,
-        kInd: 0.0014,
-        clSlope: 0.042,
-        areaRef: 0.00112,
-        longRef: 0.095,
-        cpBase: 23.2
-      },
-      aleron: {
-        nombre: "Alerón Estabilizador (Perfil)",
-        cd0: 0.16,
-        kInd: 0.0035,
-        clSlope: 0.105,
-        areaRef: 0.00068,
-        longRef: 0.065,
-        cpBase: 25.8
-      },
-      paracaidas: {
-        nombre: "Campana Paracaídas Abierta",
-        cd0: 0.82,
-        kInd: 0.0008,
-        clSlope: 0.015,
-        areaRef: 0.0804,
-        longRef: 0.32,
-        cpBase: 27.0
-      }
-    };
-
-    function inicializarParticulasViento() {
-      aeroParticles = [];
-      for (let i = 0; i < 64; i++) {
-        aeroParticles.push({
-          x: Math.random() * 680,
-          y: 22 + ((i * 268) / 64),
-          baseY: 22 + ((i * 268) / 64),
-          speedFactor: 0.88 + Math.random() * 0.24
-        });
-      }
-    }
-
-    function seleccionarPerfilAero(boton) {
-      document.querySelectorAll(".aero-prof-btn").forEach((b) => b.classList.remove("active"));
-      boton.classList.add("active");
-      aeroPerfilActual = boton.dataset.prof || "cohete";
-      actualizarSimulacionAero();
-    }
-
-    function actualizarSimulacionAero() {
-      const vel = parseFloat(document.getElementById("input-aero-vel").value) || 25;
-      const aoa = parseFloat(document.getElementById("input-aero-aoa").value) || 0;
-      const cfg = aeroPerfilesConfig[aeroPerfilActual];
-      const rho = 1.16;
-
-      document.getElementById("val-aero-vel").textContent = `${vel} m/s (${Math.round(vel * 3.6)} km/h)`;
-      document.getElementById("val-aero-aoa").textContent = `${aoa.toFixed(1)}°`;
-      document.getElementById("aero-active-profile-lbl").textContent = cfg.nombre;
-
-      const q = 0.5 * rho * vel * vel;
-      const mach = vel / 343;
-      const cd = cfg.cd0 + cfg.kInd * aoa * aoa;
-      const cl = cfg.clSlope * aoa;
-      const drag = q * cfg.areaRef * cd;
-      const lift = q * cfg.areaRef * cl;
-      const reynolds = (rho * vel * cfg.longRef) / 1.81e-5;
-
-      document.getElementById("aero-q-readout").textContent = `${q.toFixed(1)} Pa`;
-      document.getElementById("aero-mach-readout").textContent = `Mach ${mach.toFixed(2)} (Subsónico)`;
-
-      document.getElementById("res-aero-drag").textContent = `${drag.toFixed(2)} N`;
-      document.getElementById("res-aero-lift").textContent = `${lift.toFixed(2)} N`;
-      document.getElementById("res-aero-cd").textContent = cd.toFixed(3);
-      document.getElementById("res-aero-re").textContent = `${(reynolds / 1e5).toFixed(1)}×10⁵`;
-
-      const aeroBanner = document.getElementById("res-aero-banner");
-      if (Math.abs(aoa) <= 4) {
-        aeroBanner.textContent = "◎ Flujo adherido: mínima resistencia parasitaria y alta eficiencia direccional.";
-        aeroBanner.style.color = "#fae19d";
-      } else if (Math.abs(aoa) <= 10) {
-        aeroBanner.textContent = "△ Desviación angular moderada: los alerones generan fuerza normal restauradora.";
-        aeroBanner.style.color = "#ffd584";
-      } else {
-        aeroBanner.textContent = "⚠ Ángulo de ataque elevado: desprendimiento parcial de capa límite y aumento de estela.";
-        aeroBanner.style.color = "#ff9494";
-      }
-
-      const cgPos = 18.4;
-      const cpPos = Math.max(19.2, cfg.cpBase - Math.abs(aoa) * 0.14);
-      const diametroCohete = 3.7;
-      const margenCalibres = (cpPos - cgPos) / diametroCohete;
-
-      const cpPct = Math.min(92, Math.max(55, (cpPos / 34) * 100));
-      const cpMarker = document.getElementById("aero-cp-marker");
-      if (cpMarker) cpMarker.style.left = `${cpPct.toFixed(1)}%`;
-
-      document.getElementById("aero-cp-pos-lbl").textContent = `◎ CP: ${cpPos.toFixed(1)} cm`;
-      document.getElementById("aero-caliber-lbl").textContent = `Margen: +${margenCalibres.toFixed(2)} Calibres`;
-
-      const stabBanner = document.getElementById("aero-stability-banner");
-      if (margenCalibres >= 1.0) {
-        stabBanner.textContent = "◎ Estabilidad positiva confirmada: los alerones de PLA-AERO generan momento restaurador óptimo.";
-      } else {
-        stabBanner.textContent = "△ Margen estático reducido: requiere mayor superficie estabilizadora en cola.";
-      }
-
-      dibujarCurvaPolar(cfg, aoa, cl, cd);
-    }
-
-    function dibujarCurvaPolar(cfg, aoaActual, clActual, cdActual) {
-      const pathEl = document.getElementById("polar-curve-path");
-      const dotEl = document.getElementById("polar-live-dot");
-      const lblEl = document.getElementById("polar-point-lbl");
-      if (!pathEl || !dotEl) return;
-
-      const x0 = 42, x1 = 415;
-      const yMid = 70;
-      const maxCd = 1.45;
-      const maxCl = 1.75;
-
-      let d = "";
-      for (let a = -15; a <= 15; a += 1) {
-        const cdP = cfg.cd0 + cfg.kInd * a * a;
-        const clP = cfg.clSlope * a;
-        const px = x0 + Math.min(1, cdP / maxCd) * (x1 - x0);
-        const py = yMid - (clP / maxCl) * 50;
-        d += `${a === -15 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)} `;
-      }
-      pathEl.setAttribute("d", d.trim());
-
-      const dotX = x0 + Math.min(1, cdActual / maxCd) * (x1 - x0);
-      const dotY = yMid - (clActual / maxCl) * 50;
-      dotEl.setAttribute("cx", dotX.toFixed(1));
-      dotEl.setAttribute("cy", dotY.toFixed(1));
-      if (lblEl) lblEl.textContent = `α = ${aoaActual.toFixed(1)}° · C_L = ${clActual.toFixed(2)}`;
-    }
-
-    function dibujarTunelVientoFrame() {
-      const canvas = document.getElementById("aero-wind-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-
-      const vel = parseFloat(document.getElementById("input-aero-vel")?.value || 25);
-      const aoa = parseFloat(document.getElementById("input-aero-aoa")?.value || 0);
-      const aoaRad = (aoa * Math.PI) / 180;
-
-      ctx.fillStyle = "#040208";
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = "rgba(212, 163, 72, 0.08)";
-      ctx.lineWidth = 1;
-      for (let gx = 40; gx < w; gx += 45) {
-        ctx.beginPath();
-        ctx.moveTo(gx, 0);
-        ctx.lineTo(gx, h);
-        ctx.stroke();
-      }
-      for (let gy = 35; gy < h; gy += 35) {
-        ctx.beginPath();
-        ctx.moveTo(0, gy);
-        ctx.lineTo(w, gy);
-        ctx.stroke();
-      }
-
-      const cx = 310;
-      const cy = 155;
-      const stepX = (1.6 + vel * 0.14);
-
-      aeroParticles.forEach((p) => {
-        p.x += stepX * p.speedFactor;
-        if (p.x > w + 25) {
-          p.x = -25;
-          p.y = p.baseY;
-        }
-
-        const dx = p.x - cx;
-        const dy = p.baseY - cy;
-        let deflexionY = 0;
-        let turbulencia = 0;
-
-        const radioInfluencia = aeroPerfilActual === "paracaidas" ? 95 : 70;
-        if (dx > -130 && dx < 280 && Math.abs(dy) < radioInfluencia) {
-          const factorCercania = 1 - Math.abs(dy) / radioInfluencia;
-          const signo = dy >= 0 ? 1 : -1;
-          const amp = aeroPerfilActual === "paracaidas" ? 36 : 22;
-          deflexionY = signo * amp * factorCercania * Math.exp(-Math.pow((dx - 10) / 130, 2));
-          deflexionY += -aoa * 0.65 * Math.max(0, (dx + 90) / 240);
-
-          if (dx > 50) {
-            turbulencia = Math.sin(p.x * 0.07 + p.baseY * 0.2) * (2.5 + Math.abs(aoa) * 0.45) * factorCercania;
-          }
-        }
-
-        const yDraw = p.baseY + deflexionY + turbulencia;
-        const tailLen = 14 + vel * 0.35;
-
-        const enEstela = dx > 45 && Math.abs(dy) < radioInfluencia * 0.85;
-        ctx.strokeStyle = enEstela
-          ? "rgba(212, 163, 72, 0.42)"
-          : "rgba(250, 225, 157, 0.72)";
-        ctx.lineWidth = enEstela ? 1.3 : 1.7;
-
-        ctx.beginPath();
-        ctx.moveTo(p.x - tailLen, yDraw);
-        ctx.lineTo(p.x, yDraw);
-        ctx.stroke();
-      });
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-aoaRad);
-
-      ctx.fillStyle = "rgba(212, 163, 72, 0.28)";
-      ctx.strokeStyle = "#fae19d";
-      ctx.lineWidth = 2;
-
-      if (aeroPerfilActual === "cohete") {
-        ctx.beginPath();
-        ctx.moveTo(-110, 0);
-        ctx.quadraticCurveTo(-72, -16, -45, -16);
-        ctx.lineTo(75, -16);
-        ctx.lineTo(75, 16);
-        ctx.lineTo(-45, 16);
-        ctx.quadraticCurveTo(-72, 16, -110, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(42, -16);
-        ctx.lineTo(78, -36);
-        ctx.lineTo(86, -16);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(42, 16);
-        ctx.lineTo(78, 36);
-        ctx.lineTo(86, 16);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (aeroPerfilActual === "ojiva") {
-        ctx.beginPath();
-        ctx.moveTo(-95, 0);
-        ctx.quadraticCurveTo(-25, -34, 75, -34);
-        ctx.lineTo(75, 34);
-        ctx.quadraticCurveTo(-25, 34, -95, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (aeroPerfilActual === "aleron") {
-        ctx.beginPath();
-        ctx.moveTo(-85, 0);
-        ctx.quadraticCurveTo(-25, -20, 85, 0);
-        ctx.quadraticCurveTo(-25, 16, -85, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (aeroPerfilActual === "paracaidas") {
-        ctx.beginPath();
-        ctx.arc(20, 0, 54, -Math.PI * 0.5, Math.PI * 0.5, false);
-        ctx.stroke();
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(250, 225, 157, 0.7)";
-        ctx.lineWidth = 1.2;
-        [-46, -20, 20, 46].forEach((ly) => {
-          ctx.beginPath();
-          ctx.moveTo(20, ly);
-          ctx.lineTo(-65, 0);
-          ctx.stroke();
-        });
-        ctx.fillStyle = "#d4a348";
-        ctx.fillRect(-85, -5, 20, 10);
-      }
-
-      ctx.restore();
-
-      aeroAnimFrameId = requestAnimationFrame(dibujarTunelVientoFrame);
-    }
-
-    aplicarTransformacionCad();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    toggleExplodeView();
+    toggleExplodeView();
     actualizarTodoParacaidas();
-    inicializarParticulasViento();
     actualizarSimulacionAero();
-    dibujarTunelVientoFrame();
   </script>
+
 </body>
 </html>
