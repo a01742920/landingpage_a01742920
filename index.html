@@ -2268,7 +2268,7 @@
     }
 
     /* =========================================================
-       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (6 APARTADOS)
+       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (7 APARTADOS)
        ========================================================= */
     .gallery-nav-pills {
       display: flex;
@@ -2580,10 +2580,11 @@
 
     .quadrant-slot {
       padding: 34px 36px;
-      min-height: 230px;
+      min-height: 290px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 18px;
       background: rgba(4, 2, 8, 0.45);
       transition: background 0.3s ease;
     }
@@ -2615,30 +2616,55 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--rocket-gold);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .quadrant-slot h3 {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.24rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--text-white);
       margin-bottom: 10px;
     }
 
-    .quadrant-placeholder-area {
-      flex: 1;
-      border: 1px dashed rgba(212, 163, 72, 0.35);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: rgba(8, 5, 14, 0.65);
-      color: var(--text-muted);
+    .quadrant-phase-desc {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.93rem;
+      line-height: 1.66;
+      color: var(--text-muted);
+    }
+
+    .quadrant-forces-box {
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      border-left: 3.5px solid var(--rocket-gold);
+      border-radius: 12px;
+      padding: 15px 18px;
+      background: rgba(8, 5, 14, 0.85);
+    }
+
+    .quadrant-forces-box span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+      margin-bottom: 5px;
+    }
+
+    .quadrant-forces-box p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-white);
+      margin: 0;
+    }
+
+    .math-var {
+      font-family: 'Chakra Petch', monospace;
+      color: var(--rocket-gold-light);
+      font-weight: 700;
     }
 
     /* 4 apartados independientes para gráficas propias del cohete */
@@ -3932,7 +3958,7 @@
   </div>
 
   <!-- =========================================================
-       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN
+       VENTANA 4: EXPERIMENTACIÓN Y SIMULACIÓN (7 APARTADOS)
        ========================================================= -->
   <div id="ventana-galeria" class="view-window">
     <main class="subwindow-wrap">
@@ -3949,26 +3975,65 @@
           <span class="section-tag">Evidencia de Ingeniería · Campus Sinaloa</span>
           <h1>EXPERIMENTACIÓN Y SIMULACIÓN</h1>
           <p>
-            Documentación visual de cada fase del desarrollo de <strong>TΔLE-I “Ícaro”</strong>: simulación preliminar, modelado CAD, manufactura aditiva, integración física y modelación matemática.
+            Documentación visual de cada fase del desarrollo de <strong>TΔLE-I “Ícaro”</strong>: prueba estática del motor, simulación preliminar, modelado CAD, manufactura aditiva, integración física y modelación matemática.
           </p>
         </div>
 
-        <!-- ACCESO RÁPIDO A LOS 6 ESPACIOS -->
+        <!-- ACCESO RÁPIDO A LOS 7 ESPACIOS -->
         <div class="gallery-nav-pills">
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-rpl').scrollIntoView({ behavior: 'smooth' })">01 · Diseño RPL</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-solidworks').scrollIntoView({ behavior: 'smooth' })">02 · SolidWorks</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-impresion3d').scrollIntoView({ behavior: 'smooth' })">03 · Impresión 3D</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-ensamble').scrollIntoView({ behavior: 'smooth' })">04 · Ensamble</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-terminado').scrollIntoView({ behavior: 'smooth' })">05 · Cohete Terminado</button>
-          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-matlab').scrollIntoView({ behavior: 'smooth' })">06 · MATLAB & Gráficos</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-estatica').scrollIntoView({ behavior: 'smooth' })">01 · Prueba Estática</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-rpl').scrollIntoView({ behavior: 'smooth' })">02 · Diseño RPL</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-solidworks').scrollIntoView({ behavior: 'smooth' })">03 · SolidWorks</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-impresion3d').scrollIntoView({ behavior: 'smooth' })">04 · Impresión 3D</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-ensamble').scrollIntoView({ behavior: 'smooth' })">05 · Ensamble</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-terminado').scrollIntoView({ behavior: 'smooth' })">06 · Cohete Terminado</button>
+          <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-matlab').scrollIntoView({ behavior: 'smooth' })">07 · MATLAB & Gráficos</button>
         </div>
 
         <div class="gallery-stack">
 
-          <!-- ESPACIO 01: COHETE DISEÑADO EN RPL -->
+          <!-- ESPACIO 01: PRUEBA ESTÁTICA -->
+          <article id="gal-estatica" class="gallery-feature-card">
+            <div class="gallery-media-side">
+              <span class="gallery-media-badge">01 · Banco de Prueba Estática</span>
+              <img
+                src="prueba_estatica.jpg"
+                alt="Evidencia de prueba estática del motor de combustible sólido"
+                onerror="fallbackGaleria(this, 'PRUEBA ESTÁTICA DEL MOTOR', 'prueba_estatica.jpg')"
+              />
+            </div>
+
+            <div class="gallery-info-side">
+              <div>
+                <span class="gallery-info-kicker">Fase 01 · Caracterización Experimental de Empuje</span>
+                <h2 class="gallery-info-title">Prueba Estática del Motor</h2>
+                <p class="gallery-info-desc">
+                  Evaluación controlada en banco de pruebas fijo del motor de combustible sólido <strong>Estes A10-3T</strong> antes del lanzamiento real, registrando su curva de empuje en función del tiempo, el tiempo de combustión activa, el consumo de masa de propelente y la activación del retardo pirotécnico de eyección.
+                </p>
+
+                <div class="software-utility-box">
+                  <span>◈ Utilidad del ensayo estático en banco de pruebas</span>
+                  <p>
+                    Permite medir experimentalmente el impulso total (<em>I = ∫ T dt</em>) y la curva real de empuje <em>T(t)</em> del propulsor, alimentando nuestros modelos matemáticos en RPL y MATLAB con datos reales en lugar de depender únicamente de valores teóricos de catálogo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="gallery-info-footer">
+                <div class="gallery-meta-tags">
+                  <span class="gallery-tag">Curva T(t)</span>
+                  <span class="gallery-tag">Motor Estes A10-3T</span>
+                  <span class="gallery-tag">Impulso Total</span>
+                </div>
+                <span class="gallery-file-hint">Archivo: prueba_estatica.jpg</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESPACIO 02: COHETE DISEÑADO EN RPL -->
           <article id="gal-rpl" class="gallery-feature-card">
             <div class="gallery-media-side">
-              <span class="gallery-media-badge">01 · Simulación RPL</span>
+              <span class="gallery-media-badge">02 · Simulación RPL</span>
               <img
                 src="cohete_rpl.jpg"
                 alt="Diseño y simulación del cohete TΔLE-I Ícaro en RPL"
@@ -3978,7 +4043,7 @@
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Fase 01 · Conceptualización & Estabilidad</span>
+                <span class="gallery-info-kicker">Fase 02 · Conceptualización & Estabilidad</span>
                 <h2 class="gallery-info-title">Cohete Diseñado en RPL</h2>
                 <p class="gallery-info-desc">
                   Modelado preliminar de la configuración aerodinámica completa de <strong>TΔLE-I “Ícaro”</strong>, definiendo las dimensiones del fuselaje, la geometría de la ojiva, la distribución de masas y la posición relativa entre el Centro de Gravedad (CG) y el Centro de Presión (CP) junto con el perfil de empuje del motor Estes A10-3T.
@@ -4003,10 +4068,10 @@
             </div>
           </article>
 
-          <!-- ESPACIO 02: COMPONENTES DISEÑADOS EN SOLIDWORKS -->
+          <!-- ESPACIO 03: COMPONENTES DISEÑADOS EN SOLIDWORKS -->
           <article id="gal-solidworks" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-solidworks">
-              <span class="gallery-media-badge" id="badge-solidworks">02 · SolidWorks · Ensamble CAD</span>
+              <span class="gallery-media-badge" id="badge-solidworks">03 · SolidWorks · Ensamble CAD</span>
               <img
                 id="img-solidworks"
                 src="sw_ensamble.jpg"
@@ -4015,17 +4080,17 @@
               />
 
               <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ensamble.jpg', '02 · SolidWorks · Ensamble CAD', 'SOLIDWORKS · ENSAMBLE CAD', this)">Ensamble</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '02 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_alerones.jpg', '02 · SolidWorks · Alerones', 'SOLIDWORKS · ALERONES', this)">Alerones</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portamotor.jpg', '02 · SolidWorks · Portamotor', 'SOLIDWORKS · PORTAMOTOR', this)">Portamotor</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portaguia.jpg', '02 · SolidWorks · Portaguía', 'SOLIDWORKS · PORTAGUÍA', this)">Portaguía</button>
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ensamble.jpg', '03 · SolidWorks · Ensamble CAD', 'SOLIDWORKS · ENSAMBLE CAD', this)">Ensamble</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '03 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_alerones.jpg', '03 · SolidWorks · Alerones', 'SOLIDWORKS · ALERONES', this)">Alerones</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portamotor.jpg', '03 · SolidWorks · Portamotor', 'SOLIDWORKS · PORTAMOTOR', this)">Portamotor</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portaguia.jpg', '03 · SolidWorks · Portaguía', 'SOLIDWORKS · PORTAGUÍA', this)">Portaguía</button>
               </div>
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Fase 02 · Diseño Mecánico Paramétrico 3D</span>
+                <span class="gallery-info-kicker">Fase 03 · Diseño Mecánico Paramétrico 3D</span>
                 <h2 class="gallery-info-title">Componentes Diseñados en SolidWorks</h2>
                 <p class="gallery-info-desc">
                   Modelado tridimensional de alta precisión de los componentes estructurales críticos de Ícaro: ojiva con bahía ventilada para el altímetro Estes, alerones estabilizadores, portamotor con centrado axial y portaguía lateral. Puedes alternar entre los diferentes modelos en el visor izquierdo.
@@ -4050,10 +4115,10 @@
             </div>
           </article>
 
-          <!-- ESPACIO 03: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D -->
+          <!-- ESPACIO 04: EVIDENCIA DEL PROCESO DE IMPRESIÓN 3D -->
           <article id="gal-impresion3d" class="gallery-feature-card">
             <div class="gallery-media-side">
-              <span class="gallery-media-badge">03 · Manufactura Aditiva</span>
+              <span class="gallery-media-badge">04 · Manufactura Aditiva</span>
               <img
                 src="evidencia_impresion3d.jpg"
                 alt="Evidencia del proceso de impresión 3D en PLA-AERO"
@@ -4063,7 +4128,7 @@
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Fase 03 · Fabricación de Piezas Ligeras</span>
+                <span class="gallery-info-kicker">Fase 04 · Fabricación de Piezas Ligeras</span>
                 <h2 class="gallery-info-title">Evidencia del Proceso de Impresión 3D</h2>
                 <p class="gallery-info-desc">
                   Registro fotográfico de la fabricación por deposición fundida (FDM) utilizando filamento espumante ligero <strong>PLA-AERO</strong>, calibrando temperatura de extrusión, porcentaje de relleno y altura de capa para producir piezas aerodinámicas resistentes con una fracción del peso del PLA convencional.
@@ -4088,10 +4153,10 @@
             </div>
           </article>
 
-          <!-- ESPACIO 04: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE -->
+          <!-- ESPACIO 05: FOTOGRAFÍAS DEL PROCESO DE ENSAMBLE -->
           <article id="gal-ensamble" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-ensamble">
-              <span class="gallery-media-badge" id="badge-ensamble">04 · Integración & Ensamble</span>
+              <span class="gallery-media-badge" id="badge-ensamble">05 · Integración & Ensamble</span>
               <img
                 id="img-ensamble"
                 src="proceso_ensamble_1.jpg"
@@ -4100,15 +4165,15 @@
               />
 
               <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_1.jpg', '04 · Ensamble · Fuselaje y Alerones', 'ENSAMBLE · FUSELAJE', this)">Fuselaje</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_2.jpg', '04 · Ensamble · Sistema Recuperación', 'ENSAMBLE · RECUPERACIÓN', this)">Recuperación</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_3.jpg', '04 · Ensamble · Aviónica y Motor', 'ENSAMBLE · AVIÓNICA', this)">Aviónica</button>
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_1.jpg', '05 · Ensamble · Fuselaje y Alerones', 'ENSAMBLE · FUSELAJE', this)">Fuselaje</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_2.jpg', '05 · Ensamble · Sistema Recuperación', 'ENSAMBLE · RECUPERACIÓN', this)">Recuperación</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('ensamble', 'proceso_ensamble_3.jpg', '05 · Ensamble · Aviónica y Motor', 'ENSAMBLE · AVIÓNICA', this)">Aviónica</button>
               </div>
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Fase 04 · Integración Estructural y Aviónica</span>
+                <span class="gallery-info-kicker">Fase 05 · Integración Estructural y Aviónica</span>
                 <h2 class="gallery-info-title">Fotografías del Proceso de Ensamble</h2>
                 <p class="gallery-info-desc">
                   Documentación paso a paso de la unión entre el tubo estructural de opalina ignífuga, el alineamiento simétrico de los alerones a 120°, la fijación del portamotor interno, el plegado del paracaídas octagonal y la integración del altímetro barométrico Estes dentro de la ojiva.
@@ -4133,10 +4198,10 @@
             </div>
           </article>
 
-          <!-- ESPACIO 05: FOTOGRAFÍAS DEL COHETE TERMINADO -->
+          <!-- ESPACIO 06: FOTOGRAFÍAS DEL COHETE TERMINADO -->
           <article id="gal-terminado" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-terminado">
-              <span class="gallery-media-badge" id="badge-terminado">05 · Vehículo Listo para Vuelo</span>
+              <span class="gallery-media-badge" id="badge-terminado">06 · Vehículo Listo para Vuelo</span>
               <img
                 id="img-terminado"
                 src="cohete_terminado_1.jpg"
@@ -4145,14 +4210,14 @@
               />
 
               <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_1.jpg', '05 · Cohete Terminado · Vista General', 'TΔLE-I · VISTA GENERAL', this)">Vista General</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_2.jpg', '05 · Cohete Terminado · Detalle Acabado', 'TΔLE-I · DETALLE', this)">Detalle Acabado</button>
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_1.jpg', '06 · Cohete Terminado · Vista General', 'TΔLE-I · VISTA GENERAL', this)">Vista General</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('terminado', 'cohete_terminado_2.jpg', '06 · Cohete Terminado · Detalle Acabado', 'TΔLE-I · DETALLE', this)">Detalle Acabado</button>
               </div>
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Fase 05 · Inspección Final Pre-Lanzamiento</span>
+                <span class="gallery-info-kicker">Fase 06 · Inspección Final Pre-Lanzamiento</span>
                 <h2 class="gallery-info-title">Fotografías del Cohete Terminado</h2>
                 <p class="gallery-info-desc">
                   Resultado final del vehículo aeroespacial <strong>TΔLE-I “Ícaro”</strong> tras concluir el acabado aerodinámico, la rotulación oficial del Equipo 05 (Grupo 502) y el pesaje final en báscula de precisión previo a su colocación en la plataforma de lanzamiento en Campus Sinaloa.
@@ -4177,10 +4242,10 @@
             </div>
           </article>
 
-          <!-- ESPACIO 06: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB -->
+          <!-- ESPACIO 07: FOTOGRAFÍA DE MATLAB + GRÁFICOS DISEÑADOS POR MATLAB -->
           <article id="gal-matlab" class="gallery-feature-card">
             <div class="gallery-media-side" id="media-box-matlab">
-              <span class="gallery-media-badge" id="badge-matlab">06 · MATLAB · Código & Script</span>
+              <span class="gallery-media-badge" id="badge-matlab">07 · MATLAB · Código & Script</span>
               <img
                 id="img-matlab"
                 src="matlab_codigo.jpg"
@@ -4189,16 +4254,16 @@
               />
 
               <div class="media-subswitcher">
-                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('matlab', 'matlab_codigo.jpg', '06 · MATLAB · Código & Script', 'MATLAB · SCRIPT DE SIMULACIÓN', this)">Código MATLAB</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_altura.jpg', '06 · MATLAB · Gráfica Altura h(t)', 'MATLAB · GRÁFICA ALTURA h(t)', this)">Gráfica h(t)</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_velocidad.jpg', '06 · MATLAB · Gráfica Velocidad v(t)', 'MATLAB · GRÁFICA VELOCIDAD v(t)', this)">Gráfica v(t)</button>
-                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_aceleracion.jpg', '06 · MATLAB · Gráfica Aceleración a(t)', 'MATLAB · GRÁFICA ACELERACIÓN a(t)', this)">Gráfica a(t)</button>
+                <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('matlab', 'matlab_codigo.jpg', '07 · MATLAB · Código & Script', 'MATLAB · SCRIPT DE SIMULACIÓN', this)">Código MATLAB</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_altura.jpg', '07 · MATLAB · Gráfica Altura h(t)', 'MATLAB · GRÁFICA ALTURA h(t)', this)">Gráfica h(t)</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_velocidad.jpg', '07 · MATLAB · Gráfica Velocidad v(t)', 'MATLAB · GRÁFICA VELOCIDAD v(t)', this)">Gráfica v(t)</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('matlab', 'matlab_grafico_aceleracion.jpg', '07 · MATLAB · Gráfica Aceleración a(t)', 'MATLAB · GRÁFICA ACELERACIÓN a(t)', this)">Gráfica a(t)</button>
               </div>
             </div>
 
             <div class="gallery-info-side">
               <div>
-                <span class="gallery-info-kicker">Fase 06 · Modelación Numérica & Análisis de Datos</span>
+                <span class="gallery-info-kicker">Fase 07 · Modelación Numérica & Análisis de Datos</span>
                 <h2 class="gallery-info-title">MATLAB y Gráficos de Simulación</h2>
                 <p class="gallery-info-desc">
                   Implementación computacional de las ecuaciones diferenciales de movimiento de <strong>TΔLE-I “Ícaro”</strong> y visualización de las curvas de altitud <em>h(t)</em>, velocidad <em>v(t)</em> y aceleración <em>a(t)</em> diseñadas en MATLAB. Usa las pestañas inferiores en la imagen para alternar entre el entorno de código y los gráficos generados.
@@ -4246,55 +4311,83 @@
           <span class="section-tag">Mecánica & Telemetría de Vuelo · Campus Sinaloa</span>
           <h1>LA FÍSICA DEL VUELO</h1>
           <p>
-            Fundamentos físicos que gobiernan la trayectoria de <strong>TΔLE-I “Ícaro”</strong> y espacios reservados para las gráficas propias de nuestro cohete.
+            Análisis por etapas de las fuerzas aerodinámicas y gravitacionales que gobiernan la trayectoria de <strong>TΔLE-I “Ícaro”</strong> y gráficas propias de nuestro cohete.
           </p>
         </div>
 
-        <!-- BLOQUE 1: RECTÁNGULO DIVIDIDO EN 4 ESPACIOS -->
+        <!-- BLOQUE 1: RECTÁNGULO DIVIDIDO EN 4 ESPACIOS (FASES I A IV) -->
         <section class="flight-physics-block">
           <div class="flight-block-header">
-            <span class="flight-block-kicker">Estructura Conceptual · 4 Cuadrantes</span>
-            <h2 class="flight-block-title">Fundamentos Físicos del Vuelo</h2>
+            <span class="flight-block-kicker">Dinámica por Etapas · Trayectoria Vertical</span>
+            <h2 class="flight-block-title">Fases Aerodinámicas del Vuelo</h2>
           </div>
 
           <div class="four-quadrants-rectangle">
+            <!-- ESPACIO 01: FASE I -->
             <div class="quadrant-slot">
               <div>
-                <span class="quadrant-top-tag">◈ Espacio 01</span>
-                <h3>Espacio 01 · Título</h3>
+                <span class="quadrant-top-tag">◈ Fase I · Ascenso Propulsado</span>
+                <h3>Fase I: Despegue – Max-Q</h3>
+                <p class="quadrant-phase-desc">
+                  Desde el encendido y despegue hasta el fin del empuje; <strong>Max-Q</strong> ocurre durante el ascenso propulsado.
+                </p>
               </div>
-              <div class="quadrant-placeholder-area">
-                Espacio reservado 01
+              <div class="quadrant-forces-box">
+                <span>Balance de Fuerzas y Masa</span>
+                <p>
+                  Empuje <span class="math-var">T</span> hacia arriba, peso <span class="math-var">mg</span> hacia abajo y arrastre <span class="math-var">D</span> opuesto a la velocidad. La masa disminuye conforme se consume el propelente.
+                </p>
               </div>
             </div>
 
+            <!-- ESPACIO 02: FASE II -->
             <div class="quadrant-slot">
               <div>
-                <span class="quadrant-top-tag">◈ Espacio 02</span>
-                <h3>Espacio 02 · Título</h3>
+                <span class="quadrant-top-tag">◈ Fase II · Vuelo Inercial</span>
+                <h3>Fase II: Max-Q – Apogeo</h3>
+                <p class="quadrant-phase-desc">
+                  <strong>Apogeo:</strong> Desde el fin del empuje hasta que <span class="math-var">v = 0</span> en el punto más alto.
+                </p>
               </div>
-              <div class="quadrant-placeholder-area">
-                Espacio reservado 02
+              <div class="quadrant-forces-box">
+                <span>Balance de Fuerzas y Masa</span>
+                <p>
+                  Peso hacia abajo y arrastre hacia abajo mientras el cohete continúa ascendiendo. La masa se considera constante e igual a la masa al fin del empuje.
+                </p>
               </div>
             </div>
 
+            <!-- ESPACIO 03: FASE III -->
             <div class="quadrant-slot">
               <div>
-                <span class="quadrant-top-tag">◈ Espacio 03</span>
-                <h3>Espacio 03 · Título</h3>
+                <span class="quadrant-top-tag">◈ Fase III · Transición y Retardo</span>
+                <h3>Fase III: Apogeo – Separación</h3>
+                <p class="quadrant-phase-desc">
+                  Desde el apogeo hasta la eyección y apertura del sistema de recuperación. En el motor <strong>A10-3T</strong>, la eyección nominal ocurre después de un retardo de <strong>3 s</strong> desde el fin del empuje.
+                </p>
               </div>
-              <div class="quadrant-placeholder-area">
-                Espacio reservado 03
+              <div class="quadrant-forces-box">
+                <span>Balance de Fuerzas</span>
+                <p>
+                  Peso hacia abajo y arrastre del cuerpo hacia arriba durante el descenso previo a la apertura.
+                </p>
               </div>
             </div>
 
+            <!-- ESPACIO 04: FASE IV -->
             <div class="quadrant-slot">
               <div>
-                <span class="quadrant-top-tag">◈ Espacio 04</span>
-                <h3>Espacio 04 · Título</h3>
+                <span class="quadrant-top-tag">◈ Fase IV · Descenso Controlado</span>
+                <h3>Fase IV: Recuperación</h3>
+                <p class="quadrant-phase-desc">
+                  Desde la apertura del paracaídas hasta el aterrizaje seguro de la estructura y la aviónica a bordo.
+                </p>
               </div>
-              <div class="quadrant-placeholder-area">
-                Espacio reservado 04
+              <div class="quadrant-forces-box">
+                <span>Balance de Fuerzas</span>
+                <p>
+                  Peso hacia abajo y arrastre del paracaídas hacia arriba; se considera también el arrastre del cuerpo cuando el modelo de <strong>RPL</strong> así lo incluye.
+                </p>
               </div>
             </div>
           </div>
