@@ -1662,9 +1662,15 @@
       margin-bottom: 6px;
     }
 
+    .physics-equations-box,
+    .physics-forces-box,
+    .physics-subcard {
+      min-width: 0;
+    }
+
     .eq-formula {
       font-family: 'Chakra Petch', monospace;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--rocket-gold-light);
       background: rgba(212, 163, 72, 0.08);
@@ -1672,6 +1678,8 @@
       padding: 8px 12px;
       border-radius: 6px;
       margin-bottom: 8px;
+      overflow-x: auto;
+      word-break: break-word;
     }
 
     .eq-card p {
@@ -5087,6 +5095,8 @@
               <div class="media-subswitcher">
                 <button type="button" class="media-sub-btn active" onclick="cambiarVistaGaleria('solidworks', 'sw_ojiva.jpg', '04 · SolidWorks · Ojiva', 'SOLIDWORKS · OJIVA', this)">Ojiva</button>
                 <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_alerones.jpg', '04 · SolidWorks · Alerones', 'SOLIDWORKS · ALERONES', this)">Alerones</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_portamotor.jpg', '04 · SolidWorks · Portamotor', 'SOLIDWORKS · PORTAMOTOR', this)">Portamotor</button>
+                <button type="button" class="media-sub-btn" onclick="cambiarVistaGaleria('solidworks', 'sw_tapa_ojiva.jpg', '04 · SolidWorks · Tapa de la ojiva', 'SOLIDWORKS · TAPA DE LA OJIVA', this)">Tapa de la ojiva</button>
               </div>
             </div>
 
@@ -5095,7 +5105,7 @@
                 <span class="gallery-info-kicker">Fase 04 · Diseño Mecánico Paramétrico 3D</span>
                 <h2 class="gallery-info-title">Componentes Diseñados en SolidWorks</h2>
                 <p class="gallery-info-desc">
-                  Modelado tridimensional de alta precisión de los componentes aerodinámicos principales de Ícaro: ojiva con bahía ventilada para el altímetro Estes y alerones estabilizadores. Puedes alternar entre ambos modelos en el visor izquierdo.
+                  Modelado tridimensional de alta precisión de los componentes principales de Ícaro: ojiva con bahía ventilada para el altímetro Estes, alerones estabilizadores, portamotor y tapa de la ojiva. Puedes alternar entre las cuatro piezas en el visor izquierdo.
                 </p>
 
                 <div class="software-utility-box">
@@ -5649,8 +5659,8 @@
               Comparativa cuantitativa entre las predicciones matemáticas y la medición real registrada por el altímetro barométrico a bordo de <strong>TΔLE-I “Ícaro”</strong>.
             </p>
 
-            <!-- TARJETAS DE APOGEO: RPL vs EXPERIMENTAL vs MATLAB -->
-            <div class="apogee-cards-grid-3">
+            <!-- TARJETAS DE APOGEO: RPL vs EXPERIMENTAL -->
+            <div class="apogee-cards-grid-3" style="grid-template-columns: repeat(2, 1fr);">
               <div class="apogee-stat-box">
                 <span>Apogeo Predicho · RPL</span>
                 <strong>60.1 m</strong>
@@ -5662,24 +5672,18 @@
                 <strong>57 m</strong>
                 <small>Medición real vía altímetro Estes</small>
               </div>
-
-              <div class="apogee-stat-box pending-box">
-                <span>Apogeo Predicho · MATLAB</span>
-                <strong>Pendiente</strong>
-                <small>Dato numérico aún no obtenido</small>
-              </div>
             </div>
 
             <!-- RECTÁNGULO DESTACADO DE ERROR PORCENTUAL RPL -->
             <div class="error-highlight-banner">
               <span>Error Porcentual · RPL</span>
               <strong>5.44 %</strong>
-              <small>Cálculo: |60.1 m − 57 m| / 57 m × 100 = 5.44 %  ·  Error MATLAB: No disponible (sin predicción registrada)</small>
+              <small>Cálculo: |60.1 m − 57 m| / 57 m × 100 = 5.44 %</small>
             </div>
 
-            <!-- COMPARACIÓN VISUAL ENTRE PREDICCIONES Y EXPERIMENTO -->
+            <!-- COMPARACIÓN VISUAL ENTRE PREDICCIÓN Y EXPERIMENTO -->
             <div class="visual-comparison-card">
-              <h3>Comparación Visual entre Predicciones y Experimento</h3>
+              <h3>Comparación Visual entre Predicción y Experimento</h3>
 
               <div class="comp-bar-row">
                 <div class="comp-bar-label">
@@ -5700,16 +5704,6 @@
                   <div class="comp-bar-fill exp-bar" style="width: 94.84%;"></div>
                 </div>
               </div>
-
-              <div class="comp-bar-row">
-                <div class="comp-bar-label">
-                  <span>Predicción MATLAB (Dato no obtenido aún)</span>
-                  <strong>N/D</strong>
-                </div>
-                <div class="comp-bar-track">
-                  <div class="comp-bar-fill matlab-bar" style="width: 0%;"></div>
-                </div>
-              </div>
             </div>
 
             <!-- DESCRIPCIÓN DEL COMPORTAMIENTO Y EXPLICACIÓN DE DISCREPANCIAS -->
@@ -5724,7 +5718,7 @@
               <div class="analysis-text-box">
                 <span>◈ Explicación breve de las discrepancias encontradas</span>
                 <p>
-                  La diferencia de <strong>3.1 m</strong> (<strong>5.44 %</strong> de error) entre el apogeo predicho por RPL (<strong>60.1 m</strong>) y la altura real medida (<strong>57 m</strong>) se atribuye principalmente a la ligera desviación lateral provocada por ráfagas de viento cerca del apogeo —que transfirió parte de la energía vertical hacia desplazamiento horizontal—, además de pérdidas reales por fricción en la torre de lanzamiento y variaciones atmosféricas locales (23 °C y 44.5 % de humedad). El valor de MATLAB permanece pendiente de ejecución.
+                  La diferencia de <strong>3.1 m</strong> (<strong>5.44 %</strong> de error) entre el apogeo predicho por RPL (<strong>60.1 m</strong>) y la altura real medida (<strong>57 m</strong>) se atribuye principalmente a la ligera desviación lateral provocada por ráfagas de viento cerca del apogeo —que transfirió parte de la energía vertical hacia desplazamiento horizontal—, además de pérdidas reales por fricción en la torre de lanzamiento y variaciones atmosféricas locales (23 °C y 44.5 % de humedad).
                 </p>
               </div>
             </div>
@@ -5814,33 +5808,33 @@
           <!-- 4. ESPACIO PARA TRES POSIBLES MEJORAS -->
           <article class="learning-card">
             <span class="learning-kicker">04 · Iteración Futura</span>
-            <h2>Posibles Mejoras al Prototipo</h2>
+            <h2>Posibles mejoras para el proyecto</h2>
             <p>
               Propuestas técnicas identificadas a partir de los resultados de la misión <strong>GAMMA-502-05</strong> para futuras versiones de TΔLE:
             </p>
 
             <div class="improvements-grid-3">
               <div class="improvement-slot">
-                <span class="improvement-num">MEJORA 01</span>
-                <h3>[Título de la mejora 1]</h3>
+                <span class="improvement-num">01</span>
+                <h3>Un simulador con menor error porcentual</h3>
                 <p>
-                  [Espacio disponible para describir la primera mejora técnica o estructural propuesta por el equipo.]
+                  Incorporar modelos atmosféricos dinámicos y ráfagas de viento laterales para reducir aún más el margen de error entre la predicción y el vuelo real.
                 </p>
               </div>
 
               <div class="improvement-slot">
-                <span class="improvement-num">MEJORA 02</span>
-                <h3>[Título de la mejora 2]</h3>
+                <span class="improvement-num">02</span>
+                <h3>Mayor cantidad de motores</h3>
                 <p>
-                  [Espacio disponible para describir la segunda mejora aerodinámica, de recuperación o de telemetría.]
+                  Explorar configuraciones multietapa o de mayor impulso total para alcanzar mayores altitudes de apogeo y ampliar las pruebas de telemetría.
                 </p>
               </div>
 
               <div class="improvement-slot">
-                <span class="improvement-num">MEJORA 03</span>
-                <h3>[Título de la mejora 3]</h3>
+                <span class="improvement-num">03</span>
+                <h3>Mover el lugar de lanzamiento al campo de PEIS</h3>
                 <p>
-                  [Espacio disponible para describir la tercera mejora en simulación, manufactura o precisión de vuelo.]
+                  Trasladar las operaciones de lanzamiento al campo de PEIS para contar con una zona de recuperación más amplia y segura ante desviaciones por viento.
                 </p>
               </div>
             </div>
@@ -5852,7 +5846,7 @@
             <h2>Reflexión Grupal Final</h2>
             <div class="final-reflection-box">
               <p>
-                [Espacio reservado para la reflexión grupal final del Equipo TΔLE (Grupo 502, Equipo 05) sobre su experiencia colaborativa, aprendizaje como futuros ingenieros y el impacto del proyecto Rocket Tec en Campus Sinaloa.]
+                Este proyecto ayudó al desarrollo de aprendizaje empírico, y la importancia de la simulación e hipótesis antes de la realización en modelos. Consideramos que el uso de un simulador facilitó la predicción del apogeo de nuestro cohete, obteniendo únicamente un error porcentual del 5.44%. Además, el uso de MATLAB nos ayudó a tener un entendimiento de nuestro cohete a nivel físico (aprendiendo sobre las leyes de Newton y su aplicación en el proyecto). En conclusión, este proyecto nos ayudó a desarrollar nuestras habilidades de predicción en ingeniería.
               </p>
             </div>
           </article>
@@ -5965,53 +5959,53 @@
         <div class="members-grid">
 
           <article class="member-card">
-            <div class="member-avatar">
-              <img src="emiliano_f.jpg" alt="Emiliano Figueroa Acosta" onerror="avatarFallback(this, 'EF')" />
+            <div class="member-avatar" title="Espacio reservado para fotografía (jose_castro.jpg)">
+              <img src="jose_castro.jpg" alt="José Enrique Castro Ávila" onerror="avatarFallback(this, 'JC')" />
             </div>
             <div>
-              <span class="member-role">Líder & Propulsión</span>
-              <h3>Emiliano Figueroa Acosta</h3>
+              <span class="member-role">Tripulante 01 · Coordinación & Análisis</span>
+              <h3>José Enrique Castro Ávila</h3>
               <p>
-                Coordinación general de la misión Gamma-502-05, integración de sistemas y supervisión de la etapa propulsiva de Ícaro.
+                Contribuyó mediante la generación de ideas, la organización y coordinación de actividades, así como el análisis de cálculos y fundamentos científicos.
               </p>
             </div>
           </article>
 
           <article class="member-card">
-            <div class="member-avatar">
-              <img src="alejandro_m.jpg" alt="Alejandro Molina Castro" onerror="avatarFallback(this, 'AM')" />
+            <div class="member-avatar" title="Espacio reservado para fotografía (leslie_medina.jpg)">
+              <img src="leslie_medina.jpg" alt="Leslie Abigail Medina Yañez" onerror="avatarFallback(this, 'LM')" />
             </div>
             <div>
-              <span class="member-role">Aerodinámica & CAD</span>
-              <h3>Alejandro Molina Castro</h3>
+              <span class="member-role">Tripulante 02 · Optimización & Recuperación</span>
+              <h3>Leslie Abigail Medina Yañez</h3>
               <p>
-                Modelado estructural de la ojiva, fuselaje y aletas estabilizadoras, así como validación del centro de gravedad y presión.
+                En este proyecto investigó fallos de lanzamiento, optimizó el diseño sin añadir peso extra, prototipó el paracaídas y ayudó al desarrollo visual.
               </p>
             </div>
           </article>
 
           <article class="member-card">
-            <div class="member-avatar">
-              <img src="tadeo_l.jpg" alt="Tadeo Leonel López Acosta" onerror="avatarFallback(this, 'TL')" />
+            <div class="member-avatar" title="Espacio reservado para fotografía (beria_ortiz.jpg)">
+              <img src="beria_ortiz.jpg" alt="Beria Tamara Ortiz León" onerror="avatarFallback(this, 'BO')" />
             </div>
             <div>
-              <span class="member-role">Aviónica & Telemetría</span>
-              <h3>Tadeo Leonel López Acosta</h3>
+              <span class="member-role">Tripulante 03 · Documentación & Síntesis</span>
+              <h3>Beria Tamara Ortiz León</h3>
               <p>
-                Configuración de sensores de apogeo, registro de datos de vuelo y control del sistema de despliegue del paracaídas.
+                Contribuyó al proyecto con la redacción, basada en los datos previamente revisados por su equipo.
               </p>
             </div>
           </article>
 
           <article class="member-card">
-            <div class="member-avatar">
-              <img src="emiliano_d.jpg" alt="Emiliano Dávalos González" onerror="avatarFallback(this, 'ED')" />
+            <div class="member-avatar" title="Espacio reservado para fotografía (lilian_valdez.jpg)">
+              <img src="lilian_valdez.jpg" alt="Lilian Migleidy Valdez Iribe" onerror="avatarFallback(this, 'LV')" />
             </div>
             <div>
-              <span class="member-role">Manufactura & Seguridad</span>
-              <h3>Emiliano Dávalos González</h3>
+              <span class="member-role">Tripulante 04 · Construcción & Diseño</span>
+              <h3>Lilian Migleidy Valdez Iribe</h3>
               <p>
-                Fabricación de componentes, verificación de protocolos en rampa de lanzamiento y logística de recuperación en campo.
+                Contribuyó en la construcción física del cohete y en la propuesta de ideas para optimizar su diseño, demostrando creatividad y resolución práctica de problemas.
               </p>
             </div>
           </article>
@@ -6349,7 +6343,10 @@
       const totalTime = pts[pts.length - 1].t;
 
       const tau = vt / g;
-      const tAnalytic = (vt / g) * Math.acosh(Math.exp((g * h0) / (vt * vt)));
+      const expArg = (g * h0) / (vt * vt);
+      const tAnalytic = expArg > 20
+        ? (vt / g) * (expArg + Math.LN2)
+        : (vt / g) * Math.acosh(Math.exp(expArg));
       const brakeDist = (vt * vt / g) * Math.log(Math.cosh(1.83));
       const nuAir = 1.54e-5;
       const reTerminal = Math.round((vt * dM) / nuAir);
