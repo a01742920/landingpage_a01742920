@@ -124,7 +124,7 @@
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
@@ -132,9 +132,9 @@
     .nav-links a {
       text-decoration: none;
       color: var(--text-white);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       padding-bottom: 6px;
       position: relative;
       transition: color 0.25s ease;
@@ -204,7 +204,7 @@
     }
 
     .hero-center {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       text-align: center;
     }
@@ -500,6 +500,31 @@
       font-size: 0.8rem;
       color: var(--rocket-gold);
       letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .btn-campaign-shortcut {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rocket-gold-light);
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      color: #08050e;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(212, 163, 72, 0.35);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-campaign-shortcut:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(250, 225, 157, 0.5);
     }
 
     .timer-grid {
@@ -2411,7 +2436,7 @@
     .gallery-placeholder-box {
       width: 100%;
       height: 100%;
-      padding: 36px 28px 64px;
+      padding: 36px 28px 42px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2422,20 +2447,20 @@
     }
 
     .gallery-placeholder-box svg {
-      width: 72px;
-      height: 72px;
+      width: 64px;
+      height: 64px;
       opacity: 0.88;
     }
 
     .gallery-placeholder-box strong {
       font-family: 'Syncopate', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       letter-spacing: 0.1em;
     }
 
     .gallery-placeholder-box span {
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       max-width: 340px;
     }
@@ -2567,7 +2592,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Rectángulo maestro dividido en 4 espacios iguales (2x2) */
     .four-quadrants-rectangle {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2667,7 +2691,6 @@
       font-weight: 700;
     }
 
-    /* 4 apartados independientes para gráficas propias del cohete */
     .rocket-charts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2744,6 +2767,335 @@
     }
 
     /* =========================================================
+       VENTANA 6: CAMPAÑA DE LANZAMIENTO
+       ========================================================= */
+    .campaign-divider {
+      height: 1px;
+      width: 100%;
+      margin: 38px 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 163, 72, 0.65) 50%, transparent 100%);
+    }
+
+    .campaign-prototype-card {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.82);
+    }
+
+    .campaign-proto-info {
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .campaign-proto-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 163, 72, 0.24);
+    }
+
+    .campaign-proto-header h2 {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .campaign-proto-tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 163, 72, 0.14);
+      border: 1px solid rgba(212, 163, 72, 0.45);
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+    }
+
+    .campaign-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .campaign-spec-item {
+      background: rgba(4, 2, 8, 0.9);
+      border: 1px solid rgba(212, 163, 72, 0.26);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .campaign-spec-item span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 3px;
+    }
+
+    .campaign-spec-item strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-white);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .campaign-proto-photo {
+      position: relative;
+      background: radial-gradient(circle at center, #160f24 0%, #040208 100%);
+      border-left: 1px solid rgba(212, 163, 72, 0.28);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .campaign-proto-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SECCIÓN FINAL: MISIÓN GAMMA-502-05 */
+    .gamma-mission-wrapper {
+      margin-top: 42px;
+    }
+
+    .gamma-main-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.5);
+      border-radius: 24px 24px 16px 16px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gamma-main-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--rocket-gold-light), transparent);
+    }
+
+    .gamma-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(212, 163, 72, 0.28);
+    }
+
+    .gamma-card-header h2 {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: 0.12em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gamma-data-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .gamma-obs-box {
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.36);
+      border-left: 4px solid var(--rocket-gold);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    .gamma-obs-box span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+      margin-bottom: 8px;
+    }
+
+    .gamma-obs-box p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--text-white);
+      margin: 0;
+    }
+
+    /* Galería inmediatamente debajo de GAMMA-502-05 (sin mucha separación) */
+    .gamma-media-attached {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gamma-photos-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gamma-photo-slot {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78);
+    }
+
+    .gamma-photo-frame {
+      position: relative;
+      height: 235px;
+      background: radial-gradient(circle at center, #160f24 0%, #040208 100%);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gamma-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gamma-photo-caption {
+      padding: 14px 18px;
+    }
+
+    .gamma-photo-caption span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 4px;
+    }
+
+    .gamma-photo-caption strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-white);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .gamma-videos-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .gamma-video-link-card {
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.42);
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gamma-video-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--rocket-gold-light);
+    }
+
+    .gamma-video-meta span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+      margin-bottom: 5px;
+    }
+
+    .gamma-video-meta h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+
+    .gamma-video-meta p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .btn-video-external {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rocket-gold);
+      background: rgba(4, 2, 8, 0.92);
+      color: var(--rocket-gold-light);
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .btn-video-external:hover {
+      background: linear-gradient(135deg, #e5b864 0%, #b88228 100%);
+      color: #08050e;
+      border-color: var(--rocket-gold-light);
+    }
+
+    /* =========================================================
        FOOTER
        ========================================================= */
     footer {
@@ -2779,8 +3131,19 @@
       .our-mission-pillars,
       .gallery-feature-card,
       .four-quadrants-rectangle,
-      .rocket-charts-grid {
+      .rocket-charts-grid,
+      .campaign-prototype-card,
+      .gamma-photos-grid-3,
+      .gamma-videos-grid-2 {
         grid-template-columns: 1fr;
+      }
+      .gamma-data-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .campaign-proto-photo {
+        border-left: none;
+        border-top: 1px solid rgba(212, 163, 72, 0.28);
+        min-height: 240px;
       }
       .quadrant-slot:nth-child(1),
       .quadrant-slot:nth-child(2),
@@ -2801,8 +3164,8 @@
     }
 
     @media (max-width: 640px) {
-      .nav-links { gap: 12px; }
-      .nav-links a { font-size: 0.78rem; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.76rem; }
       .countdown-rectangle,
       .our-mission-card,
       .cad-spec-card,
@@ -2815,20 +3178,24 @@
       .aero-controls-card,
       .gallery-info-side,
       .quadrant-slot,
-      .rocket-chart-body {
+      .rocket-chart-body,
+      .campaign-proto-info,
+      .gamma-main-card {
         padding: 24px 18px;
       }
       .cad-meta-grid,
       .physics-constants-strip,
       .energy-grid-3,
       .validation-metrics-grid,
-      .aero-profile-btns {
+      .aero-profile-btns,
+      .campaign-specs-grid,
+      .gamma-data-grid {
         grid-template-columns: 1fr;
       }
-      .member-card {
+      .member-card,
+      .gamma-video-link-card {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
       }
     }
   </style>
@@ -2851,6 +3218,7 @@
 
       <ul class="nav-links">
         <li><a id="nav-inicio" class="active" onclick="abrirVentana('inicio')">Inicio</a></li>
+        <li><a id="nav-campana" onclick="abrirVentana('campana')">Campaña de lanzamiento</a></li>
         <li><a id="nav-icaro" onclick="abrirVentana('icaro')">Ícaro</a></li>
         <li><a id="nav-fisica" onclick="abrirVentana('fisica')">La física del vuelo</a></li>
         <li><a id="nav-galeria" onclick="abrirVentana('galeria')">Experimentación y simulación</a></li>
@@ -2951,12 +3319,16 @@
             </div>
 
             <p class="countdown-date">
-              Lanzamiento programado: <strong>12/04/2026 · 12:00 PM</strong>
+              Lanzamiento ejecutado: <strong>05/12/2026 · 12:07 PM</strong>
             </p>
 
             <p class="countdown-subnote">
               Rocket Tec · Campus Sinaloa · Equipo 05 · Grupo 502
             </p>
+
+            <button type="button" class="btn-campaign-shortcut" onclick="abrirVentana('campana')">
+              Ver Campaña de lanzamiento <span>›</span>
+            </button>
           </div>
 
           <div class="timer-grid">
@@ -3020,6 +3392,343 @@
         </article>
       </div>
     </section>
+  </div>
+
+  <!-- =========================================================
+       VENTANA 6: CAMPAÑA DE LANZAMIENTO
+       ========================================================= -->
+  <div id="ventana-campana" class="view-window">
+    <main class="subwindow-wrap">
+      <div class="container">
+
+        <div class="window-topbar">
+          <button type="button" class="btn-back" onclick="abrirVentana('inicio')">
+            ‹ Volver a Inicio
+          </button>
+          <span class="window-crumb">BITÁCORA DE VUELOS // CAMPAÑA 2026</span>
+        </div>
+
+        <div class="subwindow-header">
+          <span class="section-tag">Campaña Experimental · Campus Sinaloa</span>
+          <h1>CAMPAÑA DE LANZAMIENTO</h1>
+          <p>
+            Historial de pruebas de vuelo, iteraciones estructurales y resultados oficiales de la campaña aeroespacial del Equipo 05 (Grupo 502).
+          </p>
+        </div>
+
+        <!-- CONTADOR DE ESTADO DE VENTANA -->
+        <aside class="countdown-rectangle">
+          <div class="countdown-rect-info">
+            <div class="countdown-meta">
+              <span>ESTADO DE CAMPAÑA</span>
+              <span>·</span>
+              <span>SINALOA 2026</span>
+            </div>
+
+            <div class="status-badge">
+              <span class="status-dot"></span>
+              VENTANA CERRADA
+            </div>
+
+            <p class="countdown-date">
+              Lanzamiento final: <strong>2026-12-05 · 12:07 PM</strong>
+            </p>
+
+            <p class="countdown-subnote" style="margin-bottom: 0;">
+              Misión Gamma-502-05 · Campaña completada con éxito
+            </p>
+          </div>
+
+          <div class="timer-grid">
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Días</span>
+            </div>
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Horas</span>
+            </div>
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Min</span>
+            </div>
+            <div class="timer-box">
+              <span class="num">00</span>
+              <span class="lbl">Seg</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- DIVISIÓN -->
+        <div class="campaign-divider"></div>
+
+        <!-- RECTÁNGULO 1: ALFA-5/TALE -->
+        <article class="campaign-prototype-card">
+          <div class="campaign-proto-info">
+            <div class="campaign-proto-header">
+              <h2>ALFA-5/TALE</h2>
+              <span class="campaign-proto-tag">Iteración 01 · Prueba Preliminar</span>
+            </div>
+
+            <div class="campaign-specs-grid">
+              <div class="campaign-spec-item">
+                <span>Fecha de lanzamiento</span>
+                <strong>2026-11-13</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Diseño</span>
+                <strong>PLA</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa declarada</span>
+                <strong>49 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Encendido y salida de base</span>
+                <strong>Encendió y salió de la base</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Recuperación</span>
+                <strong>Recuperado parcialmente</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Trayectoria observada</span>
+                <strong>Presentó giros u oscilaciones</strong>
+              </div>
+              <div class="campaign-spec-item" style="grid-column: 1 / -1;">
+                <span>Despliegue del paracaídas</span>
+                <strong>No se desplegó</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="campaign-proto-photo">
+            <span class="gallery-media-badge">ALFA-5/TALE</span>
+            <img
+              src="alfa5_tale.jpg"
+              alt="Fotografía del lanzamiento ALFA-5/TALE"
+              onerror="fallbackGaleria(this, 'FOTOGRAFÍA ALFA-5/TALE', 'alfa5_tale.jpg')"
+            />
+          </div>
+        </article>
+
+        <!-- RECTÁNGULO 2: BETA-3/TALE -->
+        <article class="campaign-prototype-card">
+          <div class="campaign-proto-info">
+            <div class="campaign-proto-header">
+              <h2>BETA-3/TALE</h2>
+              <span class="campaign-proto-tag">Iteración 02 · Optimización PLA AERO</span>
+            </div>
+
+            <div class="campaign-specs-grid">
+              <div class="campaign-spec-item">
+                <span>Fecha de lanzamiento</span>
+                <strong>2026-12-01</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Diseño</span>
+                <strong>PLA AERO</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa declarada</span>
+                <strong>36.7 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Encendido y salida de base</span>
+                <strong>Encendió y salió de la base</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Recuperación</span>
+                <strong>Recuperado completo</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Trayectoria observada</span>
+                <strong>Principalmente vertical</strong>
+              </div>
+              <div class="campaign-spec-item" style="grid-column: 1 / -1;">
+                <span>Despliegue del paracaídas</span>
+                <strong>Se desplegó parcialmente</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="campaign-proto-photo">
+            <span class="gallery-media-badge">BETA-3/TALE</span>
+            <img
+              src="beta3_tale.jpg"
+              alt="Fotografía del lanzamiento BETA-3/TALE"
+              onerror="fallbackGaleria(this, 'FOTOGRAFÍA BETA-3/TALE', 'beta3_tale.jpg')"
+            />
+          </div>
+        </article>
+
+        <!-- SECCIÓN FINAL: MISIÓN GAMMA-502-05 -->
+        <section class="gamma-mission-wrapper">
+          <article class="gamma-main-card">
+            <div class="gamma-card-header">
+              <div>
+                <span class="campaign-proto-tag" style="margin-bottom: 8px; display: inline-block;">Vuelo Oficial · TΔLE-I “Ícaro”</span>
+                <h2>Misión GAMMA-502-05</h2>
+              </div>
+              <span class="campaign-proto-tag">Recuperación Exitosa · Sin Daños</span>
+            </div>
+
+            <div class="gamma-data-grid">
+              <div class="campaign-spec-item">
+                <span>Fecha de lanzamiento</span>
+                <strong>2026-12-05</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Hora de lanzamiento</span>
+                <strong>12:07 PM</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Diseño</span>
+                <strong>PLA AERO</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa</span>
+                <strong>47.5 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Masa RPL</span>
+                <strong>47.5 g</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Altura RPL</span>
+                <strong>60.1 m</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Altura</span>
+                <strong>57 m</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Temperatura</span>
+                <strong>23 °C</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Humedad</span>
+                <strong>44.5 %</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Resultado</span>
+                <strong>Encendió y salió de la base</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Recuperación</span>
+                <strong>Recuperado completamente</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Trayectoria</span>
+                <strong>Se desvió lateralmente</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Paracaídas</span>
+                <strong>Se desplegó completamente sin quemaduras presentes</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Estabilidad</span>
+                <strong>Estable</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Descenso</span>
+                <strong>Controlado con paracaídas</strong>
+              </div>
+              <div class="campaign-spec-item">
+                <span>Aterrizaje</span>
+                <strong>Suave</strong>
+              </div>
+            </div>
+
+            <div class="gamma-obs-box">
+              <span>◈ Observaciones de Misión</span>
+              <p>
+                El cohete fue capaz de abandonar la base sin alguna complicación presente. Al momento de alcanzar su altura máxima, las corrientes de viento provocaron que el cohete tuviera una ligera desviación, cambiando su dirección de aterrizaje levemente. La recuperación fue un éxito, sin daños presentes en el altímetro, ni en el cuerpo del cohete o paracaídas, los cuales no sufrieron de quemaduras.
+              </p>
+            </div>
+          </article>
+
+          <!-- GALERÍA DE 3 RECUADROS PARA FOTOS + 2 ENLACES DE VIDEO (PEGADO JUSTO ABAJO) -->
+          <div class="gamma-media-attached">
+
+            <!-- 3 RECUADROS PARA FOTOS -->
+            <div class="gamma-photos-grid-3">
+              <article class="gamma-photo-slot">
+                <div class="gamma-photo-frame">
+                  <span class="gallery-media-badge">01 · Pre-Lanzamiento</span>
+                  <img
+                    src="gamma_grupal_antes.jpg"
+                    alt="Fotografía grupal oficial antes del lanzamiento"
+                    onerror="fallbackGaleria(this, '01 · GRUPAL ANTES DEL LANZAMIENTO', 'gamma_grupal_antes.jpg')"
+                  />
+                </div>
+                <div class="gamma-photo-caption">
+                  <span>Registro 01</span>
+                  <strong>Fotografía grupal oficial antes del lanzamiento</strong>
+                </div>
+              </article>
+
+              <article class="gamma-photo-slot">
+                <div class="gamma-photo-frame">
+                  <span class="gallery-media-badge">02 · Post-Recuperación</span>
+                  <img
+                    src="gamma_grupal_despues.jpg"
+                    alt="Fotografía grupal oficial después de la recuperación"
+                    onerror="fallbackGaleria(this, '02 · GRUPAL DESPUÉS DE RECUPERACIÓN', 'gamma_grupal_despues.jpg')"
+                  />
+                </div>
+                <div class="gamma-photo-caption">
+                  <span>Registro 02</span>
+                  <strong>Fotografía grupal oficial después de la recuperación</strong>
+                </div>
+              </article>
+
+              <article class="gamma-photo-slot">
+                <div class="gamma-photo-frame">
+                  <span class="gallery-media-badge">03 · Estado Final</span>
+                  <img
+                    src="gamma_estado_final.jpg"
+                    alt="Estado final del prototipo recuperado"
+                    onerror="fallbackGaleria(this, '03 · ESTADO FINAL DEL PROTOTIPO', 'gamma_estado_final.jpg')"
+                  />
+                </div>
+                <div class="gamma-photo-caption">
+                  <span>Registro 03</span>
+                  <strong>Estado final del prototipo recuperado</strong>
+                </div>
+              </article>
+            </div>
+
+            <!-- 2 ESPACIOS PARA ENLACES A VIDEOS -->
+            <div class="gamma-videos-grid-2">
+              <article class="gamma-video-link-card">
+                <div class="gamma-video-meta">
+                  <span>Registro Audiovisual 04</span>
+                  <h3>Video del despegue en cámara lenta</h3>
+                  <p>Visualización de ignición, salida de torre y fase inicial de empuje de GAMMA-502-05.</p>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
+                  ▶ Ver video ↗
+                </a>
+              </article>
+
+              <article class="gamma-video-link-card">
+                <div class="gamma-video-meta">
+                  <span>Registro Audiovisual 05</span>
+                  <h3>Video del vuelo completo en cámara normal</h3>
+                  <p>Trayectoria completa desde el encendido hasta la apertura del paracaídas y aterrizaje.</p>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-video-external">
+                  ▶ Ver video ↗
+                </a>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
   </div>
 
   <!-- =========================================================
@@ -3979,7 +4688,6 @@
           </p>
         </div>
 
-        <!-- ACCESO RÁPIDO A LOS 7 ESPACIOS -->
         <div class="gallery-nav-pills">
           <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-estatica').scrollIntoView({ behavior: 'smooth' })">01 · Prueba Estática</button>
           <button type="button" class="gallery-jump-btn" onclick="document.getElementById('gal-rpl').scrollIntoView({ behavior: 'smooth' })">02 · Diseño RPL</button>
@@ -4323,7 +5031,6 @@
           </div>
 
           <div class="four-quadrants-rectangle">
-            <!-- ESPACIO 01: FASE I -->
             <div class="quadrant-slot">
               <div>
                 <span class="quadrant-top-tag">◈ Fase I · Ascenso Propulsado</span>
@@ -4340,7 +5047,6 @@
               </div>
             </div>
 
-            <!-- ESPACIO 02: FASE II -->
             <div class="quadrant-slot">
               <div>
                 <span class="quadrant-top-tag">◈ Fase II · Vuelo Inercial</span>
@@ -4357,7 +5063,6 @@
               </div>
             </div>
 
-            <!-- ESPACIO 03: FASE III -->
             <div class="quadrant-slot">
               <div>
                 <span class="quadrant-top-tag">◈ Fase III · Transición y Retardo</span>
@@ -4374,7 +5079,6 @@
               </div>
             </div>
 
-            <!-- ESPACIO 04: FASE IV -->
             <div class="quadrant-slot">
               <div>
                 <span class="quadrant-top-tag">◈ Fase IV · Descenso Controlado</span>
@@ -4402,7 +5106,6 @@
 
           <div class="rocket-charts-grid">
 
-            <!-- APARTADO GRÁFICA 01 -->
             <article class="rocket-chart-card">
               <div class="rocket-chart-canvas-box">
                 <span class="gallery-media-badge">Gráfica 01 · TΔLE-I</span>
@@ -4426,7 +5129,6 @@
               </div>
             </article>
 
-            <!-- APARTADO GRÁFICA 02 -->
             <article class="rocket-chart-card">
               <div class="rocket-chart-canvas-box">
                 <span class="gallery-media-badge">Gráfica 02 · TΔLE-I</span>
@@ -4450,7 +5152,6 @@
               </div>
             </article>
 
-            <!-- APARTADO GRÁFICA 03 -->
             <article class="rocket-chart-card">
               <div class="rocket-chart-canvas-box">
                 <span class="gallery-media-badge">Gráfica 03 · TΔLE-I</span>
@@ -4474,7 +5175,6 @@
               </div>
             </article>
 
-            <!-- APARTADO GRÁFICA 04 -->
             <article class="rocket-chart-card">
               <div class="rocket-chart-canvas-box">
                 <span class="gallery-media-badge">Gráfica 04 · TΔLE-I</span>
@@ -4553,7 +5253,7 @@
           <path d="M10 46L25 33L36 42L45 34L54 46" stroke="#fae19d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <strong>${tituloPlaceholder}</strong>
-        <span>Guarda tu imagen como "${nombreArchivo}" en la carpeta del proyecto para mostrarla aquí</span>
+        <span>Espacio reservado para "${nombreArchivo}"</span>
       `;
     }
 
@@ -4588,6 +5288,7 @@
     function abrirVentana(nombre, seccionId = null) {
       const ventanas = {
         inicio: document.getElementById("ventana-inicio"),
+        campana: document.getElementById("ventana-campana"),
         icaro: document.getElementById("ventana-icaro"),
         fisica: document.getElementById("ventana-fisica"),
         galeria: document.getElementById("ventana-galeria"),
@@ -4596,6 +5297,7 @@
 
       const enlaces = {
         inicio: document.getElementById("nav-inicio"),
+        campana: document.getElementById("nav-campana"),
         icaro: document.getElementById("nav-icaro"),
         fisica: document.getElementById("nav-fisica"),
         galeria: document.getElementById("nav-galeria"),
@@ -5037,61 +5739,56 @@
       }
 
       const regimeTxt = document.getElementById("fbd-regime-text");
-      if (actual.h <= 0) {
-        regimeTxt.textContent = "Aterrizaje (h = 0 m)";
-      } else if (actual.t === 0) {
-        regimeTxt.textContent = "Apogeo (v = 0)";
-      } else if (actual.apertura < 1) {
-        regimeTxt.textContent = "Inflado de campana";
-      } else if (acelNeta > 0.25) {
-        regimeTxt.textContent = "Transitorio (a > 0)";
+      if (actual.h <= 0.01) {
+        regimeTxt.textContent = "Aterrizaje (h = 0)";
+      } else if (actual.t < 0.65) {
+        regimeTxt.textContent = "Inflado campana";
+      } else if (razonFuerzas > 97) {
+        regimeTxt.textContent = "Vel. Terminal (F_D ≈ W)";
       } else {
-        regimeTxt.textContent = "Equilibrio (v = v_t)";
+        regimeTxt.textContent = "Acelerando (F_D < W)";
       }
     }
 
-    function bucleAnimacionParacaidas(timestamp) {
+    function loopAnimacionParacaidas(timestamp) {
       if (!simActiva) return;
-
-      if (ultimoFrameTs !== null) {
-        const deltaSeg = (timestamp - ultimoFrameTs) / 1000;
-        tiempoActualSim += deltaSeg * 2.2;
-      }
+      if (!ultimoFrameTs) ultimoFrameTs = timestamp;
+      const deltaSeg = (timestamp - ultimoFrameTs) / 1000;
       ultimoFrameTs = timestamp;
-
-      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
-      if (tiempoActualSim >= tiempoTotal) {
-        tiempoActualSim = tiempoTotal;
-        simActiva = false;
-        document.getElementById("btn-toggle-chute-sim").textContent = "▶ Repetir caída";
-      }
 
       const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
       const masaG = parseFloat(document.getElementById("input-chute-mass").value);
       const alturaM = parseFloat(document.getElementById("input-chute-height").value);
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
       const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
+
+      tiempoActualSim += deltaSeg * 2.2;
+
+      if (tiempoActualSim >= tiempoTotal) {
+        tiempoActualSim = tiempoTotal;
+        simActiva = false;
+        document.getElementById("btn-toggle-chute-sim").textContent = "▶ Simular caída";
+      }
 
       renderizarFrameParacaidas(diamCm, masaG, alturaM, tiempoTotal, vMaxGrafica);
 
-      if (simActiva) {
-        animFrameId = requestAnimationFrame(bucleAnimacionParacaidas);
-      }
+      if (simActiva) animFrameId = requestAnimationFrame(loopAnimacionParacaidas);
     }
 
     function toggleSimulacionParacaidas() {
-      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
-      if (tiempoActualSim >= tiempoTotal) tiempoActualSim = 0;
-
-      simActiva = !simActiva;
       const btn = document.getElementById("btn-toggle-chute-sim");
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
 
       if (simActiva) {
-        btn.textContent = "❚❚ Pausar";
-        ultimoFrameTs = null;
-        animFrameId = requestAnimationFrame(bucleAnimacionParacaidas);
-      } else {
+        simActiva = false;
         btn.textContent = "▶ Continuar";
         if (animFrameId) cancelAnimationFrame(animFrameId);
+      } else {
+        if (tiempoActualSim >= tiempoTotal - 0.05) tiempoActualSim = 0;
+        simActiva = true;
+        ultimoFrameTs = null;
+        btn.textContent = "❚❚ Pausar";
+        animFrameId = requestAnimationFrame(loopAnimacionParacaidas);
       }
     }
 
@@ -5101,315 +5798,297 @@
       tiempoActualSim = 0;
       ultimoFrameTs = null;
       document.getElementById("btn-toggle-chute-sim").textContent = "▶ Simular caída";
-      actualizarTodoParacaidas();
+
+      const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
+      const masaG = parseFloat(document.getElementById("input-chute-mass").value);
+      const alturaM = parseFloat(document.getElementById("input-chute-height").value);
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
+      const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
+
+      renderizarFrameParacaidas(diamCm, masaG, alturaM, tiempoTotal, vMaxGrafica);
     }
 
-    actualizarTodoParacaidas();
-
     /* =========================================================
-       SIMULACIONES AERODINÁMICAS (TÚNEL DE VIENTO VIRTUAL 2D)
+       CATEGORÍA 4: TÚNEL DE VIENTO VIRTUAL 2D (CANVAS)
        ========================================================= */
     const perfilesAero = {
       cohete: {
         nombre: "Fuselaje Completo TΔLE-I",
         cd0: 0.48,
         kInducido: 0.018,
-        clPendiente: 0.085,
-        areaRef: 0.00108,
-        longRef: 0.34,
-        cpBase: 24.5
+        clSlope: 0.085,
+        areaRef: 0.0011,
+        longChar: 0.34,
+        cpBaseCm: 24.5
       },
       ojiva: {
         nombre: "Ojiva Parabólica (PLA-AERO)",
         cd0: 0.24,
-        kInducido: 0.011,
-        clPendiente: 0.042,
-        areaRef: 0.00108,
-        longRef: 0.09,
-        cpBase: 5.8
+        kInducido: 0.012,
+        clSlope: 0.045,
+        areaRef: 0.00105,
+        longChar: 0.095,
+        cpBaseCm: 22.8
       },
       aleron: {
-        nombre: "Alerón Estabilizador (Perfil)",
+        nombre: "Alerón Estabilizador (Perfil Delgado)",
         cd0: 0.14,
         kInducido: 0.025,
-        clPendiente: 0.11,
+        clSlope: 0.11,
         areaRef: 0.0018,
-        longRef: 0.065,
-        cpBase: 29.2
+        longChar: 0.065,
+        cpBaseCm: 25.4
       },
       paracaidas: {
-        nombre: "Campana Semiesférica (Spill Hole)",
+        nombre: "Campana de Paracaídas Octagonal",
         cd0: 0.82,
-        kInducido: 0.004,
-        clPendiente: 0.015,
+        kInducido: 0.005,
+        clSlope: 0.02,
         areaRef: 0.0804,
-        longRef: 0.32,
-        cpBase: 27.5
+        longChar: 0.32,
+        cpBaseCm: 27.0
       }
     };
 
     let perfilAeroActual = "cohete";
-    let velAeroActual = 25;
-    let aoaAeroActual = 0;
+    let particulasViento = [];
 
-    function seleccionarPerfilAero(boton) {
-      document.querySelectorAll(".aero-prof-btn").forEach((b) => b.classList.remove("active"));
-      boton.classList.add("active");
-      perfilAeroActual = boton.dataset.prof;
-      document.getElementById("aero-active-profile-lbl").textContent = perfilesAero[perfilAeroActual].nombre;
-      actualizarSimulacionAero();
-    }
-
-    function actualizarSimulacionAero() {
-      velAeroActual = parseFloat(document.getElementById("input-aero-vel").value);
-      aoaAeroActual = parseFloat(document.getElementById("input-aero-aoa").value);
-
-      const kmh = (velAeroActual * 3.6).toFixed(0);
-      document.getElementById("val-aero-vel").textContent = `${velAeroActual} m/s (${kmh} km/h)`;
-      document.getElementById("val-aero-aoa").textContent = `${aoaAeroActual >= 0 ? "+" : ""}${aoaAeroActual.toFixed(1)}°`;
-
-      const p = perfilesAero[perfilAeroActual];
-      const rho = 1.16;
-      const qDinamica = 0.5 * rho * velAeroActual * velAeroActual;
-
-      const cl = p.clPendiente * aoaAeroActual;
-      const cd = p.cd0 + p.kInducido * (aoaAeroActual * aoaAeroActual);
-
-      const fuerzaArrastre = qDinamica * p.areaRef * cd;
-      const fuerzaSust = qDinamica * p.areaRef * cl;
-
-      const reynolds = (velAeroActual * p.longRef) / 1.5e-5;
-      const mach = velAeroActual / 343;
-
-      document.getElementById("aero-q-readout").textContent = `${qDinamica.toFixed(1)} Pa`;
-      document.getElementById("aero-mach-readout").textContent = `Mach ${mach.toFixed(2)} (Subsónico)`;
-
-      document.getElementById("res-aero-drag").textContent = `${fuerzaArrastre.toFixed(2)} N`;
-      document.getElementById("res-aero-lift").textContent = `${fuerzaSust >= 0 ? "+" : ""}${fuerzaSust.toFixed(2)} N`;
-      document.getElementById("res-aero-cd").textContent = cd.toFixed(2);
-      document.getElementById("res-aero-re").textContent = reynolds >= 1e5
-        ? `${(reynolds / 1e5).toFixed(1)}×10⁵`
-        : `${Math.round(reynolds).toLocaleString("es-MX")}`;
-
-      const aeroBanner = document.getElementById("res-aero-banner");
-      if (Math.abs(aoaAeroActual) >= 11) {
-        aeroBanner.textContent = "▲ Ángulo alto (|α| ≥ 11°): separación parcial de capa límite y estela turbulenta.";
-      } else if (perfilAeroActual === "paracaidas") {
-        aeroBanner.textContent = "◎ Alta resistencia aerodinámica: vórtice anular controlado por el spill hole.";
-      } else {
-        aeroBanner.textContent = "◎ Flujo laminar adherido: mínima resistencia parasitaria en trayectoria de ascenso.";
-      }
-
-      const cgCm = 18.4;
-      const diamFusCm = 3.7;
-      const cpDinamico = Math.max(19.5, Math.min(31.5, p.cpBase - Math.abs(aoaAeroActual) * 0.14));
-      const margenCalibres = (cpDinamico - cgCm) / diamFusCm;
-      const cpPorcentaje = (cpDinamico / 34) * 100;
-
-      document.getElementById("aero-cp-marker").style.left = `${cpPorcentaje.toFixed(1)}%`;
-      document.getElementById("aero-cp-pos-lbl").textContent = `◎ CP: ${cpDinamico.toFixed(1)} cm`;
-      document.getElementById("aero-caliber-lbl").textContent = `Margen: +${margenCalibres.toFixed(2)} Calibres`;
-
-      const stabBanner = document.getElementById("aero-stability-banner");
-      if (margenCalibres >= 1.0) {
-        stabBanner.textContent = "◎ Estabilidad positiva confirmada: los alerones de PLA-AERO generan momento restaurador óptimo.";
-      } else {
-        stabBanner.textContent = "▲ Margen reducido (< 1.0 cal): se recomienda incrementar envergadura de alerones.";
-      }
-
-      actualizarPolarAerodinamica(p, cd, cl);
-    }
-
-    function actualizarPolarAerodinamica(perfil, cdActual, clActual) {
-      const x0 = 42, x1 = 415, yMid = 70, yAmp = 50;
-      const cdMin = perfil.cd0 * 0.85;
-      const cdMax = perfil.cd0 + perfil.kInducido * 225 + 0.1;
-      const clMax = Math.max(0.5, perfil.clPendiente * 16);
-
-      const puntosPolar = [];
-      for (let a = -15; a <= 15; a += 1.5) {
-        const clP = perfil.clPendiente * a;
-        const cdP = perfil.cd0 + perfil.kInducido * a * a;
-        const px = x0 + ((cdP - cdMin) / (cdMax - cdMin)) * (x1 - x0);
-        const py = yMid - (clP / clMax) * yAmp;
-        puntosPolar.push(`${puntosPolar.length === 0 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`);
-      }
-
-      document.getElementById("polar-curve-path").setAttribute("d", puntosPolar.join(" "));
-
-      const dotX = x0 + ((cdActual - cdMin) / (cdMax - cdMin)) * (x1 - x0);
-      const dotY = yMid - (clActual / clMax) * yAmp;
-      document.getElementById("polar-live-dot").setAttribute("cx", dotX.toFixed(1));
-      document.getElementById("polar-live-dot").setAttribute("cy", dotY.toFixed(1));
-      document.getElementById("polar-point-lbl").textContent =
-        `α = ${aoaAeroActual.toFixed(1)}° · C_L = ${clActual.toFixed(2)} · C_D = ${cdActual.toFixed(2)}`;
-    }
-
-    const windCanvas = document.getElementById("aero-wind-canvas");
-    const windCtx = windCanvas ? windCanvas.getContext("2d") : null;
-    const particulasViento = [];
-
-    if (windCanvas) {
+    function inicializarParticulasViento() {
+      particulasViento = [];
       for (let i = 0; i < 68; i++) {
         particulasViento.push({
-          x: Math.random() * windCanvas.width,
-          y: 18 + Math.random() * (windCanvas.height - 36),
+          x: Math.random() * 680,
+          y: 22 + Math.random() * 266,
+          len: 16 + Math.random() * 24,
           speedFactor: 0.85 + Math.random() * 0.35
         });
       }
     }
 
-    function dibujarTunelViento() {
-      if (!windCtx || !windCanvas) return;
-
-      const W = windCanvas.width;
-      const H = windCanvas.height;
-      const cy = H / 2;
-      const cx = W * 0.44;
-
-      windCtx.fillStyle = "rgba(4, 2, 8, 0.32)";
-      windCtx.fillRect(0, 0, W, H);
-
-      windCtx.strokeStyle = "rgba(212, 163, 72, 0.08)";
-      windCtx.lineWidth = 1;
-      for (let gx = 40; gx < W; gx += 60) {
-        windCtx.beginPath();
-        windCtx.moveTo(gx, 0);
-        windCtx.lineTo(gx, H);
-        windCtx.stroke();
-      }
-      for (let gy = 35; gy < H; gy += 45) {
-        windCtx.beginPath();
-        windCtx.moveTo(0, gy);
-        windCtx.lineTo(W, gy);
-        windCtx.stroke();
-      }
-
-      const aoaRad = (-aoaAeroActual * Math.PI) / 180;
-      const velPx = 1.6 + (velAeroActual / 65) * 7.5;
-      const radioObstaculo = perfilAeroActual === "paracaidas" ? 54 : (perfilAeroActual === "cohete" ? 28 : 22);
-
-      particulasViento.forEach((pt) => {
-        pt.x += velPx * pt.speedFactor;
-        if (pt.x > W + 15) {
-          pt.x = -15;
-          pt.y = 16 + Math.random() * (H - 32);
-        }
-
-        const dx = pt.x - cx;
-        const dy = pt.y - cy;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        let deflexionY = 0;
-        let esEstela = false;
-
-        if (dist < radioObstaculo * 2.4 && dx < radioObstaculo * 1.6) {
-          const fuerza = (1 - dist / (radioObstaculo * 2.4));
-          deflexionY = (dy >= 0 ? 1 : -1) * fuerza * (radioObstaculo * 0.55) + Math.sin(aoaRad) * dx * 0.12;
-        } else if (dx > 0 && Math.abs(dy) < radioObstaculo * 1.25) {
-          esEstela = true;
-          const turbulencia = (Math.abs(aoaAeroActual) * 0.45 + (perfilAeroActual === "paracaidas" ? 6 : 2.2));
-          deflexionY = Math.sin(pt.x * 0.09 + pt.y * 0.2) * turbulencia;
-        }
-
-        const yDibujo = pt.y + deflexionY;
-
-        windCtx.beginPath();
-        windCtx.moveTo(pt.x - velPx * 2.4, yDibujo - deflexionY * 0.15);
-        windCtx.lineTo(pt.x, yDibujo);
-        windCtx.strokeStyle = esEstela
-          ? "rgba(212, 163, 72, 0.42)"
-          : "rgba(250, 225, 157, 0.72)";
-        windCtx.lineWidth = esEstela ? 1.2 : 1.5;
-        windCtx.stroke();
-      });
-
-      windCtx.save();
-      windCtx.translate(cx, cy);
-      windCtx.rotate(aoaRad);
-
-      windCtx.fillStyle = "rgba(212, 163, 72, 0.28)";
-      windCtx.strokeStyle = "#fae19d";
-      windCtx.lineWidth = 2;
-
-      if (perfilAeroActual === "cohete") {
-        windCtx.beginPath();
-        windCtx.moveTo(-115, 0);
-        windCtx.quadraticCurveTo(-75, -15, -45, -15);
-        windCtx.lineTo(95, -15);
-        windCtx.lineTo(95, 15);
-        windCtx.lineTo(-45, 15);
-        windCtx.quadraticCurveTo(-75, 15, -115, 0);
-        windCtx.closePath();
-        windCtx.fill();
-        windCtx.stroke();
-
-        windCtx.beginPath();
-        windCtx.moveTo(52, -15);
-        windCtx.lineTo(92, -36);
-        windCtx.lineTo(98, -15);
-        windCtx.closePath();
-        windCtx.fill();
-        windCtx.stroke();
-
-        windCtx.beginPath();
-        windCtx.moveTo(52, 15);
-        windCtx.lineTo(92, 36);
-        windCtx.lineTo(98, 15);
-        windCtx.closePath();
-        windCtx.fill();
-        windCtx.stroke();
-      } else if (perfilAeroActual === "ojiva") {
-        windCtx.beginPath();
-        windCtx.moveTo(-85, 0);
-        windCtx.quadraticCurveTo(-20, -26, 65, -26);
-        windCtx.lineTo(65, 26);
-        windCtx.quadraticCurveTo(-20, 26, -85, 0);
-        windCtx.closePath();
-        windCtx.fill();
-        windCtx.stroke();
-      } else if (perfilAeroActual === "aleron") {
-        windCtx.beginPath();
-        windCtx.moveTo(-80, 0);
-        windCtx.quadraticCurveTo(-25, -20, 80, 0);
-        windCtx.quadraticCurveTo(-25, 12, -80, 0);
-        windCtx.closePath();
-        windCtx.fill();
-        windCtx.stroke();
-      } else {
-        windCtx.beginPath();
-        windCtx.arc(20, 0, 52, Math.PI * 0.52, Math.PI * 1.48, false);
-        windCtx.stroke();
-        windCtx.fill();
-        windCtx.beginPath();
-        windCtx.moveTo(20, -52);
-        windCtx.lineTo(-55, 0);
-        windCtx.lineTo(20, 52);
-        windCtx.strokeStyle = "rgba(250, 225, 157, 0.55)";
-        windCtx.lineWidth = 1.1;
-        windCtx.stroke();
-      }
-
-      windCtx.restore();
-
-      requestAnimationFrame(dibujarTunelViento);
+    function seleccionarPerfilAero(boton) {
+      document.querySelectorAll(".aero-prof-btn").forEach((b) => b.classList.remove("active"));
+      boton.classList.add("active");
+      perfilAeroActual = boton.dataset.prof;
+      actualizarSimulacionAero();
     }
 
-    actualizarSimulacionAero();
-    if (windCanvas) {
+    function actualizarSimulacionAero() {
+      const vel = parseFloat(document.getElementById("input-aero-vel").value);
+      const aoa = parseFloat(document.getElementById("input-aero-aoa").value);
+      const cfg = perfilesAero[perfilAeroActual];
+      const rho = 1.16;
+
+      document.getElementById("val-aero-vel").textContent = `${vel} m/s (${Math.round(vel * 3.6)} km/h)`;
+      document.getElementById("val-aero-aoa").textContent = `${aoa.toFixed(1)}°`;
+      document.getElementById("aero-active-profile-lbl").textContent = cfg.nombre;
+
+      const qDin = 0.5 * rho * vel * vel;
+      const mach = vel / 343;
+      const cl = cfg.clSlope * aoa;
+      const cd = cfg.cd0 + cfg.kInducido * aoa * aoa;
+      const fd = qDin * cfg.areaRef * cd;
+      const fl = qDin * cfg.areaRef * cl;
+      const re = (vel * cfg.longChar) / 1.5e-5;
+
+      document.getElementById("aero-q-readout").textContent = `${qDin.toFixed(1)} Pa`;
+      document.getElementById("aero-mach-readout").textContent = `Mach ${mach.toFixed(2)} (Subsónico)`;
+      document.getElementById("res-aero-drag").textContent = `${fd.toFixed(2)} N`;
+      document.getElementById("res-aero-lift").textContent = `${fl.toFixed(2)} N`;
+      document.getElementById("res-aero-cd").textContent = cd.toFixed(2);
+      document.getElementById("res-aero-re").textContent = `${(re / 1e5).toFixed(1)}×10⁵`;
+
+      const banner = document.getElementById("res-aero-banner");
+      if (Math.abs(aoa) >= 10) {
+        banner.textContent = "▲ Ángulo alto (|α| ≥ 10°): desprendimiento parcial de capa límite y mayor arrastre inducido.";
+      } else if (perfilAeroActual === "paracaidas") {
+        banner.textContent = "◈ Alta resistencia aerodinámica: desaceleración vertical controlada durante recuperación.";
+      } else {
+        banner.textContent = "◎ Flujo laminar adherido: baja resistencia parasitaria y alta eficiencia direccional.";
+      }
+
+      const cgCm = 18.4;
+      const cpCm = Math.max(19.5, cfg.cpBaseCm - Math.abs(aoa) * 0.14);
+      const diamCm = 3.7;
+      const calibres = (cpCm - cgCm) / diamCm;
+      const cpPct = Math.min(92, Math.max(55, (cpCm / 34) * 100));
+
+      document.getElementById("aero-cp-marker").style.left = `${cpPct.toFixed(1)}%`;
+      document.getElementById("aero-cp-pos-lbl").textContent = `◎ CP: ${cpCm.toFixed(1)} cm`;
+      document.getElementById("aero-caliber-lbl").textContent = `Margen: +${calibres.toFixed(2)} Calibres`;
+
+      const stabBanner = document.getElementById("aero-stability-banner");
+      if (calibres >= 1.0) {
+        stabBanner.textContent = `◎ Estabilidad positiva (+${calibres.toFixed(2)} cal.): CP detrás del CG genera momento restaurador óptimo.`;
+      } else {
+        stabBanner.textContent = `▲ Margen reducido (+${calibres.toFixed(2)} cal.): se recomienda reducir ángulo de ataque lateral.`;
+      }
+
+      const polarPoints = [];
+      for (let a = -15; a <= 15; a += 1.5) {
+        const clP = cfg.clSlope * a;
+        const cdP = cfg.cd0 + cfg.kInducido * a * a;
+        const xSvg = 42 + Math.min(1, cdP / 1.4) * 370;
+        const ySvg = 70 - Math.max(-1, Math.min(1, clP / 1.8)) * 50;
+        polarPoints.push(`${polarPoints.length === 0 ? "M" : "L"} ${xSvg.toFixed(1)} ${ySvg.toFixed(1)}`);
+      }
+      document.getElementById("polar-curve-path").setAttribute("d", polarPoints.join(" "));
+
+      const xDot = 42 + Math.min(1, cd / 1.4) * 370;
+      const yDot = 70 - Math.max(-1, Math.min(1, cl / 1.8)) * 50;
+      document.getElementById("polar-live-dot").setAttribute("cx", xDot.toFixed(1));
+      document.getElementById("polar-live-dot").setAttribute("cy", yDot.toFixed(1));
+      document.getElementById("polar-point-lbl").textContent = `α = ${aoa.toFixed(1)}° · C_L = ${cl.toFixed(2)}`;
+    }
+
+    function dibujarTunelViento() {
+      const canvas = document.getElementById("aero-wind-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const vel = parseFloat(document.getElementById("input-aero-vel").value);
+      const aoa = parseFloat(document.getElementById("input-aero-aoa").value);
+      const rad = (-aoa * Math.PI) / 180;
+
+      ctx.fillStyle = "#040208";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(212, 163, 72, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 45) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 35; gy < h; gy += 45) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      const cx = 315;
+      const cy = h / 2;
+      const speedPx = 2.2 + (vel / 65) * 8.5;
+
+      particulasViento.forEach((p) => {
+        p.x += speedPx * p.speedFactor;
+        if (p.x > w + 30) {
+          p.x = -30;
+          p.y = 20 + Math.random() * (h - 40);
+        }
+
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        let desvY = 0;
+
+        if (dist < 135 && dx > -110) {
+          const factorCercania = 1 - dist / 135;
+          const signo = dy >= 0 ? 1 : -1;
+          desvY = signo * factorCercania * 24 - Math.sin(rad) * 14 * factorCercania;
+        }
+
+        const esEstela = dx > 55 && Math.abs(dy) < 42;
+        if (esEstela) {
+          desvY += Math.sin(p.x * 0.09 + p.y) * (4 + Math.abs(aoa) * 0.45);
+          ctx.strokeStyle = "rgba(250, 225, 157, 0.72)";
+        } else {
+          ctx.strokeStyle = "rgba(212, 163, 72, 0.45)";
+        }
+
+        ctx.lineWidth = esEstela ? 1.8 : 1.3;
+        ctx.beginPath();
+        ctx.moveTo(p.x - p.len, p.y + desvY * 0.7);
+        ctx.lineTo(p.x, p.y + desvY);
+        ctx.stroke();
+      });
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rad);
+
+      ctx.fillStyle = "rgba(212, 163, 72, 0.25)";
+      ctx.strokeStyle = "#fae19d";
+      ctx.lineWidth = 2;
+
+      if (perfilAeroActual === "cohete") {
+        ctx.beginPath();
+        ctx.moveTo(-105, 0);
+        ctx.quadraticCurveTo(-65, -16, -32, -16);
+        ctx.lineTo(88, -16);
+        ctx.lineTo(88, 16);
+        ctx.lineTo(-32, 16);
+        ctx.quadraticCurveTo(-65, 16, -105, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(46, -16);
+        ctx.lineTo(88, -36);
+        ctx.lineTo(96, -16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(46, 16);
+        ctx.lineTo(88, 36);
+        ctx.lineTo(96, 16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (perfilAeroActual === "ojiva") {
+        ctx.beginPath();
+        ctx.moveTo(-95, 0);
+        ctx.quadraticCurveTo(-20, -28, 85, -28);
+        ctx.lineTo(85, 28);
+        ctx.quadraticCurveTo(-20, 28, -95, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (perfilAeroActual === "aleron") {
+        ctx.beginPath();
+        ctx.moveTo(-85, 0);
+        ctx.quadraticCurveTo(-20, -14, 85, 0);
+        ctx.quadraticCurveTo(-20, 14, -85, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(20, 0, 56, -Math.PI / 2, Math.PI / 2, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(250, 225, 157, 0.65)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(20, -52);
+        ctx.lineTo(-48, 0);
+        ctx.moveTo(20, 52);
+        ctx.lineTo(-48, 0);
+        ctx.stroke();
+      }
+
+      ctx.restore();
       requestAnimationFrame(dibujarTunelViento);
     }
 
     /* =========================================================
-       RELOJ CUENTA REGRESIVA
+       CONTADOR DE MISIÓN
        ========================================================= */
-    const targetDate = new Date("2026-04-12T12:00:00").getTime();
+    const targetDate = new Date("2026-12-05T12:07:00-07:00").getTime();
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
+    function updateMissionClock() {
+      const now = Date.now();
+      const diff = targetDate - now;
 
-      if (distance <= 0) {
+      if (diff <= 0) {
         document.getElementById("cd-days").textContent = "00";
         document.getElementById("cd-hours").textContent = "00";
         document.getElementById("cd-mins").textContent = "00";
@@ -5417,20 +6096,23 @@
         return;
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
 
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    updateMissionClock();
+    setInterval(updateMissionClock, 1000);
+    actualizarTodoParacaidas();
+    inicializarParticulasViento();
+    actualizarSimulacionAero();
+    requestAnimationFrame(dibujarTunelViento);
   </script>
-
 </body>
 </html>
