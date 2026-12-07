@@ -2877,7 +2877,7 @@
       display: block;
     }
 
-    /* SECCIÓN FINAL: MISIÓN GAMMA-502-05 */
+    /* SECCIÓN MISIÓN GAMMA-502-05 */
     .gamma-mission-wrapper {
       margin-top: 42px;
     }
@@ -3096,6 +3096,234 @@
     }
 
     /* =========================================================
+       BLOQUE FINAL DE CAMPAÑA: RESULTADOS Y CAPACIDAD PREDICTIVA
+       ========================================================= */
+    .predictive-results-section {
+      margin-top: 38px;
+      background: var(--glass-panel);
+      border: 1px solid rgba(212, 163, 72, 0.5);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+    }
+
+    .predictive-banner-top {
+      background: linear-gradient(90deg, rgba(140, 98, 27, 0.32) 0%, rgba(212, 163, 72, 0.18) 50%, rgba(140, 98, 27, 0.32) 100%);
+      border-bottom: 1px solid rgba(212, 163, 72, 0.38);
+      padding: 20px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .predictive-banner-top h2 {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, #fff7d6 0%, #e5b864 55%, #9e6f21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .predictive-body {
+      padding: 32px 36px 36px;
+    }
+
+    .predictive-lead {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .apogee-cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .apogee-stat-box {
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.38);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .apogee-stat-box.pending-box {
+      border-style: dashed;
+      border-color: rgba(212, 163, 72, 0.32);
+    }
+
+    .apogee-stat-box span {
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rocket-gold);
+    }
+
+    .apogee-stat-box strong {
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--rocket-gold-light);
+      line-height: 1.1;
+    }
+
+    .apogee-stat-box.pending-box strong {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .apogee-stat-box small {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .error-highlight-banner {
+      background: linear-gradient(135deg, rgba(212, 163, 72, 0.2) 0%, rgba(16, 15, 36, 0.96) 50%, rgba(212, 163, 72, 0.2) 100%);
+      border: 1.5px solid var(--rocket-gold);
+      border-radius: 18px;
+      padding: 24px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(212, 163, 72, 0.14);
+    }
+
+    .error-highlight-banner span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+      margin-bottom: 6px;
+    }
+
+    .error-highlight-banner strong {
+      display: block;
+      font-family: 'Syncopate', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: #fff7d6;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      text-shadow: 0 0 22px rgba(250, 225, 157, 0.45);
+    }
+
+    .error-highlight-banner small {
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .visual-comparison-card {
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.32);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+    }
+
+    .visual-comparison-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+
+    .comp-bar-row {
+      margin-bottom: 14px;
+    }
+
+    .comp-bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .comp-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .comp-bar-label strong {
+      color: var(--rocket-gold-light);
+    }
+
+    .comp-bar-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 72, 0.25);
+      overflow: hidden;
+    }
+
+    .comp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .comp-bar-fill.rpl-bar {
+      background: linear-gradient(90deg, #8c621b, #d4a348);
+    }
+
+    .comp-bar-fill.exp-bar {
+      background: linear-gradient(90deg, #d4a348, #fff3c4);
+      box-shadow: 0 0 12px rgba(250, 225, 157, 0.45);
+    }
+
+    .comp-bar-fill.matlab-bar {
+      background: rgba(194, 185, 207, 0.22);
+    }
+
+    .predictive-analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .analysis-text-box {
+      background: rgba(4, 2, 8, 0.92);
+      border: 1px solid rgba(212, 163, 72, 0.34);
+      border-left: 4px solid var(--rocket-gold);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .analysis-text-box span {
+      display: block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rocket-gold-light);
+      margin-bottom: 8px;
+    }
+
+    .analysis-text-box p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: var(--text-white);
+      margin: 0;
+    }
+
+    /* =========================================================
        FOOTER
        ========================================================= */
     footer {
@@ -3134,7 +3362,9 @@
       .rocket-charts-grid,
       .campaign-prototype-card,
       .gamma-photos-grid-3,
-      .gamma-videos-grid-2 {
+      .gamma-videos-grid-2,
+      .apogee-cards-grid-3,
+      .predictive-analysis-grid {
         grid-template-columns: 1fr;
       }
       .gamma-data-grid {
@@ -3180,7 +3410,9 @@
       .quadrant-slot,
       .rocket-chart-body,
       .campaign-proto-info,
-      .gamma-main-card {
+      .gamma-main-card,
+      .predictive-banner-top,
+      .predictive-body {
         padding: 24px 18px;
       }
       .cad-meta-grid,
@@ -3562,7 +3794,7 @@
           </div>
         </article>
 
-        <!-- SECCIÓN FINAL: MISIÓN GAMMA-502-05 -->
+        <!-- SECCIÓN MISIÓN GAMMA-502-05 -->
         <section class="gamma-mission-wrapper">
           <article class="gamma-main-card">
             <div class="gamma-card-header">
@@ -3648,7 +3880,7 @@
             </div>
           </article>
 
-          <!-- GALERÍA DE 3 RECUADROS PARA FOTOS + 2 ENLACES DE VIDEO (PEGADO JUSTO ABAJO) -->
+          <!-- GALERÍA DE 3 RECUADROS PARA FOTOS + 2 ENLACES DE VIDEO -->
           <div class="gamma-media-attached">
 
             <!-- 3 RECUADROS PARA FOTOS -->
@@ -3724,6 +3956,100 @@
               </article>
             </div>
 
+          </div>
+        </section>
+
+        <!-- SECCIÓN FINAL DE CAMPAÑA: RESULTADOS Y CAPACIDAD PREDICTIVA -->
+        <section class="predictive-results-section">
+          <div class="predictive-banner-top">
+            <h2>09 · Resultados y capacidad predictiva</h2>
+            <span class="campaign-proto-tag">Misión GAMMA-502-05 · Validación</span>
+          </div>
+
+          <div class="predictive-body">
+            <p class="predictive-lead">
+              Comparativa cuantitativa entre las predicciones matemáticas y la medición real registrada por el altímetro barométrico a bordo de <strong>TΔLE-I “Ícaro”</strong>.
+            </p>
+
+            <!-- TARJETAS DE APOGEO: RPL vs EXPERIMENTAL vs MATLAB -->
+            <div class="apogee-cards-grid-3">
+              <div class="apogee-stat-box">
+                <span>Apogeo Predicho · RPL</span>
+                <strong>60.1 m</strong>
+                <small>Simulación aerodinámica preliminar</small>
+              </div>
+
+              <div class="apogee-stat-box">
+                <span>Apogeo Experimental</span>
+                <strong>57 m</strong>
+                <small>Medición real vía altímetro Estes</small>
+              </div>
+
+              <div class="apogee-stat-box pending-box">
+                <span>Apogeo Predicho · MATLAB</span>
+                <strong>Pendiente</strong>
+                <small>Dato numérico aún no obtenido</small>
+              </div>
+            </div>
+
+            <!-- RECTÁNGULO DESTACADO DE ERROR PORCENTUAL RPL -->
+            <div class="error-highlight-banner">
+              <span>Error Porcentual · RPL</span>
+              <strong>5.44 %</strong>
+              <small>Cálculo: |60.1 m − 57 m| / 57 m × 100 = 5.44 %  ·  Error MATLAB: No disponible (sin predicción registrada)</small>
+            </div>
+
+            <!-- COMPARACIÓN VISUAL ENTRE PREDICCIONES Y EXPERIMENTO -->
+            <div class="visual-comparison-card">
+              <h3>Comparación Visual entre Predicciones y Experimento</h3>
+
+              <div class="comp-bar-row">
+                <div class="comp-bar-label">
+                  <span>Predicción RPL (60.1 m)</span>
+                  <strong>100 % escala ref.</strong>
+                </div>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill rpl-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="comp-bar-row">
+                <div class="comp-bar-label">
+                  <span>Apogeo Experimental · Altímetro (57 m)</span>
+                  <strong>94.8 % de RPL</strong>
+                </div>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill exp-bar" style="width: 94.84%;"></div>
+                </div>
+              </div>
+
+              <div class="comp-bar-row">
+                <div class="comp-bar-label">
+                  <span>Predicción MATLAB (Dato no obtenido aún)</span>
+                  <strong>N/D</strong>
+                </div>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill matlab-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DESCRIPCIÓN DEL COMPORTAMIENTO Y EXPLICACIÓN DE DISCREPANCIAS -->
+            <div class="predictive-analysis-grid">
+              <div class="analysis-text-box">
+                <span>◈ Descripción del comportamiento observado</span>
+                <p>
+                  El vehículo despegó de manera limpia y estable siguiendo una trayectoria ascendente recta durante la fase propulsada. Al aproximarse a su punto máximo de altura (<strong>57 m</strong>), las corrientes de viento provocaron una ligera desviación lateral antes de que el paracaídas se desplegara por completo sin quemaduras, logrando un descenso controlado y un aterrizaje suave sin daños en la estructura ni en el altímetro.
+                </p>
+              </div>
+
+              <div class="analysis-text-box">
+                <span>◈ Explicación breve de las discrepancias encontradas</span>
+                <p>
+                  La diferencia de <strong>3.1 m</strong> (<strong>5.44 %</strong> de error) entre el apogeo predicho por RPL (<strong>60.1 m</strong>) y la altura real medida (<strong>57 m</strong>) se atribuye principalmente a la ligera desviación lateral provocada por ráfagas de viento cerca del apogeo —que transfirió parte de la energía vertical hacia desplazamiento horizontal—, además de pérdidas reales por fricción en la torre de lanzamiento y variaciones atmosféricas locales (23 °C y 44.5 % de humedad). El valor de MATLAB permanece pendiente de ejecución.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -5572,45 +5898,46 @@
       const g = 9.81;
 
       const areaM2 = Math.PI * Math.pow(diamM / 2, 2);
-      const areaCm2 = areaM2 * 10000;
-      const velTerminal = Math.sqrt((2 * masaKg * g) / (rho * areaM2 * cdActualChute));
-      const largoCuerdasCm = diamCm * 1.3;
-      const tauSeg = velTerminal / g;
-
-      const argExp = (g * alturaM) / (velTerminal * velTerminal);
-      const tAnalitico = argExp > 20
-        ? (velTerminal / g) * (argExp + Math.log(2))
-        : (velTerminal / g) * Math.acosh(Math.exp(argExp));
-
-      const distFreno95 = ((velTerminal * velTerminal) / g) * Math.log(Math.cosh(Math.atanh(0.95)));
-      const reTerminal = Math.round((velTerminal * diamM) / 1.5e-5);
+      const areaCm2 = Math.round(areaM2 * 10000);
+      const velTerminal = Math.sqrt((2 * masaKg * g) / (rho * cdActualChute * areaM2));
+      const cuerdasCm = (diamCm * 1.3).toFixed(1);
 
       trayectoriaChute = generarTrayectoriaNumerica(diamCm, masaG, alturaM, cdActualChute);
-      const ultimoPunto = trayectoriaChute[trayectoriaChute.length - 1];
-      const tiempoTotal = ultimoPunto.t;
-      const diffTiempo = tiempoTotal - tAnalitico;
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
 
       document.getElementById("res-chute-vel").textContent = `${velTerminal.toFixed(2)} m/s`;
-      document.getElementById("res-chute-area").textContent = `${Math.round(areaCm2)} cm²`;
-      document.getElementById("res-chute-lines").textContent = `${largoCuerdasCm.toFixed(1)} cm`;
+      document.getElementById("res-chute-area").textContent = `${areaCm2} cm²`;
+      document.getElementById("res-chute-lines").textContent = `${cuerdasCm} cm`;
       document.getElementById("res-chute-time").textContent = `${tiempoTotal.toFixed(1)} s`;
-      document.getElementById("phys-tau-val").textContent = `${tauSeg.toFixed(2)} s`;
-
-      document.getElementById("val-time-analytic").textContent = `${tAnalitico.toFixed(1)} s`;
-      document.getElementById("val-time-numeric").textContent = `${tiempoTotal.toFixed(1)} s`;
-      document.getElementById("val-brake-dist").textContent = `${distFreno95.toFixed(2)} m`;
-      document.getElementById("val-re-terminal").textContent = `Re ≈ ${reTerminal.toLocaleString("es-MX")}`;
-      document.getElementById("phys-validation-note").textContent =
-        `◎ Concordancia teórica: el transitorio de apertura añade ${diffTiempo >= 0 ? "+" : ""}${diffTiempo.toFixed(2)} s respecto a la ecuación cerrada.`;
 
       const banner = document.getElementById("res-chute-status");
-      if (velTerminal > 4.8) {
-        banner.textContent = "▲ Velocidad alta (> 4.8 m/s): aumenta el diámetro para evitar impacto brusco.";
-      } else if (velTerminal < 2.8) {
-        banner.textContent = "◈ Descenso muy lento (< 2.8 m/s): mayor deriva por viento lateral.";
+      if (velTerminal <= 4.0) {
+        banner.textContent = "◎ Aterrizaje seguro: protege el altímetro Estes y la estructura de PLA-AERO.";
+        banner.style.color = "#fae19d";
+        banner.style.borderColor = "rgba(212, 163, 72, 0.55)";
+      } else if (velTerminal <= 5.2) {
+        banner.textContent = "◈ Descenso moderado: aumenta el diámetro 3–4 cm para reducir impacto lateral.";
+        banner.style.color = "#f5f2fa";
+        banner.style.borderColor = "rgba(212, 163, 72, 0.38)";
       } else {
-        banner.textContent = "◎ Aterrizaje seguro (2.8 – 4.8 m/s): protege el altímetro Estes y la estructura.";
+        banner.textContent = "△ Velocidad alta: riesgo de daño en alerones. Incrementa el área de campana.";
+        banner.style.color = "#ff9b85";
+        banner.style.borderColor = "rgba(255, 130, 100, 0.45)";
       }
+
+      const tau = velTerminal / g;
+      const tAnalitico = (velTerminal / g) * Math.acosh(Math.exp((g * alturaM) / (velTerminal * velTerminal)));
+      const distFreno = ((velTerminal * velTerminal) / g) * Math.log(Math.cosh(Math.atanh(0.95)));
+      const reTerminal = Math.round((rho * velTerminal * diamM) / 1.81e-5);
+      const diffTiempo = Math.max(0, tiempoTotal - tAnalitico);
+
+      document.getElementById("phys-tau-val").textContent = `${tau.toFixed(2)} s`;
+      document.getElementById("val-time-analytic").textContent = `${tAnalitico.toFixed(1)} s`;
+      document.getElementById("val-time-numeric").textContent = `${tiempoTotal.toFixed(1)} s`;
+      document.getElementById("val-brake-dist").textContent = `${distFreno.toFixed(2)} m`;
+      document.getElementById("val-re-terminal").textContent = `Re ≈ ${reTerminal.toLocaleString("es-MX")}`;
+      document.getElementById("phys-validation-note").textContent =
+        `◎ Concordancia teórica: el transitorio de apertura añade +${diffTiempo.toFixed(2)} s respecto a la ecuación cerrada.`;
 
       document.getElementById("lbl-alt-100").textContent = `${alturaM}m`;
       document.getElementById("lbl-alt-50").textContent = `${Math.round(alturaM / 2)}m`;
@@ -5618,7 +5945,7 @@
       document.getElementById("axis-t-max1").textContent = `${tiempoTotal.toFixed(1)}s`;
       document.getElementById("axis-t-max2").textContent = `${tiempoTotal.toFixed(1)}s`;
 
-      const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
+      const vMaxGrafica = Math.max(6, Math.ceil(velTerminal * 1.25));
       document.getElementById("axis-v-max").textContent = `${vMaxGrafica.toFixed(1)}m/s`;
 
       document.getElementById("path-alt-preview").setAttribute(
@@ -5630,237 +5957,231 @@
         construirPathSvg(trayectoriaChute, "v", tiempoTotal, vMaxGrafica, true)
       );
 
-      if (tiempoActualSim > tiempoTotal) tiempoActualSim = tiempoTotal;
-
-      renderizarFrameParacaidas(diamCm, masaG, alturaM, tiempoTotal, vMaxGrafica);
+      reiniciarSimulacionParacaidas();
     }
 
-    function renderizarFrameParacaidas(diamCm, masaG, alturaM, tiempoTotal, vMaxGrafica) {
+    function renderizarInstanteSimulacion(tObj) {
       if (!trayectoriaChute.length) return;
 
-      let actual = trayectoriaChute[0];
-      const subconjunto = [];
-      for (let i = 0; i < trayectoriaChute.length; i++) {
-        if (trayectoriaChute[i].t <= tiempoActualSim) {
-          actual = trayectoriaChute[i];
-          subconjunto.push(actual);
-        } else {
-          break;
-        }
-      }
-      if (!subconjunto.length) subconjunto.push(trayectoriaChute[0]);
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
+      const alturaMax = trayectoriaChute[0].h;
+      const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
+      const masaG = parseFloat(document.getElementById("input-chute-mass").value);
 
-      const fraccionCaida = 1 - actual.h / alturaM;
-      const desplazamientoY = fraccionCaida * 244;
-      const balanceoX = Math.sin(actual.t * 2.6) * (6 * (1 - fraccionCaida * 0.6));
+      const diamM = diamCm / 100;
+      const masaKg = masaG / 1000;
+      const rho = 1.16;
+      const g = 9.81;
+      const areaMax = Math.PI * Math.pow(diamM / 2, 2);
+      const velTerminal = Math.sqrt((2 * masaKg * g) / (rho * cdActualChute * areaMax));
+      const vMaxGrafica = Math.max(6, Math.ceil(velTerminal * 1.25));
 
+      let idx = trayectoriaChute.findIndex((p) => p.t >= tObj);
+      if (idx === -1) idx = trayectoriaChute.length - 1;
+      const punto = trayectoriaChute[idx];
+
+      document.getElementById("sim-live-clock").textContent =
+        `t = ${punto.t.toFixed(1)} s  |  h = ${punto.h.toFixed(1)} m`;
+      document.getElementById("tower-alt-readout").textContent = `${punto.h.toFixed(1)} m`;
+      document.getElementById("chart-alt-val").textContent = `h = ${punto.h.toFixed(1)} m`;
+      document.getElementById("chart-vel-val").textContent = `v = ${punto.v.toFixed(2)} m/s`;
+
+      const progresoCaida = 1 - punto.h / Math.max(1, alturaMax);
+      const yRig = progresoCaida * 244;
+      const balanceo = punto.h > 0 ? Math.sin(punto.t * 3.2) * 3.5 : 0;
       document.getElementById("anim-chute-rig").setAttribute(
         "transform",
-        `translate(${balanceoX.toFixed(1)}, ${desplazamientoY.toFixed(1)})`
+        `translate(${balanceo.toFixed(1)}, ${yRig.toFixed(1)})`
       );
 
-      const escalaDiam = (diamCm / 32) * actual.apertura;
+      const escalaCampana = (0.45 + 0.55 * punto.apertura) * (0.72 + (diamCm / 32) * 0.34);
       document.getElementById("anim-chute-canopy").setAttribute(
         "transform",
-        `translate(112, 18) scale(${escalaDiam.toFixed(2)}, ${Math.max(0.45, actual.apertura).toFixed(2)})`
+        `translate(112, 18) scale(${escalaCampana.toFixed(2)}, ${escalaCampana.toFixed(2)})`
       );
 
-      const x0 = 42, x1 = 444, yTop = 16, yBot = 108;
-      const px = x0 + (actual.t / tiempoTotal) * (x1 - x0);
-      const pyAlt = yBot - (actual.h / alturaM) * (yBot - yTop);
-      const pyVel = yBot - (actual.v / vMaxGrafica) * (yBot - yTop);
+      const subTrayectoria = trayectoriaChute.slice(0, idx + 1);
+      const x0 = 42;
+      const x1 = 444;
+      const yTop = 16;
+      const yBot = 108;
+      const px = x0 + (punto.t / tiempoTotal) * (x1 - x0);
 
+      const pyAlt = yBot - (punto.h / Math.max(1, alturaMax)) * (yBot - yTop);
       document.getElementById("path-alt-live").setAttribute(
         "d",
-        construirPathSvg(subconjunto, "h", tiempoTotal, alturaM, true)
+        construirPathSvg(subTrayectoria, "h", tiempoTotal, alturaMax, true)
       );
       document.getElementById("dot-alt-live").setAttribute("cx", px.toFixed(1));
       document.getElementById("dot-alt-live").setAttribute("cy", pyAlt.toFixed(1));
 
+      const pyVel = yBot - Math.min(1, punto.v / vMaxGrafica) * (yBot - yTop);
       document.getElementById("path-vel-live").setAttribute(
         "d",
-        construirPathSvg(subconjunto, "v", tiempoTotal, vMaxGrafica, true)
+        construirPathSvg(subTrayectoria, "v", tiempoTotal, vMaxGrafica, true)
       );
       document.getElementById("dot-vel-live").setAttribute("cx", px.toFixed(1));
       document.getElementById("dot-vel-live").setAttribute("cy", pyVel.toFixed(1));
 
-      document.getElementById("sim-live-clock").textContent = `t = ${actual.t.toFixed(1)} s  |  h = ${actual.h.toFixed(1)} m`;
-      document.getElementById("tower-alt-readout").textContent = `${actual.h.toFixed(1)} m`;
-      document.getElementById("chart-alt-val").textContent = `h = ${actual.h.toFixed(1)} m`;
-      document.getElementById("chart-vel-val").textContent = `v = ${actual.v.toFixed(2)} m/s`;
-
-      const masaKg = masaG / 1000;
-      const g = 9.81;
-      const rho = 1.16;
-      const diamM = diamCm / 100;
       const pesoN = masaKg * g;
-      const areaMax = Math.PI * Math.pow(diamM / 2, 2);
-      const arrastreN = 0.5 * rho * actual.v * actual.v * cdActualChute * (areaMax * actual.apertura);
+      const areaInst = areaMax * punto.apertura;
+      const arrastreN = 0.5 * rho * punto.v * punto.v * cdActualChute * areaInst;
       const acelNeta = Math.max(0, g - arrastreN / masaKg);
-      const razonFuerzas = Math.min(100, (arrastreN / pesoN) * 100);
-
-      const epInicial = masaKg * g * alturaM;
-      const epActual = masaKg * g * actual.h;
-      const ekActual = 0.5 * masaKg * actual.v * actual.v;
-      const eDisipada = Math.max(0, epInicial - epActual - ekActual);
-      const potenciaDisipada = arrastreN * actual.v;
+      const razonDragPeso = Math.min(100, (arrastreN / pesoN) * 100);
 
       document.getElementById("phys-weight-val").textContent = `${pesoN.toFixed(3)} N`;
       document.getElementById("phys-drag-val").textContent = `${arrastreN.toFixed(3)} N`;
-      document.getElementById("phys-drag-bar").style.width = `${razonFuerzas.toFixed(1)}%`;
-
-      document.getElementById("phys-ep-val").textContent = `${epActual.toFixed(1)} J`;
-      document.getElementById("phys-ek-val").textContent = `${ekActual.toFixed(2)} J`;
-      document.getElementById("phys-ediss-val").textContent = `${eDisipada.toFixed(1)} J`;
-      document.getElementById("phys-power-val").textContent = `${potenciaDisipada.toFixed(2)} W`;
-      document.getElementById("phys-re-ratio-val").textContent = `${razonFuerzas.toFixed(1)} %`;
+      document.getElementById("phys-drag-bar").style.width = `${razonDragPeso.toFixed(1)}%`;
 
       document.getElementById("fbd-weight-lbl").textContent = `W = ${pesoN.toFixed(3)} N`;
       document.getElementById("fbd-drag-lbl").textContent = `F_D = ${arrastreN.toFixed(3)} N`;
       document.getElementById("fbd-accel-text").textContent = `a = ${acelNeta.toFixed(2)} m/s²`;
 
-      const largoVectorArrastre = (razonFuerzas / 100) * 58;
-      const yFinDrag = 82 - largoVectorArrastre;
-      const dragLine = document.getElementById("fbd-drag-line");
-      const dragHead = document.getElementById("fbd-drag-head");
+      const longitudFlechaDrag = (razonDragPeso / 100) * 54;
+      const yFinFlecha = 82 - longitudFlechaDrag;
+      document.getElementById("fbd-drag-line").setAttribute("y2", yFinFlecha.toFixed(1));
 
-      if (largoVectorArrastre > 3) {
-        dragLine.setAttribute("y1", "82");
-        dragLine.setAttribute("y2", yFinDrag.toFixed(1));
-        dragHead.setAttribute(
+      const flechaHead = document.getElementById("fbd-drag-head");
+      if (longitudFlechaDrag > 6) {
+        flechaHead.setAttribute("opacity", "1");
+        flechaHead.setAttribute(
           "points",
-          `170,${(yFinDrag - 5).toFixed(1)} 165,${(yFinDrag + 3).toFixed(1)} 175,${(yFinDrag + 3).toFixed(1)}`
+          `170,${(yFinFlecha - 6).toFixed(1)} 165,${(yFinFlecha + 3).toFixed(1)} 175,${(yFinFlecha + 3).toFixed(1)}`
         );
-        dragHead.setAttribute("opacity", "1");
       } else {
-        dragLine.setAttribute("y1", "82");
-        dragLine.setAttribute("y2", "82");
-        dragHead.setAttribute("opacity", "0");
+        flechaHead.setAttribute("opacity", "0");
       }
 
-      const regimeTxt = document.getElementById("fbd-regime-text");
-      if (actual.h <= 0.01) {
-        regimeTxt.textContent = "Aterrizaje (h = 0)";
-      } else if (actual.t < 0.65) {
-        regimeTxt.textContent = "Inflado campana";
-      } else if (razonFuerzas > 97) {
-        regimeTxt.textContent = "Vel. Terminal (F_D ≈ W)";
+      const regimeEl = document.getElementById("fbd-regime-text");
+      if (punto.h <= 0.01) {
+        regimeEl.textContent = "Aterrizaje (h = 0 m)";
+      } else if (punto.apertura < 0.99) {
+        regimeEl.textContent = "Inflado de campana";
+      } else if (razonDragPeso < 96) {
+        regimeEl.textContent = "Aceleración transitoria";
       } else {
-        regimeTxt.textContent = "Acelerando (F_D < W)";
+        regimeEl.textContent = "Velocidad terminal (F_D = W)";
       }
+
+      const epJ = masaKg * g * punto.h;
+      const ekJ = 0.5 * masaKg * punto.v * punto.v;
+      const epInicial = masaKg * g * alturaMax;
+      const edissJ = Math.max(0, epInicial - epJ - ekJ);
+      const potenciaW = arrastreN * punto.v;
+
+      document.getElementById("phys-ep-val").textContent = `${epJ.toFixed(1)} J`;
+      document.getElementById("phys-ek-val").textContent = `${ekJ.toFixed(2)} J`;
+      document.getElementById("phys-ediss-val").textContent = `${edissJ.toFixed(1)} J`;
+      document.getElementById("phys-power-val").textContent = `${potenciaW.toFixed(2)} W`;
+      document.getElementById("phys-re-ratio-val").textContent = `${razonDragPeso.toFixed(1)} %`;
     }
 
-    function loopAnimacionParacaidas(timestamp) {
+    function pasoAnimacionParacaidas(timestamp) {
       if (!simActiva) return;
       if (!ultimoFrameTs) ultimoFrameTs = timestamp;
+
       const deltaSeg = (timestamp - ultimoFrameTs) / 1000;
       ultimoFrameTs = timestamp;
 
-      const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
-      const masaG = parseFloat(document.getElementById("input-chute-mass").value);
-      const alturaM = parseFloat(document.getElementById("input-chute-height").value);
       const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
-      const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
-
-      tiempoActualSim += deltaSeg * 2.2;
+      const factorVelocidad = tiempoTotal > 12 ? 1.8 : 1.0;
+      tiempoActualSim += deltaSeg * factorVelocidad;
 
       if (tiempoActualSim >= tiempoTotal) {
         tiempoActualSim = tiempoTotal;
+        renderizarInstanteSimulacion(tiempoActualSim);
         simActiva = false;
         document.getElementById("btn-toggle-chute-sim").textContent = "▶ Simular caída";
+        return;
       }
 
-      renderizarFrameParacaidas(diamCm, masaG, alturaM, tiempoTotal, vMaxGrafica);
-
-      if (simActiva) animFrameId = requestAnimationFrame(loopAnimacionParacaidas);
+      renderizarInstanteSimulacion(tiempoActualSim);
+      animFrameId = requestAnimationFrame(pasoAnimacionParacaidas);
     }
 
     function toggleSimulacionParacaidas() {
+      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1]?.t || 0;
+      if (tiempoActualSim >= tiempoTotal) {
+        tiempoActualSim = 0;
+      }
+
+      simActiva = !simActiva;
       const btn = document.getElementById("btn-toggle-chute-sim");
-      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
 
       if (simActiva) {
-        simActiva = false;
-        btn.textContent = "▶ Continuar";
-        if (animFrameId) cancelAnimationFrame(animFrameId);
-      } else {
-        if (tiempoActualSim >= tiempoTotal - 0.05) tiempoActualSim = 0;
-        simActiva = true;
-        ultimoFrameTs = null;
         btn.textContent = "❚❚ Pausar";
-        animFrameId = requestAnimationFrame(loopAnimacionParacaidas);
+        ultimoFrameTs = null;
+        animFrameId = requestAnimationFrame(pasoAnimacionParacaidas);
+      } else {
+        btn.textContent = "▶ Reanudar";
+        if (animFrameId) cancelAnimationFrame(animFrameId);
       }
     }
 
     function reiniciarSimulacionParacaidas() {
       simActiva = false;
-      if (animFrameId) cancelAnimationFrame(animFrameId);
       tiempoActualSim = 0;
       ultimoFrameTs = null;
-      document.getElementById("btn-toggle-chute-sim").textContent = "▶ Simular caída";
-
-      const diamCm = parseFloat(document.getElementById("input-chute-diam").value);
-      const masaG = parseFloat(document.getElementById("input-chute-mass").value);
-      const alturaM = parseFloat(document.getElementById("input-chute-height").value);
-      const tiempoTotal = trayectoriaChute[trayectoriaChute.length - 1].t;
-      const vMaxGrafica = Math.max(6, Math.ceil(Math.max(...trayectoriaChute.map((p) => p.v)) + 0.5));
-
-      renderizarFrameParacaidas(diamCm, masaG, alturaM, tiempoTotal, vMaxGrafica);
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const btn = document.getElementById("btn-toggle-chute-sim");
+      if (btn) btn.textContent = "▶ Simular caída";
+      renderizarInstanteSimulacion(0);
     }
 
     /* =========================================================
-       CATEGORÍA 4: TÚNEL DE VIENTO VIRTUAL 2D (CANVAS)
+       CATEGORÍA 4: TÚNEL DE VIENTO VIRTUAL (SIMULACIONES AERO)
        ========================================================= */
-    const perfilesAero = {
-      cohete: {
-        nombre: "Fuselaje Completo TΔLE-I",
-        cd0: 0.48,
-        kInducido: 0.018,
-        clSlope: 0.085,
-        areaRef: 0.0011,
-        longChar: 0.34,
-        cpBaseCm: 24.5
-      },
-      ojiva: {
-        nombre: "Ojiva Parabólica (PLA-AERO)",
-        cd0: 0.24,
-        kInducido: 0.012,
-        clSlope: 0.045,
-        areaRef: 0.00105,
-        longChar: 0.095,
-        cpBaseCm: 22.8
-      },
-      aleron: {
-        nombre: "Alerón Estabilizador (Perfil Delgado)",
-        cd0: 0.14,
-        kInducido: 0.025,
-        clSlope: 0.11,
-        areaRef: 0.0018,
-        longChar: 0.065,
-        cpBaseCm: 25.4
-      },
-      paracaidas: {
-        nombre: "Campana de Paracaídas Octagonal",
-        cd0: 0.82,
-        kInducido: 0.005,
-        clSlope: 0.02,
-        areaRef: 0.0804,
-        longChar: 0.32,
-        cpBaseCm: 27.0
-      }
-    };
-
     let perfilAeroActual = "cohete";
     let particulasViento = [];
+    let aeroAnimFrame = null;
+
+    const datosPerfilesAero = {
+      cohete: {
+        nombre: "Fuselaje Completo TΔLE-I",
+        areaRef: 0.00108,
+        cd0: 0.48,
+        kInducido: 0.012,
+        pendienteCl: 0.085,
+        longitudChar: 0.34,
+        cpBasePct: 72
+      },
+      ojiva: {
+        nombre: "Ojiva Parabólica PLA-AERO",
+        areaRef: 0.00108,
+        cd0: 0.19,
+        kInducido: 0.008,
+        pendienteCl: 0.042,
+        longitudChar: 0.095,
+        cpBasePct: 58
+      },
+      aleron: {
+        nombre: "Alerón Estabilizador (Perfil)",
+        areaRef: 0.0024,
+        cd0: 0.14,
+        kInducido: 0.015,
+        pendienteCl: 0.105,
+        longitudChar: 0.065,
+        cpBasePct: 78
+      },
+      paracaidas: {
+        nombre: "Campana Paracaídas Octagonal",
+        areaRef: 0.0804,
+        cd0: 0.82,
+        kInducido: 0.002,
+        pendienteCl: 0.012,
+        longitudChar: 0.32,
+        cpBasePct: 84
+      }
+    };
 
     function inicializarParticulasViento() {
       particulasViento = [];
       for (let i = 0; i < 68; i++) {
         particulasViento.push({
           x: Math.random() * 680,
-          y: 22 + Math.random() * 266,
+          y: 18 + Math.random() * 274,
           len: 16 + Math.random() * 24,
-          speedFactor: 0.85 + Math.random() * 0.35
+          speedOffset: 0.85 + Math.random() * 0.3
         });
       }
     }
@@ -5875,68 +6196,62 @@
     function actualizarSimulacionAero() {
       const vel = parseFloat(document.getElementById("input-aero-vel").value);
       const aoa = parseFloat(document.getElementById("input-aero-aoa").value);
-      const cfg = perfilesAero[perfilAeroActual];
+      const cfg = datosPerfilesAero[perfilAeroActual];
       const rho = 1.16;
 
       document.getElementById("val-aero-vel").textContent = `${vel} m/s (${Math.round(vel * 3.6)} km/h)`;
       document.getElementById("val-aero-aoa").textContent = `${aoa.toFixed(1)}°`;
       document.getElementById("aero-active-profile-lbl").textContent = cfg.nombre;
 
-      const qDin = 0.5 * rho * vel * vel;
+      const qDinamica = 0.5 * rho * vel * vel;
       const mach = vel / 343;
-      const cl = cfg.clSlope * aoa;
-      const cd = cfg.cd0 + cfg.kInducido * aoa * aoa;
-      const fd = qDin * cfg.areaRef * cd;
-      const fl = qDin * cfg.areaRef * cl;
-      const re = (vel * cfg.longChar) / 1.5e-5;
-
-      document.getElementById("aero-q-readout").textContent = `${qDin.toFixed(1)} Pa`;
+      document.getElementById("aero-q-readout").textContent = `${qDinamica.toFixed(1)} Pa`;
       document.getElementById("aero-mach-readout").textContent = `Mach ${mach.toFixed(2)} (Subsónico)`;
-      document.getElementById("res-aero-drag").textContent = `${fd.toFixed(2)} N`;
-      document.getElementById("res-aero-lift").textContent = `${fl.toFixed(2)} N`;
+
+      const cl = cfg.pendienteCl * aoa;
+      const cd = cfg.cd0 + cfg.kInducido * (aoa * aoa);
+      const dragN = qDinamica * cfg.areaRef * cd;
+      const liftN = qDinamica * cfg.areaRef * cl;
+      const reynolds = (rho * vel * cfg.longitudChar) / 1.81e-5;
+
+      document.getElementById("res-aero-drag").textContent = `${dragN.toFixed(2)} N`;
+      document.getElementById("res-aero-lift").textContent = `${liftN.toFixed(2)} N`;
       document.getElementById("res-aero-cd").textContent = cd.toFixed(2);
-      document.getElementById("res-aero-re").textContent = `${(re / 1e5).toFixed(1)}×10⁵`;
+      document.getElementById("res-aero-re").textContent = `${(reynolds / 1e5).toFixed(1)}×10⁵`;
 
       const banner = document.getElementById("res-aero-banner");
-      if (Math.abs(aoa) >= 10) {
-        banner.textContent = "▲ Ángulo alto (|α| ≥ 10°): desprendimiento parcial de capa límite y mayor arrastre inducido.";
-      } else if (perfilAeroActual === "paracaidas") {
-        banner.textContent = "◈ Alta resistencia aerodinámica: desaceleración vertical controlada durante recuperación.";
+      if (perfilAeroActual === "paracaidas") {
+        banner.textContent = "◎ Alto coeficiente de arrastre (Cd = 0.82): frena el descenso de Ícaro eficazmente.";
+      } else if (Math.abs(aoa) <= 4) {
+        banner.textContent = "◎ Flujo laminar adherido: mínima resistencia parasitaria en ascenso vertical.";
+      } else if (Math.abs(aoa) <= 10) {
+        banner.textContent = "◈ Fuerza normal restauradora activa: los alerones corrigen la desviación angular.";
       } else {
-        banner.textContent = "◎ Flujo laminar adherido: baja resistencia parasitaria y alta eficiencia direccional.";
+        banner.textContent = "△ Ángulo elevado (>10°): incremento notable en arrastre inducido y vórtices de estela.";
       }
 
-      const cgCm = 18.4;
-      const cpCm = Math.max(19.5, cfg.cpBaseCm - Math.abs(aoa) * 0.14);
-      const diamCm = 3.7;
-      const calibres = (cpCm - cgCm) / diamCm;
-      const cpPct = Math.min(92, Math.max(55, (cpCm / 34) * 100));
+      const cpShift = Math.max(60, Math.min(82, cfg.cpBasePct - Math.abs(aoa) * 0.45));
+      const cpCm = ((cpShift / 100) * 34).toFixed(1);
+      const calibres = (((cpShift - 54) / 100) * 34 / 3.7).toFixed(2);
 
-      document.getElementById("aero-cp-marker").style.left = `${cpPct.toFixed(1)}%`;
-      document.getElementById("aero-cp-pos-lbl").textContent = `◎ CP: ${cpCm.toFixed(1)} cm`;
-      document.getElementById("aero-caliber-lbl").textContent = `Margen: +${calibres.toFixed(2)} Calibres`;
+      document.getElementById("aero-cp-marker").style.left = `${cpShift}%`;
+      document.getElementById("aero-cp-pos-lbl").textContent = `◎ CP: ${cpCm} cm`;
+      document.getElementById("aero-caliber-lbl").textContent = `Margen: +${calibres} Calibres`;
 
-      const stabBanner = document.getElementById("aero-stability-banner");
-      if (calibres >= 1.0) {
-        stabBanner.textContent = `◎ Estabilidad positiva (+${calibres.toFixed(2)} cal.): CP detrás del CG genera momento restaurador óptimo.`;
-      } else {
-        stabBanner.textContent = `▲ Margen reducido (+${calibres.toFixed(2)} cal.): se recomienda reducir ángulo de ataque lateral.`;
-      }
-
-      const polarPoints = [];
+      const dPolar = [];
       for (let a = -15; a <= 15; a += 1.5) {
-        const clP = cfg.clSlope * a;
-        const cdP = cfg.cd0 + cfg.kInducido * a * a;
-        const xSvg = 42 + Math.min(1, cdP / 1.4) * 370;
-        const ySvg = 70 - Math.max(-1, Math.min(1, clP / 1.8)) * 50;
-        polarPoints.push(`${polarPoints.length === 0 ? "M" : "L"} ${xSvg.toFixed(1)} ${ySvg.toFixed(1)}`);
+        const clP = cfg.pendienteCl * a;
+        const cdP = cfg.cd0 + cfg.kInducido * (a * a);
+        const px = 42 + Math.min(370, (cdP / 1.5) * 370);
+        const py = 70 - Math.max(-50, Math.min(50, (clP / 1.6) * 50));
+        dPolar.push(`${a === -15 ? "M" : "L"} ${px.toFixed(1)} ${py.toFixed(1)}`);
       }
-      document.getElementById("polar-curve-path").setAttribute("d", polarPoints.join(" "));
+      document.getElementById("polar-curve-path").setAttribute("d", dPolar.join(" "));
 
-      const xDot = 42 + Math.min(1, cd / 1.4) * 370;
-      const yDot = 70 - Math.max(-1, Math.min(1, cl / 1.8)) * 50;
-      document.getElementById("polar-live-dot").setAttribute("cx", xDot.toFixed(1));
-      document.getElementById("polar-live-dot").setAttribute("cy", yDot.toFixed(1));
+      const dotPx = 42 + Math.min(370, (cd / 1.5) * 370);
+      const dotPy = 70 - Math.max(-50, Math.min(50, (cl / 1.6) * 50));
+      document.getElementById("polar-live-dot").setAttribute("cx", dotPx.toFixed(1));
+      document.getElementById("polar-live-dot").setAttribute("cy", dotPy.toFixed(1));
       document.getElementById("polar-point-lbl").textContent = `α = ${aoa.toFixed(1)}° · C_L = ${cl.toFixed(2)}`;
     }
 
@@ -5947,172 +6262,153 @@
       const w = canvas.width;
       const h = canvas.height;
 
-      const vel = parseFloat(document.getElementById("input-aero-vel").value);
-      const aoa = parseFloat(document.getElementById("input-aero-aoa").value);
-      const rad = (-aoa * Math.PI) / 180;
+      const vel = parseFloat(document.getElementById("input-aero-vel")?.value || 25);
+      const aoaDeg = parseFloat(document.getElementById("input-aero-aoa")?.value || 0);
+      const aoaRad = (aoaDeg * Math.PI) / 180;
 
-      ctx.fillStyle = "#040208";
-      ctx.fillRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
       ctx.strokeStyle = "rgba(212, 163, 72, 0.08)";
       ctx.lineWidth = 1;
-      for (let gx = 40; gx < w; gx += 45) {
+      for (let gx = 40; gx < w; gx += 40) {
         ctx.beginPath();
         ctx.moveTo(gx, 0);
         ctx.lineTo(gx, h);
         ctx.stroke();
       }
-      for (let gy = 35; gy < h; gy += 45) {
+      for (let gy = 38; gy < h; gy += 38) {
         ctx.beginPath();
         ctx.moveTo(0, gy);
         ctx.lineTo(w, gy);
         ctx.stroke();
       }
 
-      const cx = 315;
+      const cx = 310;
       const cy = h / 2;
-      const speedPx = 2.2 + (vel / 65) * 8.5;
+      const speedPx = (vel / 12) + 1.8;
 
       particulasViento.forEach((p) => {
-        p.x += speedPx * p.speedFactor;
+        p.x += speedPx * p.speedOffset;
         if (p.x > w + 30) {
           p.x = -30;
-          p.y = 20 + Math.random() * (h - 40);
+          p.y = 18 + Math.random() * 274;
         }
 
         const dx = p.x - cx;
         const dy = p.y - cy;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        let desvY = 0;
+        let deflexionY = 0;
 
-        if (dist < 135 && dx > -110) {
-          const factorCercania = 1 - dist / 135;
+        if (dist < 130 && p.x > cx - 120) {
+          const factor = (130 - dist) / 130;
           const signo = dy >= 0 ? 1 : -1;
-          desvY = signo * factorCercania * 24 - Math.sin(rad) * 14 * factorCercania;
+          deflexionY = signo * factor * 24 + Math.sin(p.x * 0.05) * (Math.abs(aoaDeg) * 0.35);
         }
 
-        const esEstela = dx > 55 && Math.abs(dy) < 42;
-        if (esEstela) {
-          desvY += Math.sin(p.x * 0.09 + p.y) * (4 + Math.abs(aoa) * 0.45);
-          ctx.strokeStyle = "rgba(250, 225, 157, 0.72)";
-        } else {
-          ctx.strokeStyle = "rgba(212, 163, 72, 0.45)";
-        }
+        const enEstela = p.x > cx + 70 && Math.abs(dy) < 55;
+        ctx.strokeStyle = enEstela
+          ? "rgba(212, 163, 72, 0.42)"
+          : "rgba(250, 225, 157, 0.72)";
+        ctx.lineWidth = enEstela ? 1.2 : 1.5;
 
-        ctx.lineWidth = esEstela ? 1.8 : 1.3;
         ctx.beginPath();
-        ctx.moveTo(p.x - p.len, p.y + desvY * 0.7);
-        ctx.lineTo(p.x, p.y + desvY);
+        ctx.moveTo(p.x - p.len, p.y + deflexionY * 0.7);
+        ctx.quadraticCurveTo(p.x - p.len * 0.5, p.y + deflexionY, p.x, p.y + deflexionY * 0.85);
         ctx.stroke();
       });
 
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(rad);
+      ctx.rotate(-aoaRad);
 
-      ctx.fillStyle = "rgba(212, 163, 72, 0.25)";
+      ctx.fillStyle = "rgba(212, 163, 72, 0.24)";
       ctx.strokeStyle = "#fae19d";
       ctx.lineWidth = 2;
 
       if (perfilAeroActual === "cohete") {
         ctx.beginPath();
-        ctx.moveTo(-105, 0);
-        ctx.quadraticCurveTo(-65, -16, -32, -16);
-        ctx.lineTo(88, -16);
-        ctx.lineTo(88, 16);
-        ctx.lineTo(-32, 16);
-        ctx.quadraticCurveTo(-65, 16, -105, 0);
+        ctx.moveTo(-115, 0);
+        ctx.quadraticCurveTo(-85, -18, -55, -18);
+        ctx.lineTo(88, -18);
+        ctx.lineTo(88, 18);
+        ctx.lineTo(-55, 18);
+        ctx.quadraticCurveTo(-85, 18, -115, 0);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(46, -16);
-        ctx.lineTo(88, -36);
-        ctx.lineTo(96, -16);
+        ctx.moveTo(45, -18);
+        ctx.lineTo(88, -44);
+        ctx.lineTo(96, -44);
+        ctx.lineTo(88, -18);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(46, 16);
-        ctx.lineTo(88, 36);
-        ctx.lineTo(96, 16);
+        ctx.moveTo(45, 18);
+        ctx.lineTo(88, 44);
+        ctx.lineTo(96, 44);
+        ctx.lineTo(88, 18);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
       } else if (perfilAeroActual === "ojiva") {
         ctx.beginPath();
         ctx.moveTo(-95, 0);
-        ctx.quadraticCurveTo(-20, -28, 85, -28);
-        ctx.lineTo(85, 28);
-        ctx.quadraticCurveTo(-20, 28, -95, 0);
+        ctx.quadraticCurveTo(-25, -34, 85, -34);
+        ctx.lineTo(85, 34);
+        ctx.quadraticCurveTo(-25, 34, -95, 0);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
       } else if (perfilAeroActual === "aleron") {
         ctx.beginPath();
-        ctx.moveTo(-85, 0);
-        ctx.quadraticCurveTo(-20, -14, 85, 0);
-        ctx.quadraticCurveTo(-20, 14, -85, 0);
+        ctx.moveTo(-90, 0);
+        ctx.quadraticCurveTo(-30, -24, 95, 0);
+        ctx.quadraticCurveTo(-30, 24, -90, 0);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-      } else {
+      } else if (perfilAeroActual === "paracaidas") {
         ctx.beginPath();
-        ctx.arc(20, 0, 56, -Math.PI / 2, Math.PI / 2, false);
-        ctx.closePath();
+        ctx.path && ctx.path();
+        ctx.arc(20, 0, 62, -Math.PI * 0.5, Math.PI * 0.5, false);
+        ctx.quadraticCurveTo(-8, 0, 20, -62);
         ctx.fill();
         ctx.stroke();
 
         ctx.strokeStyle = "rgba(250, 225, 157, 0.65)";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(20, -52);
-        ctx.lineTo(-48, 0);
-        ctx.moveTo(20, 52);
-        ctx.lineTo(-48, 0);
+        ctx.moveTo(20, -56);
+        ctx.lineTo(-75, 0);
+        ctx.moveTo(20, 56);
+        ctx.lineTo(-75, 0);
         ctx.stroke();
       }
 
       ctx.restore();
-      requestAnimationFrame(dibujarTunelViento);
+
+      aeroAnimFrame = requestAnimationFrame(dibujarTunelViento);
     }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      actualizarTodoParacaidas();
+      inicializarParticulasViento();
+      actualizarSimulacionAero();
+      dibujarTunelViento();
+    });
 
     /* =========================================================
-       CONTADOR DE MISIÓN
+       CONTADOR DE MISIÓN (VENTANA CERRADA · 05/12/2026 12:07 PM)
        ========================================================= */
-    const targetDate = new Date("2026-12-05T12:07:00-07:00").getTime();
-
-    function updateMissionClock() {
-      const now = Date.now();
-      const diff = targetDate - now;
-
-      if (diff <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-mins").textContent = "00";
-        document.getElementById("cd-secs").textContent = "00";
-        return;
-      }
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / 1000 / 60) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
-    }
-
-    updateMissionClock();
-    setInterval(updateMissionClock, 1000);
-    actualizarTodoParacaidas();
-    inicializarParticulasViento();
-    actualizarSimulacionAero();
-    requestAnimationFrame(dibujarTunelViento);
+    document.getElementById("cd-days").textContent = "00";
+    document.getElementById("cd-hours").textContent = "00";
+    document.getElementById("cd-mins").textContent = "00";
+    document.getElementById("cd-secs").textContent = "00";
   </script>
+
 </body>
 </html>
